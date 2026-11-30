@@ -1,0 +1,8 @@
+// Source: KOB-56759
+
+* *Device logs:* Fixed an issue where a session with a device log larger than 5 GB was retried repeatedly after it ended, which slowed down device log processing. Such a session is now processed once and finishes without a combined device log. Its device metrics, network capture, and log bundle are still available. All other sessions are unchanged.
++
+Kobiton Support can retrieve the raw device log of such a session for 7 days after the session ends.
+
+// REVIEWER NOTE (KOB-56759): The 5 GB limit applies to Kobiton Cloud. Standalone deployments have no size limit for device logs. Confirm that this entry belongs in the Cloud release notes only.
+// REVIEWER NOTE (KOB-56759): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
