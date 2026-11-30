@@ -1,0 +1,9 @@
+// Source: KOB-54263
+
+* *Find element by image in basic Appium sessions:* Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) now works in sessions that set `kobiton:runtime` to `appium`, `appium2` or `appium3`. Previously, these requests failed with `Failed to read screenshot`.
+** Image locator requests are handled by the Appium images plugin.
+** Image-match settings, such as `imageMatchThreshold` and `imageMatchMethod`, are passed to Appium as sent.
+** The images plugin is now included with the Appium 2 and Appium 3 servers in deviceConnect, so no manual installation is required.
+** Finding elements by image in Xium sessions is unchanged.
+
+// REVIEWER NOTE (KOB-54263): The ticket has no fixVersion. The fix needs both a server update and a new deviceConnect build, which bundles the images plugin. Confirm the release window, and the deviceConnect version Standalone customers need, before including this entry on a release page.
