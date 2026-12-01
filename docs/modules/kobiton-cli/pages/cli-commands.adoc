@@ -1403,7 +1403,7 @@ kobiton test run [OPTIONS] --app <APP> --runner <TEST_RUNNER> <FRAMEWORK>
 |===
 | Argument | Description
 
-| `<FRAMEWORK>` | Framework to test with. Either `uiautomator` or `xcuitest`. Use `uiautomator` for both UIAutomator and Espresso test runners. Kobiton reports the resulting session with this value in uppercase, such as `UIAUTOMATOR`.
+| `<FRAMEWORK>` | Framework to test with: `uiautomator`, `xcuitest`, or `kobiton-xcuitest`. Use `uiautomator` for both UIAutomator and Espresso test runners. Use `kobiton-xcuitest` to run XCUITest tests on the deviceConnect built-in runner instead of `xcodebuild`. See <<test-run-kobiton-xcuitest,XCUITest on the deviceConnect built-in runner>>. Kobiton reports the resulting session with this value in uppercase, such as `UIAUTOMATOR`.
 |===
 
 [NOTE]
@@ -1423,8 +1423,8 @@ kobiton test run [OPTIONS] --app <APP> --runner <TEST_RUNNER> <FRAMEWORK>
 | `-d`, `--device-name` | `<DEVICE_NAME>` | Friendly device name to use. This or UDID is required. Supports wildcards.
 | `-v`, `--platform-version` | `<PLATFORM_VERSION>` | Platform version to match. Supports wildcards.
 | `-g`, `--device-group` | `<DEVICE_GROUP>` | Group of devices to match within.
-| `--plan` | `<TEST_PLAN>` | Test plan to use. A URL or a path to a file. Required for XCUITest, unless tests are specified.
-| `-t`, `--test` | `<TESTS>` | Tests to execute. Repeatable. Required for XCUITest, unless a test plan is specified.
+| `--plan` | `<TEST_PLAN>` | Test plan to use. A URL or a path to a file. Required for `xcuitest` and `kobiton-xcuitest`, unless tests are specified.
+| `-t`, `--test` | `<TESTS>` | Tests to execute. Repeatable. Required for `xcuitest` and `kobiton-xcuitest`, unless a test plan is specified.
 | `-o`, `--session-timeout` | `<SESSION_TIMEOUT>` | Terminate the session if not completed before this timeout, in seconds. Default: `1800` (30 minutes).
 | `--reset` | `<RESET>` | Reset options. Valid types: `full`, `data`, `none`.
 | `--follow` | | Follow a session until it is completed, then print a plain-text test report.
@@ -1441,7 +1441,7 @@ Plus all <<global-options,global options>>.
 ** `kobiton-store:<APP_ID>` runs the most recently uploaded version of that app, such as `kobiton-store:662537`.
 ** `kobiton-store:v<APP_VERSION_ID>` pins an exact version, such as `kobiton-store:v762538`. Pin the version when a run must stay reproducible, since a later upload changes what the bare App ID resolves to. `kobiton app upload` prints both the App ID and the Version ID.
 * Either `-u <UDID>` or `-d <DEVICE_NAME>` for any framework.
-* Either `-t <TESTS>` or `--plan <TEST_PLAN>` for XCUITest. `<TEST_PLAN>` must be a direct URL.
+* Either `-t <TESTS>` or `--plan <TEST_PLAN>` for `xcuitest` and `kobiton-xcuitest`. `<TEST_PLAN>` must be a direct URL.
 * `<FRAMEWORK>`
 
 .Example (UIAutomator or Espresso)
@@ -1488,6 +1488,30 @@ XCUITestSampleUITests#testXYZ [0.324] PASSED
 out: Start Test at 2025-10-09 11:24:58.684
 out: Set Up
 out: Tear Down
+----
+
+// Source: KOB-55764
+[#test-run-kobiton-xcuitest]
+==== XCUITest on the deviceConnect built-in runner
+
+A `kobiton-xcuitest` run works like an `xcuitest` run, except that deviceConnect runs the tests with its built-in XCUITest runner instead of `xcodebuild`. This avoids `xcodebuild` errors such as `Unable to find a device matching the provided destination specifier`.
+
+The `--plan`, `--test`, and `--env` options work the same way for both frameworks. Runs that use `xcuitest` are unchanged and continue to use `xcodebuild`.
+
+// REVIEWER NOTE (KOB-55764): Confirm the minimum deviceConnect version that supports the built-in XCUITest runner, and whether Kobiton-hosted devices support it at release.
+.Requirements
+* The device host runs a deviceConnect version that supports the built-in XCUITest runner.
+* The device is a real iOS device. Simulators are not supported.
+* The device runs an iOS version other than 17.0 through 17.3.
+
+.Unsupported configurations
+* If the host's deviceConnect version does not support the built-in runner, the session ends immediately with this message: `deviceConnect on this host doesn't support KOBITON-XCUITEST. Update deviceConnect, or run as XCUITEST.`
+* On a simulator or on iOS 17.0 through 17.3, the session ends with an error instead of running the tests.
+
+.Example (XCUITest on the built-in runner)
+[source,shell]
+----
+kobiton test run --app kobiton-store:662538 --runner kobiton-store:v762548 --plan https://example.com/test-plans/sample.xctestplan -u 00008120-000E44D***28C01E --follow kobiton-xcuitest
 ----
 
 == `webdriver`
