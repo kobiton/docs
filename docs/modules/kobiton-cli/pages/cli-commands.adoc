@@ -329,7 +329,10 @@ kobiton app get-version --app-id 651911 --app-version-id 739431
 
 === `app sign`
 
-Get the signed download URL for a specific application version on a device.
+Get the signed download URL and binary key for a specific application version on a device.
+
+// Source: KOB-56603
+The output includes the signed URL and a `Binary Key` line that identifies the signed copy. On iOS, devices covered by the same provisioning profile share one signed copy and one binary key. If no key is returned, the line shows `(none returned)`.
 
 .Syntax
 ----
