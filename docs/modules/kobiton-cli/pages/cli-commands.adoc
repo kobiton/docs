@@ -1490,6 +1490,14 @@ out: Set Up
 out: Tear Down
 ----
 
+*An XCUITest run that fails to start returns a non-zero exit code.*
+
+With `--stream`, an XCUITest run in which no test finishes, such as when the test runner fails to launch, ends with an error. The CLI prints the reason reported by Xcode and exits with a non-zero status. A run that does not finish within the session timeout ends with a session-timeout message.
+
+A failing test does not cause the test suite to run again.
+
+// REVIEWER NOTE (KOB-56526): The ticket verifies this behavior with `--stream` only. Confirm whether runs started with `--follow` or without either option report the error the same way, and which deviceConnect version Standalone customers need.
+
 == `webdriver`
 
 Send generic WebDriver commands to the session. The session path prefix (`/session/<id>`) is supplied automatically — provide only the path suffix.
