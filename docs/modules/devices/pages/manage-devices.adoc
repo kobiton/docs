@@ -48,11 +48,27 @@ Device tags can be up to 32 characters long, contain no spaces, and may include 
 
 This allows tags such as `android-machine` or `qa.team@east`.
 
-=== Enable network payload capture
+// Source: KOB-54302
+=== Capture network traffic
 
-Once xref:devices:local-devices/network-payload-capture/index.adoc[network payload capture] is configured, select *Use Configuration* and choose a configuration.
+Once xref:devices:local-devices/network-payload-capture/index.adoc[network payload capture] is set up, turn on *Capture Network Traffic*, then choose what to capture:
 
-image:devices:config-section-context.png[width=500,alt=" A context of Use Configuration section - Managing Device modal"]
+* To use a saved profile, search the list by profile name or by a domain in the profile, then select the profile.
+* To capture all traffic, select *+All requests *+*.
+* To capture specific traffic for this session only, select *Custom*, then enter one or more filters in *Capture Filter*. Separate filters with commas or spaces. Custom filters aren't saved as a profile.
+
+*Capture Filter* accepts a plain domain such as `kobiton.com`, `*` for all traffic, a wildcard such as `kobiton.*`, or a path such as `api.kobiton.com/v2/*`.
+
+*+All requests *+* and filters that contain a wildcard (`*`) or a path require the device's host to run the updated network capture service. On a host that runs the previous version, these options capture nothing. Plain domains are captured on any host.
+
+// REVIEWER NOTE (KOB-54302): Confirm the deviceConnect version customers need for All requests * and wildcard or path filters, so the requirement can name a version instead of "the updated network capture service".
+
+Capture requires setup on the device's host and the Kobiton certificate on the device. For details, select the *?* icon next to *Capture Network Traffic*.
+
+Turning off *Capture Network Traffic* clears the selection.
+
+// REVIEWER NOTE (KOB-54302): This screenshot shows the previous Use Configuration control. Replace it with a capture of the Capture Network Traffic toggle and profile list.
+image:devices:config-section-context.png[width=500,alt="The Capture Network Traffic section in the Manage Device modal"]
 
 [#_retain_the_device]
 === Retain the device

@@ -1,0 +1,14 @@
+// Source: KOB-54302
+
+== Search capture profiles when launching a device
+
+Turning on network capture for a device now lets you search your capture profiles instead of scrolling a plain list.
+
+* The network capture toggle in the device details is now *Capture Network Traffic*. Turning it on shows a searchable profile list.
+* Search by profile name or by a domain in the profile.
+* *+All requests *+* is pinned at the top of the list and captures all traffic. *Custom* is pinned at the bottom and lets you enter capture filters for one session without saving a profile.
+* *+All requests *+* and filters that contain a wildcard (`*`) or a path require the device's host to run the updated network capture service. On a host that runs the previous version, these options capture nothing. Plain domains, such as `kobiton.com`, are captured on any host.
+* The *?* icon next to *Capture Network Traffic* explains that capture requires setup on the device's host and links to the setup guide.
+* Turning off *Capture Network Traffic* clears the selection.
+
+See xref:devices:manage-devices.adoc#_capture_network_traffic[Capture network traffic].
