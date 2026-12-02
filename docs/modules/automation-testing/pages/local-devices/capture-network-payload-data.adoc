@@ -13,7 +13,10 @@ You'll need to xref:devices:local-devices/network-payload-capture/index.adoc#_se
 [NOTE]
 You can add the capability to your existing capabilities, or you can xref:automation-testing:capabilities/auto-generate-capabilities.adoc[auto-generate new capabilities] to use instead.
 
-In your test suite's config file, set `useConfiguration` to the xref:_before_you_start[configuration you previously created].
+In your test suite's config file, set `kobiton:useConfiguration` to the name of the xref:_before_you_start[Network Capture Profile you previously created]. The capability name is unchanged, so existing scripts that use `kobiton:useConfiguration` continue to work.
+
+// Source: KOB-56275
+To generate the capability, open *Automation Settings* for the device and select the profile from the *Network Capture Profile* list. The generated capabilities set `kobiton:useConfiguration` to the profile name, with a `Network Capture Profile` comment line directly above it. If you select *None*, the value is empty.
 
 .Example
 [source,java]
