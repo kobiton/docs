@@ -1,0 +1,15 @@
+// Source: KOB-54473
+
+== Network Payload Capture
+
+* Request bodies in HAR files from network payload capture now follow the HAR 1.2 format. `postData` contains `mimeType` and `text` only and no longer includes `params`. This applies to JSON, XML, plain-text, URL-encoded, and multipart request bodies.
+* URL-encoded form bodies are recorded in `postData.text` exactly as sent, for example `a=1&b=2`. If your tooling reads form fields from `postData.params`, read the request body from `postData.text` instead.
+* Request bodies that can't be recorded as text no longer have `postData`. The request's `_requestBodyStatus` and `comment` fields give the reason:
+** Binary request bodies use `discarded:not-representable`. The body is stored as base64 in `request._content`.
+** Request bodies with a `Content-Encoding` that can't be decoded use `discarded:not-decodable`. The body is stored as received, in base64, in `request._content`.
+** Request bodies larger than the `maxBodyBytes` capture limit use `discarded:too-large`. The body isn't stored.
+* `request.bodySize` reports the actual size of the request body in every case.
+* The change applies to HAR files captured after this release. HAR files from earlier sessions are unchanged.
+
+// REVIEWER NOTE (KOB-54473): The pending KOB-49886 release-note partial also states that `postData` no longer includes `params` and that form bodies move to `postData.text`. If both ship in the same release, merge the two entries so the change is announced once.
+// REVIEWER NOTE (KOB-54473): The ticket lists no fix version. It identifies deviceConnect (Phoenix) and Kobiton Latest. Confirm the target release, whether customers need a specific deviceConnect version to get the new HAR format, and whether this entry also belongs in Standalone release notes.
