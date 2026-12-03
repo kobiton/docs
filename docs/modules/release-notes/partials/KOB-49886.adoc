@@ -1,0 +1,10 @@
+// Source: KOB-49886
+
+== Network Payload Capture
+
+* HAR files from network payload capture now include the form data of `application/x-www-form-urlencoded` and `multipart/form-data` POST requests in `postData.text`. Load testing tools that read the request body from `postData.text`, such as VuGen, now import the form data entered during the session.
+* `postData` no longer includes `params`. If your tooling reads form fields from `postData.params`, read the request body from `postData.text` instead.
+* The change applies to HAR files captured after this release. HAR files from earlier sessions are unchanged.
+
+// REVIEWER NOTE (KOB-49886): The ticket states that the code fix ships under KOB-56549, which Jira still shows as Wait for Test. Confirm that fix is deployed in the same release before publishing, and that KOB-56549 does not get a second release-note entry for the same change.
+// REVIEWER NOTE (KOB-49886): The ticket lists Cloud as the environment and a fix version of 2026 Q1. Confirm the target release and whether this entry also belongs in Standalone release notes.
