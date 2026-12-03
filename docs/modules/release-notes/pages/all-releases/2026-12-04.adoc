@@ -14,7 +14,7 @@ Cloud release notes are typically published weekly and summarize changes since t
 
 === Kobiton for Codex CLI
 
-* Fixed an issue where setup on the Codex CLI could not write credentials, so the `kobiton` CLI and the device skills failed with `Missing KOBITON_USER KOBITON_API_KEY`. The Codex plugin now includes the setup and doctor skills.
+* The Codex CLI plugin now includes `automate:setup` and `automate:doctor` skills. Previously, Codex CLI users could not write credentials, so the `kobiton` CLI and the device skills failed with `Missing KOBITON_USER KOBITON_API_KEY`.
 ** Run `$automate:setup`, or select it from `/skills`, to fetch credentials from the signed-in Kobiton MCP server and write `~/.kobiton/.credentials`. Your API key does not appear in the chat.
 ** Run `$automate:doctor` to check the CLI, credentials file, profile, and virtualUSB client.
 ** Setup works on macOS, Linux, and Windows with Git Bash.
@@ -137,8 +137,10 @@ For setup steps and warning messages, see xref:device-lab-management:deviceConne
 
 == deviceConnect Console
 
-- The deviceConnect Console *System* page and exported log bundles no longer include the password salt or API token of the user who has a device retained.
-- In exported log bundles, `devices.csv` no longer includes the `RetainedBy`, `Events`, `StateInfo`, and `IsNew` columns. The device identifier previously reported in `StateInfo` is now in the `KobitonVendorUniqueIdentifier` column.
+The deviceConnect Console *System* page and exported log bundles no longer expose sensitive account data, and the `devices.csv` schema in exported log bundles has changed.
+
+- Password salts and API tokens of the user who has a device retained are no longer included.
+- In `devices.csv`, the `RetainedBy`, `Events`, `StateInfo`, and `IsNew` columns are removed. The device identifier previously reported in `StateInfo` is now in the `KobitonVendorUniqueIdentifier` column. *Update tooling that parses `devices.csv` to use the new column.*
 
 // Source: KOB-56648 from PR #1005
 // https://github.com/kobiton/docs/pull/1005
@@ -244,7 +246,7 @@ The Analytics Reports page shows what each report is for and lets you filter the
 
 Lightning Mode sessions on iOS and Android devices start and stay connected more reliably.
 
-* Lightning Mode no longer ends while it is starting, or about a second after it starts, when the browser repeats the final step of setting up the secure connection.
+* Lightning Mode no longer ends while it is starting, or about a second after it starts.
 * If the secure connection for the device stream can't be set up, the session now ends with an error instead of staying open with no video.
 * In browsers that support AES-GCM encryption, such as Chrome, the Lightning Mode stream now uses AES-GCM. Other browsers continue to use the same encryption as before.
 
@@ -460,11 +462,12 @@ Command IDs in other API responses were already numbers and are unchanged.
 // Review status: Jira status at collection = Wait For Deployment
 // https://github.com/kobiton/docs/pull/996
 
-== Network payload capture setup no longer fails intermittently on iOS devices that use Option 2
+== Sessions start on the open app
 
-On iOS devices set up for network payload capture with Option 2 (manually import and trust the certificate), capture setup now completes when a session is launched from Kobiton Portal while an app is open on the device. Previously, setup could fail and the session ran without capturing network traffic.
+Sessions on iOS and Android devices now start on the app that was open on the device, instead of on the home screen.
 
-* Sessions on iOS and Android devices now start on the app that was open on the device, instead of on the home screen.
+As a result, network payload capture setup with Option 2 (manually import and trust the certificate) on iOS devices now completes when a session is launched from Kobiton Portal while an app is open on the device. Previously, setup could fail and the session ran without capturing network traffic.
+
 * Network payload capture on Android devices is unchanged.
 
 See xref:devices:local-devices/network-payload-capture/index.adoc[].
