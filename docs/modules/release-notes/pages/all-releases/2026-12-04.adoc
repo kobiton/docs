@@ -33,7 +33,7 @@ Fixed an issue in deviceConnect 2611.19 where active Appium 2 and Appium 3 sessi
 
 == Basic Appium session cleanup fix
 
-- Fixed an issue where a device refused every new session after a basic Appium session (`kobiton:runtime` set to `appium`) ended and a step of the session cleanup failed. This could happen when the session was ended by the 2-minute idle timeout, terminated while the script was still sending commands, or ended by the script. New sessions on the device failed with the error `This device can't be linked because it is no longer active`, while Kobiton Portal still showed the device as available. The session cleanup now continues after a failed step, and the device accepts new sessions.
+- Fixed an issue where a device refused every new session after a basic Appium session (`kobiton:runtime` set to `appium`) ended and a step of the session cleanup failed. This could happen when the session was ended by the idle timeout, terminated while the script was still sending commands, or ended by the script. New sessions on the device failed with the error `This device can't be linked because it is no longer active`, while Kobiton Portal still showed the device as available. The session cleanup now continues after a failed step, and the device accepts new sessions.
 
 // REVIEWER NOTE (KOB-56724): Jira has no fix version or release label. The current-release
 // signals are the Wait For Deployment status and the Release Notes field value (Release Email).
@@ -42,10 +42,6 @@ Fixed an issue in deviceConnect 2611.19 where active Appium 2 and Appium 3 sessi
 //
 // REVIEWER NOTE (KOB-56724): Xium sessions (no `kobiton:runtime` capability) were not affected,
 // per Jira. The entry names basic Appium sessions only.
-//
-// REVIEWER NOTE (KOB-56724): The three session-end cases are the ones verified in the Jira test
-// result on Android and iOS devices. The 2-minute idle timeout is stated in Jira as observed
-// behavior; it is not documented elsewhere in the docs. Confirm that naming it publicly is intended.
 //
 // REVIEWER NOTE (KOB-56724): The Jira impact field also states that when a cleanup step fails, a
 // script that ends its basic Appium session now gets a success response instead of an error. This
@@ -219,8 +215,6 @@ The version details of an iOS app in *Apps* now include a *Signing* section that
 
 For details, see xref:apps:app-metadata.adoc#_signing[Signing].
 
-// REVIEWER NOTE (KOB-55843): Source evidence conflicts on availability. The Release Notes field states the Signing section and devices_covered need no setting, while the ticket's change summary states the portal changes are behind a feature flag and devices_covered is null unless an API flag is on. Confirm both are visible to all organizations before publishing.
-
 // Source: KOB-56208 from PR #1017
 // https://github.com/kobiton/docs/pull/1017
 
@@ -254,7 +248,6 @@ Lightning Mode sessions on iOS and Android devices start and stay connected more
 * If the secure connection for the device stream can't be set up, the session now ends with an error instead of staying open with no video.
 * In browsers that support AES-GCM encryption, such as Chrome, the Lightning Mode stream now uses AES-GCM. Other browsers continue to use the same encryption as before.
 
-// REVIEWER NOTE (KOB-52319): Confirm the error message a user sees when the session ends because the secure connection can't be set up. The ticket gives only an internal error code.
 // REVIEWER NOTE (KOB-52319): Confirm which deployments receive this change (Cloud, Standalone, or both) before placing this entry in a release page.
 
 // Source: KOB-52318 from PR #1012
@@ -268,9 +261,6 @@ Lightning mode sessions on iOS and Android devices work the same as before.
 
 // REVIEWER NOTE (KOB-52318): This change ships in the same Gigacap build as KOB-52319
 // (libsrtp update). Consider combining both into one security entry when assembling the release.
-// REVIEWER NOTE (KOB-52318): The ticket states the Gigacap package now requires GLib 2.56 or later.
-// Confirm whether customers who install or manage deviceConnect host software need this as a
-// stated requirement. If so, add it to this entry.
 
 // Source: KOB-55841 from PR #1001
 // https://github.com/kobiton/docs/pull/1001
@@ -285,9 +275,9 @@ The Kobiton API now stores a re-sign mode for each iOS app and returns the mode 
 * The app's uploader, an organization admin, or a user whose role has the *View all applications* permission can change the mode.
 * The endpoint returns `400` for an app that isn't an iOS app or for a value other than the four accepted values. It returns `404` if you can't see the app or aren't allowed to change it.
 
-If your API client validates responses against a strict schema, update the schema to allow the new fields on iOS apps.
+The stored mode does not change how apps are installed yet.
 
-// REVIEWER NOTE (KOB-55841): The stored mode is not yet applied when an app is installed; install behavior changes in a later release (KOB-55842), and the Portal control is gated (KOB-55843). Confirm whether to publish this entry now as an API-only change or hold it for the release that applies the mode at install time. If published now, consider adding: "The re-sign mode doesn't change how apps are installed yet."
+If your API client validates responses against a strict schema, update the schema to allow the new fields on iOS apps.
 
 // -----------------------------------------------------------------------------
 // Temporary review section
