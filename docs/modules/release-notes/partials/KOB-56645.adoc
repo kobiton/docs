@@ -1,0 +1,7 @@
+// Source: KOB-56645
+
+=== API
+
+* Fixed an issue where `PUT /v1/organizations/:orgId/settings` accepted a request for an organization other than the caller's own. A request for another organization now returns `404` and makes no changes. Requests for your own organization, including saves from *Settings* > *Other Settings* in Kobiton Portal, work as before.
+
+// REVIEWER NOTE (KOB-56645): This entry describes a security fix. Confirm that the public wording and level of detail follow the disclosure policy for security fixes before publication.
