@@ -1,7 +1,7 @@
 = Manage device cleanup policies
 :navtitle: Manage device cleanup policies
 
-A cleanup policy defines the steps performed on a device at the end of a session to remove test data and restore device settings. Policies can be assigned at the organization level or the team level. At the end of a session, the policy assigned to the session's team runs. If the session has no team, or the team has no assigned policy, the organization default runs. For details, see xref:local-devices/cleanup-policy/how-cleanup-policies-work.adoc[How cleanup policies work].
+A cleanup policy removes test data and restores device settings on Private & Local devices after each session. Policies can be assigned at the organization level or the team level. To learn which policy runs for a session and which setup fits your devices, see xref:local-devices/cleanup-policy/cleanup-policy-overview.adoc[Cleanup policy overview].
 
 For details on each configuration option, see
 xref:local-devices/cleanup-policy/cleanup-configurations.adoc[Cleanup configurations].
@@ -32,10 +32,9 @@ device belongs to more than one team with different cleanup policies.
 
 . On the Cleanup Policies page, select *Create*.
 . Enter a name and an optional description.
-. Select the *Android* tab and check the configurations to apply. Then select the *iOS*
-tab and do the same.
+. Select the *Android* tab and clear the options you don't need. Then select the *iOS* tab and do the same.
 +
-A new policy has every option selected on both tabs. Review both tabs before saving.
+Every option on both tabs is selected by default. Each selected option runs when the policy runs.
 +
 For details on each option, see xref:local-devices/cleanup-policy/cleanup-configurations.adoc[Cleanup configurations].
 . Select *Save*.
@@ -78,17 +77,11 @@ The following cannot be removed:
 . On the Cleanup Policies page, select a policy to highlight it.
 . Select *Mark as default*, then confirm in the popup.
 
-The organization default policy runs:
-
-* At the end of sessions that have no team, or whose team has no assigned policy.
-* After a device restarts or reconnects to the Portal.
-* After a device is released from retain or virtualUSB.
-
-Sessions that belong to a team with its own assigned policy run that team's policy instead.
+If a team has its own assigned policy, the team policy overrides the organization default for that team's sessions. For when the organization default runs, see xref:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_organization_default_policy[Organization default policy].
 
 == Assign to a team
 
-You can assign a cleanup policy to a specific team from the team's settings page. Sessions that belong to the team run the team's policy instead of the organization default. To learn how a session's team is determined, see xref:local-devices/cleanup-policy/how-cleanup-policies-work.adoc#_which_policy_runs[Which policy runs].
+You can assign a cleanup policy to a specific team from the team's settings page. When a team has its own policy, it overrides the organization default for sessions that belong to the team. To learn which team a session belongs to, see xref:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_which_team_a_session_belongs_to[Which team a session belongs to].
 
 To view which teams are assigned to a specific policy, select the policy on the Cleanup
 Policies page, then select *View teams*.
