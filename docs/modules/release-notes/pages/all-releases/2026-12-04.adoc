@@ -28,6 +28,54 @@ Fixed an issue in deviceConnect 2611.19 where active Appium 2 and Appium 3 sessi
 
 // REVIEWER NOTE (KOB-56835): Confirm the deviceConnect version that includes this fix. The ticket states only that it ships in a deviceConnect update.
 
+// Source: KOB-56724 from PR #1028
+// https://github.com/kobiton/docs/pull/1028
+
+== Basic Appium session cleanup fix
+
+- Fixed an issue where a device refused every new session after a basic Appium session (`kobiton:runtime` set to `appium`) ended and a step of the session cleanup failed. This could happen when the session was ended by the 2-minute idle timeout, terminated while the script was still sending commands, or ended by the script. New sessions on the device failed with the error `This device can't be linked because it is no longer active`, while Kobiton Portal still showed the device as available. The session cleanup now continues after a failed step, and the device accepts new sessions.
+
+// REVIEWER NOTE (KOB-56724): Jira has no fix version or release label. The current-release
+// signals are the Wait For Deployment status and the Release Notes field value (Release Email).
+// Confirm the target publication date and page (Cloud weekly page versus Standalone/Hybrid page).
+// The reproductions and verification in Jira are on Cloud; Standalone applicability is not stated.
+//
+// REVIEWER NOTE (KOB-56724): Xium sessions (no `kobiton:runtime` capability) were not affected,
+// per Jira. The entry names basic Appium sessions only.
+//
+// REVIEWER NOTE (KOB-56724): The three session-end cases are the ones verified in the Jira test
+// result on Android and iOS devices. The 2-minute idle timeout is stated in Jira as observed
+// behavior; it is not documented elsewhere in the docs. Confirm that naming it publicly is intended.
+//
+// REVIEWER NOTE (KOB-56724): The Jira impact field also states that when a cleanup step fails, a
+// script that ends its basic Appium session now gets a success response instead of an error. This
+// is omitted from the entry to keep it focused. Add it if the docs team considers it useful.
+//
+// REVIEWER NOTE (KOB-56724): An unnamed Jira custom field on the ticket is set to "Internal".
+// The evidence package does not resolve the field name. Confirm that this value does not mean
+// the change is excluded from public release notes.
+
+// Source: KOB-55811 from PR #1007
+// https://github.com/kobiton/docs/pull/1007
+
+== Accurate error message when a device is still being released
+
+Fixed an issue where starting an Appium session on a device that was still being released from the previous session returned `There are no devices that satisfy your filter criteria`, even though the device matched the requested capabilities.
+
+* While a matching device is still being released, the session request returns a message that the device is in a cleanup session. Retry the request after the device is released.
+* Appium Turbo Test sessions return a message that the device is in use when the matching device is in use by another session.
+
+// Source: KOB-56615 from PR #998
+// https://github.com/kobiton/docs/pull/998
+
+== Appium 2 sessions start after a deviceConnect upgrade on macOS hosts
+
+* Fixed an issue where, after deviceConnect was upgraded on a macOS host, Appium 2 sessions that set `kobiton:runtime` to `appium` could fail to start on that host with a DC-500 error. Xium sessions and other sessions that don't set `kobiton:runtime` to `appium` were not affected.
+* Installing a deviceConnect build that includes this fix repairs an affected macOS host without a restart.
+
+// REVIEWER NOTE (KOB-56615): The ticket does not include a fix version or release label. Confirm the release that ships this fix, and whether the entry belongs in Cloud release notes, Standalone release notes, or both.
+
+
 // Source: KOB-56526 from PR #1035
 // https://github.com/kobiton/docs/pull/1035
 
@@ -88,33 +136,6 @@ deviceConnect can now check whether Xcode on the Mac mini host can use each conn
 
 For setup steps and warning messages, see xref:device-lab-management:deviceConnect/check-xcode-device-connectivity.adoc[].
 
-// Source: KOB-56724 from PR #1028
-// https://github.com/kobiton/docs/pull/1028
-
-== Basic Appium session cleanup fix
-
-- Fixed an issue where a device refused every new session after a basic Appium session (`kobiton:runtime` set to `appium`) ended and a step of the session cleanup failed. This could happen when the session was ended by the 2-minute idle timeout, terminated while the script was still sending commands, or ended by the script. New sessions on the device failed with the error `This device can't be linked because it is no longer active`, while Kobiton Portal still showed the device as available. The session cleanup now continues after a failed step, and the device accepts new sessions.
-
-// REVIEWER NOTE (KOB-56724): Jira has no fix version or release label. The current-release
-// signals are the Wait For Deployment status and the Release Notes field value (Release Email).
-// Confirm the target publication date and page (Cloud weekly page versus Standalone/Hybrid page).
-// The reproductions and verification in Jira are on Cloud; Standalone applicability is not stated.
-//
-// REVIEWER NOTE (KOB-56724): Xium sessions (no `kobiton:runtime` capability) were not affected,
-// per Jira. The entry names basic Appium sessions only.
-//
-// REVIEWER NOTE (KOB-56724): The three session-end cases are the ones verified in the Jira test
-// result on Android and iOS devices. The 2-minute idle timeout is stated in Jira as observed
-// behavior; it is not documented elsewhere in the docs. Confirm that naming it publicly is intended.
-//
-// REVIEWER NOTE (KOB-56724): The Jira impact field also states that when a cleanup step fails, a
-// script that ends its basic Appium session now gets a success response instead of an error. This
-// is omitted from the entry to keep it focused. Add it if the docs team considers it useful.
-//
-// REVIEWER NOTE (KOB-56724): An unnamed Jira custom field on the ticket is set to "Internal".
-// The evidence package does not resolve the field name. Confirm that this value does not mean
-// the change is excluded from public release notes.
-
 // Source: KOB-56272 from PR #1027
 // https://github.com/kobiton/docs/pull/1027
 
@@ -122,6 +143,18 @@ For setup steps and warning messages, see xref:device-lab-management:deviceConne
 
 - The deviceConnect Console *System* page and exported log bundles no longer include the password salt or API token of the user who has a device retained.
 - In exported log bundles, `devices.csv` no longer includes the `RetainedBy`, `Events`, `StateInfo`, and `IsNew` columns. The device identifier previously reported in `StateInfo` is now in the `KobitonVendorUniqueIdentifier` column.
+
+// Source: KOB-56648 from PR #1005
+// https://github.com/kobiton/docs/pull/1005
+
+=== deviceConnect
+
+* Fixed an issue where macOS Local Network privacy blocked deviceConnect on macOS 15 and later after a deviceConnect update. Blocked connections to the Kobiton Portal or to Bluetooth modules on the host machine's subnet were reported only as `No route to host` or `Network unreachable`.
+* Added a message that names macOS Local Network privacy as the cause when it blocks deviceConnect, and points to *System Settings > Privacy & Security > Local Network*. The message appears as a banner in the deviceConnect Console and on its login page, and in the error for an affected Bluetooth module.
+
+After installing this update, macOS hosts that reach a Kobiton Portal or Bluetooth module on their own subnet ask once to allow `dc-services` to find devices on local networks. Choose *Allow*. Later deviceConnect updates keep this approval. Connections to Kobiton Cloud and other routed connections are not affected.
+
+// REVIEWER NOTE (KOB-56648): "Later deviceConnect updates keep this approval" is the intended outcome of the fix. QA confirmed it only through a simulated update, because no build with a newer .NET SDK exists yet. Confirm the wording before publishing.
 
 // Source: KOB-56759 from PR #1025
 // https://github.com/kobiton/docs/pull/1025
@@ -157,6 +190,21 @@ A request that matched devices only through another user's _Me_ tag no longer ma
 
 For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
 
+// Source: KOB-55691 from PR #1018
+// https://github.com/kobiton/docs/pull/1018
+
+== iOS sessions use the app build that matches the device
+
+Automation sessions that install an app with `kobiton-store:<appId>` now select the newest version built for the device type. An iOS Simulator gets the newest Simulator build, and a real iOS device gets the newest real-device build. Previously, the newest version was used regardless of build type, which caused generic system errors or apps that never opened.
+
+* When an app has no build for the device type, or the requested version is built for a different device type, no session is created and nothing is installed. A message explains the build type mismatch instead of a generic install error.
+* Installing a build of the wrong type through the Kobiton CLI, the Kobiton API, or an app install command during an automation session now fails with the same message. Previously, some of these installs reported success even though the app could not run.
+* The behavior is consistent across Appium sessions and native XCUITest sessions.
+
+Android apps, and iOS apps whose build type matches the device, are unaffected.
+
+For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_app_ios_build_types[iOS build types].
+
 // Source: KOB-55843 from PR #1019
 // https://github.com/kobiton/docs/pull/1019
 
@@ -172,21 +220,6 @@ The version details of an iOS app in *Apps* now include a *Signing* section that
 For details, see xref:apps:app-metadata.adoc#_signing[Signing].
 
 // REVIEWER NOTE (KOB-55843): Source evidence conflicts on availability. The Release Notes field states the Signing section and devices_covered need no setting, while the ticket's change summary states the portal changes are behind a feature flag and devices_covered is null unless an API flag is on. Confirm both are visible to all organizations before publishing.
-
-// Source: KOB-55691 from PR #1018
-// https://github.com/kobiton/docs/pull/1018
-
-== iOS sessions use the app build that matches the device
-
-Automation sessions that install an app with `kobiton-store:<appId>` now select the newest version built for the device type. An iOS Simulator gets the newest Simulator build, and a real iOS device gets the newest real-device build. Previously, the newest version was used regardless of build type, which caused generic system errors or apps that never opened.
-
-* When an app has no build for the device type, or the requested version is built for a different device type, no session is created and nothing is installed. A message explains the build type mismatch instead of a generic install error.
-* Installing a build of the wrong type through the Kobiton CLI, the Kobiton API, or an app install command during an automation session now fails with the same message. Previously, some of these installs reported success even though the app could not run.
-* The behavior is consistent across Appium sessions and native XCUITest sessions.
-
-Android apps, and iOS apps whose build type matches the device, are unaffected.
-
-For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_app_ios_build_types[iOS build types].
 
 // Source: KOB-56208 from PR #1017
 // https://github.com/kobiton/docs/pull/1017
@@ -239,28 +272,6 @@ Lightning mode sessions on iOS and Android devices work the same as before.
 // Confirm whether customers who install or manage deviceConnect host software need this as a
 // stated requirement. If so, add it to this entry.
 
-// Source: KOB-55811 from PR #1007
-// https://github.com/kobiton/docs/pull/1007
-
-== Accurate error message when a device is still being released
-
-Fixed an issue where starting an Appium session on a device that was still being released from the previous session returned `There are no devices that satisfy your filter criteria`, even though the device matched the requested capabilities.
-
-* While a matching device is still being released, the session request returns a message that the device is in a cleanup session. Retry the request after the device is released.
-* Appium Turbo Test sessions return a message that the device is in use when the matching device is in use by another session.
-
-// Source: KOB-56648 from PR #1005
-// https://github.com/kobiton/docs/pull/1005
-
-=== deviceConnect
-
-* Fixed an issue where macOS Local Network privacy blocked deviceConnect on macOS 15 and later after a deviceConnect update. Blocked connections to the Kobiton Portal or to Bluetooth modules on the host machine's subnet were reported only as `No route to host` or `Network unreachable`.
-* Added a message that names macOS Local Network privacy as the cause when it blocks deviceConnect, and points to *System Settings > Privacy & Security > Local Network*. The message appears as a banner in the deviceConnect Console and on its login page, and in the error for an affected Bluetooth module.
-
-After installing this update, macOS hosts that reach a Kobiton Portal or Bluetooth module on their own subnet ask once to allow `dc-services` to find devices on local networks. Choose *Allow*. Later deviceConnect updates keep this approval. Connections to Kobiton Cloud and other routed connections are not affected.
-
-// REVIEWER NOTE (KOB-56648): "Later deviceConnect updates keep this approval" is the intended outcome of the fix. QA confirmed it only through a simulated update, because no build with a newer .NET SDK exists yet. Confirm the wording before publishing.
-
 // Source: KOB-55841 from PR #1001
 // https://github.com/kobiton/docs/pull/1001
 
@@ -277,17 +288,6 @@ The Kobiton API now stores a re-sign mode for each iOS app and returns the mode 
 If your API client validates responses against a strict schema, update the schema to allow the new fields on iOS apps.
 
 // REVIEWER NOTE (KOB-55841): The stored mode is not yet applied when an app is installed; install behavior changes in a later release (KOB-55842), and the Portal control is gated (KOB-55843). Confirm whether to publish this entry now as an API-only change or hold it for the release that applies the mode at install time. If published now, consider adding: "The re-sign mode doesn't change how apps are installed yet."
-
-// Source: KOB-56615 from PR #998
-// https://github.com/kobiton/docs/pull/998
-
-== Appium 2 sessions start after a deviceConnect upgrade on macOS hosts
-
-* Fixed an issue where, after deviceConnect was upgraded on a macOS host, Appium 2 sessions that set `kobiton:runtime` to `appium` could fail to start on that host with a DC-500 error. Xium sessions and other sessions that don't set `kobiton:runtime` to `appium` were not affected.
-* Installing a deviceConnect build that includes this fix repairs an affected macOS host without a restart.
-
-// REVIEWER NOTE (KOB-56615): The ticket does not include a fix version or release label. Confirm the release that ships this fix, and whether the entry belongs in Cloud release notes, Standalone release notes, or both.
-
 
 // -----------------------------------------------------------------------------
 // Temporary review section
