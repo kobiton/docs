@@ -1,0 +1,8 @@
+// Source: KOB-52640
+
+== Hide the keyboard without options in Xium sessions
+
+In Xium automation sessions, `mobile: hideKeyboard` now hides the on-screen keyboard when the command is sent without options. This includes `driver.hideKeyboard()` in the Appium Java client. These calls previously failed with `RuntimeBinderException: Cannot perform runtime binding on a null reference.` and the keyboard stayed on screen.
+
+* Calls that pass options, such as `key` or `strategy`, behave as before.
+* Basic Appium 2 sessions are not affected.
