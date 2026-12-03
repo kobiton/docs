@@ -24,3 +24,55 @@ Depending on your xref:devices:local-devices/cleanup-policy/manage-device-cleanu
 On physical iOS devices, *Upload File* and *Install From URL* in *Install Apps* accept `.ipa`, `.zip`, and `.app` files. A `.app` built for physical iOS devices installs the same way as an `.ipa`.
 
 Compress a `.app` bundle to a `.zip` archive before uploading. If the selected `.app` is not a `.zip` archive, a message asks you to compress it and the file is not uploaded.
+
+// Source: KOB-55844
+[#_ios_signing_status]
+== iOS signing status
+
+When you install an iOS app from your app repository during a manual session, *Install Apps* shows how each app version will be signed on the session device before you install it. Android apps don't show a mode or a status.
+
+// REVIEWER NOTE (KOB-55844): Per-app re-sign modes (Auto, Always, Never, and the organization default) are not described in the docs yet. Confirm where the modes are documented so this section can link to them, for example from xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
+
+[#_re_sign_mode]
+=== Re-sign mode
+
+Each iOS app row shows the app's re-sign mode after the version text:
+
+* *Auto re-sign*
+* *Always re-sign*
+* *Never re-sign*
+
+When the app uses the organization's default mode, the label includes *(org default)*, for example *Auto re-sign (org default)*.
+
+[#_version_status]
+=== Version status
+
+Expand an app to see the status of each version on the session device. For an app with one version, the mode and the status appear under the version text, next to *Install*.
+
+While the mode is *Auto re-sign* or *Never re-sign*, each version shows what the install will do and why. For example:
+
+* *Will re-sign · profile doesn't include this device*
+* *Will re-sign · profile expired <date>*
+* *Installs as-is · Enterprise profile*
+
+While the mode is *Always re-sign*, the version list shows the mode only, without a status for each version.
+
+The following statuses affect how you install:
+
+[cols="1,2"]
+|===
+|Status |Result
+
+|*Can't install · profile doesn't include this device*
+
+*Can't install · profile expired <date>*
+|The app uses *Never re-sign*, and the version can't be installed on the session device. *Install* is disabled for that version.
+
+|*Checked when you install*
+|The version hasn't been checked yet. It is checked when you install it. *Install* stays available.
+
+|*Profile unreadable*
+|The version's provisioning profile can't be read. With *Auto re-sign*, the version is re-signed. With *Never re-sign*, the status reads *Profile unreadable · will try original signature*, and *Install* stays available.
+|===
+
+For details on how iOS apps are re-signed, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
