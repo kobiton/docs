@@ -127,60 +127,6 @@ Scriptless test runs reproduce screen rotations captured during baseline session
 
 Existing test cases that include screen rotations do not require re-recording.
 
-// Source: KOB-55808 from PR #1029
-// https://github.com/kobiton/docs/pull/1029
-
-// REVIEWER NOTE (KOB-55808): HOLD FROM THIS RELEASE pending SME confirmation
-// of Cloud applicability. This fix adds an optional Xcode connectivity health
-// check for Mac mini hosts in a deviceConnect lab, enabled via a dc.ini
-// setting. Confirm whether Cloud customers manage their own Mac mini hosts in
-// a way that makes this entry relevant. Entry text below is preserved for
-// reuse pending decision.
-
-// == Optional health check for Xcode device connectivity
-//
-// deviceConnect can now check whether Xcode on the Mac mini host can use each connected iOS or iPadOS 17 and later device. When the check finds a problem, such as Developer Mode turned off or a device that is not paired with the host, the device displays a health warning with the reason on the Device Management page.
-//
-// * The check is off by default. Turn it on for a Mac mini host by setting `IOSDeviceController.CheckXcodeConnectivity=true` in the `dc.ini` file.
-// * Simulators, devices running iOS or iPadOS 16 and earlier, and Android devices are not checked.
-//
-// For setup steps and warning messages, see xref:device-lab-management:deviceConnect/check-xcode-device-connectivity.adoc[].
-
-// Source: KOB-56272 from PR #1027
-// https://github.com/kobiton/docs/pull/1027
-
-// REVIEWER NOTE (KOB-56272): HOLD FROM THIS RELEASE pending SME confirmation
-// of Cloud applicability. deviceConnect Console is surfaced to Standalone /
-// self-managed customers who log in to an on-prem deviceConnect host. Confirm
-// whether Cloud customers encounter the Console or the exported log bundles
-// described below. Entry text below is preserved for reuse pending decision.
-
-// == deviceConnect Console no longer exposes account credentials
-//
-// The deviceConnect Console *System* page and exported log bundles no longer expose sensitive account data, and the `devices.csv` schema in exported log bundles has changed.
-//
-// - Password salts and API tokens of the user who has a device retained are no longer included.
-// - In `devices.csv`, the `RetainedBy`, `Events`, `StateInfo`, and `IsNew` columns are removed. The device identifier previously reported in `StateInfo` is now in the `KobitonVendorUniqueIdentifier` column. *Update tooling that parses `devices.csv` to use the new column.*
-
-// Source: KOB-56648 from PR #1005
-// https://github.com/kobiton/docs/pull/1005
-
-// REVIEWER NOTE (KOB-56648): HOLD FROM THIS RELEASE pending SME confirmation
-// of Cloud applicability. This change addresses macOS Local Network privacy
-// on hosts that run deviceConnect, a self-managed-host surface. Confirm
-// whether Cloud customers encounter this condition and whether the entry
-// belongs in Cloud release notes. Entry text below is preserved for reuse
-// pending decision.
-
-// == macOS Local Network privacy no longer blocks deviceConnect silently
-//
-// * deviceConnect on macOS 15 and later no longer fails silently when macOS Local Network privacy blocks it after a deviceConnect update. Previously, blocked connections to Kobiton Portal or to Bluetooth modules on the host machine's subnet were reported only as `No route to host` or `Network unreachable`.
-// * Added a message that names macOS Local Network privacy as the cause when it blocks deviceConnect, and points to *System Settings > Privacy & Security > Local Network*. The message appears as a banner in the deviceConnect Console and on its login page, and in the error for an affected Bluetooth module.
-//
-// After installing this update, macOS hosts that reach a Kobiton Portal or Bluetooth module on their own subnet ask once to allow `dc-services` to find devices on local networks. Choose *Allow*. Later deviceConnect updates keep this approval. Connections to Kobiton Cloud and other routed connections are not affected.
-//
-// REVIEWER NOTE (KOB-56648): "Later deviceConnect updates keep this approval" is the intended outcome of the fix. QA confirmed it only through a simulated update, because no build with a newer .NET SDK exists yet. Confirm the wording before publishing.
-
 // Source: KOB-56759 from PR #1025
 // https://github.com/kobiton/docs/pull/1025
 
