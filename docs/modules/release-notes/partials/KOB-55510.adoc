@@ -1,0 +1,9 @@
+// Source: KOB-55510
+
+=== MCP server
+
+- Fixed the `listSessions` tool returning complete session records, including internal settings, alongside the session list. `listSessions` now returns only the documented session fields and the paging fields `current_page`, `current_size`, and `total_items`.
+- MCP tools no longer pass through additional, undocumented fields from the underlying API in their responses.
+- MCP list tools now return their results in one consistent response structure.
+
+// REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
