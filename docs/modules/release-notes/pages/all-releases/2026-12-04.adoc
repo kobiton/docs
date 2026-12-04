@@ -21,7 +21,7 @@ Codex CLI users can now set up and verify their Kobiton configuration directly f
 
 == Native framework testing improvements
 
-Native XCUITest tests can run using the XCUITest runner in deviceConnect instead of `xcodebuild`. Set the test framework to `kobiton-xcuitest` to use this runner. The built-in runner does not support iOS 17.0 through 17.3.
+A new runner for native XCUITest tests runs them directly in deviceConnect, bypassing `xcodebuild` on the host and avoiding common `xcodebuild` failures such as destination-matching errors. Set the test framework to `kobiton-xcuitest` to use this runner. It does not support iOS 17.0 through 17.3.
 
 Native XCUITest runs started with `kobiton test run --stream` surface setup and launch failures before any test executes. When the test runner fails to launch, the Kobiton CLI prints the reason reported by Xcode and exits with a non-zero status. A run that exceeds the session timeout prints a session-timeout message.
 
@@ -36,12 +36,6 @@ For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xre
 Scriptless test runs reproduce screen rotations captured during baseline sessions. This applies to portrait and landscape rotations on Android and iOS devices.
 
 Existing test cases that include screen rotations do not require re-recording.
-
-// Source: KOB-52319 from PR #1013
-
-== Improved Lightning Mode connections
-
-Lightning Mode connections on iOS and Android devices are less likely to disconnect during session startup. If a device stream cannot be established, the session ends with an error instead of remaining active without video.
 
 // Source: KOB-56900 from PR #1056
 
