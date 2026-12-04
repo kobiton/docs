@@ -14,26 +14,23 @@ Cloud release notes are typically published weekly and summarize changes since t
 
 == Kobiton for Codex CLI
 
-* The Codex CLI plugin now includes `automate:setup` and `automate:doctor` skills. Previously, Codex CLI users could not write credentials, so the `kobiton` CLI and the device skills failed with `Missing KOBITON_USER KOBITON_API_KEY`.
-** Run `$automate:setup`, or select it from `/skills`, to fetch credentials from the signed-in Kobiton MCP server and write `~/.kobiton/.credentials`. Your API key does not appear in the chat.
-** Run `$automate:doctor` to check the CLI, credentials file, profile, and virtualUSB client.
-** Setup works on macOS, Linux, and Windows with Git Bash.
+Codex CLI users can now set up and verify their Kobiton configuration directly from Codex CLI using the `$automate:setup` and `$automate:doctor` skills.
 
 // Source: KOB-56835 from PR #1038
 // https://github.com/kobiton/docs/pull/1038
 
-== Appium sessions on deviceConnect hosts
+== Parallel Appium sessions keep running on a shared host
 
-Active Appium 2 and Appium 3 sessions on a deviceConnect host, including iOS sessions, no longer fail with a `Connection refused` error about 10 minutes after an Android Appium session on the same host ends. The issue affected deviceConnect 2611.19.
+Appium 2 and Appium 3 sessions continue running when an Android Appium session on the same deviceConnect host ends.
 
 // REVIEWER NOTE (KOB-56835): Confirm the deviceConnect version that includes this fix. The ticket states only that it ships in a deviceConnect update.
 
 // Source: KOB-56724 from PR #1028
 // https://github.com/kobiton/docs/pull/1028
 
-== Basic Appium sessions no longer leave devices stuck after cleanup fails
+== Devices stay available between basic Appium sessions
 
-- After a basic Appium session (`kobiton:runtime` set to `appium`) ends, the session cleanup now continues after a failed step, and the device accepts new sessions. Previously, a device refused every new session with `This device can't be linked because it is no longer active` while Kobiton Portal still showed the device as available. This could happen when the session was ended by the idle timeout, terminated while the script was still sending commands, or ended by the script.
+A device accepts new basic Appium sessions (`kobiton:runtime` set to `appium`) as soon as the previous session ends, even when the previous session's cleanup encounters a failed step.
 
 // REVIEWER NOTE (KOB-56724): Jira has no fix version or release label. The current-release
 // signals are the Wait For Deployment status and the Release Notes field value (Release Email).
@@ -54,145 +51,172 @@ Active Appium 2 and Appium 3 sessions on a deviceConnect host, including iOS ses
 // Source: KOB-55811 from PR #1007
 // https://github.com/kobiton/docs/pull/1007
 
-== Accurate error message when a device is still being released
+== Improved error message for Appium sessions during device cleanup
 
-Appium session requests for a device that is still being released from a previous session now return a message that the device is in a cleanup session. Previously, these requests returned `There are no devices that satisfy your filter criteria`, even though the device matched the requested capabilities.
-
-* While a matching device is still being released, the session request returns a message that the device is in a cleanup session. Retry the request after the device is released.
-* Appium Turbo Test sessions return a message that the device is in use when the matching device is in use by another session.
+Appium session requests for a device undergoing cleanup return an error message indicating that the device is in a cleanup session.
 
 // Source: KOB-56615 from PR #998
 // https://github.com/kobiton/docs/pull/998
 
-== Appium 2 sessions start after a deviceConnect upgrade on macOS hosts
+== Basic Appium 2 sessions after a deviceConnect upgrade
 
-* Appium 2 sessions that set `kobiton:runtime` to `appium` now start reliably on macOS hosts after a deviceConnect upgrade. Previously, these sessions could fail with a DC-500 error. Xium sessions and other sessions that don't set `kobiton:runtime` to `appium` were not affected.
-* Installing a deviceConnect build that includes this fix repairs an affected macOS host without a restart.
+Basic Appium 2 sessions (`kobiton:runtime` set to `appium`) start on macOS hosts after a deviceConnect upgrade. Previously, affected sessions could fail to start with a DC-500 error.
+
+Upgrading deviceConnect resolves the issue without requiring a host restart.
 
 // REVIEWER NOTE (KOB-56615): The ticket does not include a fix version or release label. Confirm the release that ships this fix, and whether the entry belongs in Cloud release notes, Standalone release notes, or both.
 
+// Source: KOB-52640 from PR #1046
+// https://github.com/kobiton/docs/pull/1046
 
-// Source: KOB-56526 from PR #1035
+== Improved `hideKeyboard` in Appium automation sessions
+
+In Appium automation sessions, `mobile: hideKeyboard` (and `driver.hideKeyboard()` in the Appium Java client) hides the on-screen keyboard, whether or not you pass options such as `key` or `strategy`.
+
+// Source: KOB-52723 from PR #1044
+// https://github.com/kobiton/docs/pull/1044
+
+== Android language and locale capabilities in Appium automation sessions
+
+In Appium automation sessions on Android devices, the `appium:language` and `appium:locale` capabilities set the device language and locale to the requested values at session start.
+
+// REVIEWER NOTE (KOB-52723): The fix ships in deviceConnect. Confirm the deviceConnect build that includes it before this entry is released.
+// REVIEWER NOTE (KOB-52723): Jira Impact Analysis says the change also affects other device agent features that use hidden Android APIs (settings reset, camera injection). It does not confirm a customer-visible change for those features, so they are not mentioned here.
+
+// Source: KOB-56634 from PR #1061
+// https://github.com/kobiton/docs/pull/1061
+
+== Crash reports for basic Appium sessions in Session Explorer
+
+Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
+
+
+== Native framework testing improvements
+
+Native XCUITest tests can run using the XCUITest runner in deviceConnect instead of `xcodebuild`. Set the test framework to `kobiton-xcuitest` to use this runner. The built-in runner does not support iOS 17.0 through 17.3.
+
+Native XCUITest runs started with `kobiton test run --stream` surface setup and launch failures before any test executes. When the test runner fails to launch, the Kobiton CLI prints the reason reported by Xcode and exits with a non-zero status. A run that exceeds the session timeout prints a session-timeout message.
+
+Environment variables passed to XCUITest and UIAutomator runs now reach the test, and failed XCUITest test commands show a `FAILED` status.
+
+For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
+
+// Sources:
+// KOB-56526 from PR #1035
 // https://github.com/kobiton/docs/pull/1035
-
-== Error reporting for native XCUITest runs
-
-XCUITest runs started with `kobiton test run --stream` now report failures that happen before any test finishes.
-
-* A run in which no test finishes, such as when the test runner fails to launch, now ends with an error instead of being reported as successful. The CLI prints the reason reported by Xcode and exits with a non-zero status.
-* A run that does not finish within the session timeout prints a session-timeout message.
-* A failing test no longer causes the test suite to run again.
-* XCUITest runs on iOS 15 and iOS 16 devices no longer fail before any test runs because Xcode reported that the device does not support the `arch` option.
-
-For command details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`].
-
-// REVIEWER NOTE (KOB-56526): The ticket has no fixVersion. The CLI shows the error reason only after the matching server update is deployed. Confirm the release window and the deviceConnect version Standalone customers need. iOS 15 and iOS 16 runs were verified with Xcode 26.2; engineering notes that Xcode 26.4 and later refuse app-hosted test runners on physical iOS 15 and iOS 16 devices, so confirm whether this limitation belongs in the entry.
-
-// Source: KOB-55764 from PR #1034
+// KOB-55764 from PR #1034
 // https://github.com/kobiton/docs/pull/1034
-
-== XCUITest on the deviceConnect built-in runner
-
-Native framework XCUITest runs can now use the deviceConnect built-in XCUITest runner instead of `xcodebuild`. This avoids `xcodebuild` errors such as `Unable to find a device matching the provided destination specifier`.
-
-* Set the test framework to `kobiton-xcuitest` to use the built-in runner, for example with the `kobiton test run` CLI command.
-* Test plans, individual tests, and environment variables work the same way as in `xcuitest` runs.
-* Runs that use `xcuitest` are unchanged and continue to use `xcodebuild`.
-* The built-in runner requires a deviceConnect version that supports it. On an older version, the session ends immediately with a message to update deviceConnect or run the tests as XCUITest.
-* The built-in runner does not support simulators or iOS 17.0 through 17.3.
-
-This release also includes these native framework test fixes:
-
-* Environment variables passed to XCUITest and UIAutomator native framework test runs now reach the test.
-* Failed XCUITest test commands now show a `FAILED` status.
-
-// REVIEWER NOTE (KOB-55764): Confirm the minimum deviceConnect version that supports the built-in XCUITest runner, and whether Kobiton-hosted devices support it at release.
-
-For details, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
 // Source: KOB-56603 from PR #1033
 // https://github.com/kobiton/docs/pull/1033
 
-== Signed iOS app installs in parallel Kobiton CLI test runs
+== Improved app signing for parallel iOS test runs
 
-Parallel `kobiton test run --stream` runs of the same iOS app version on one host now install a signed copy of the app and test runner that is valid for each device. Previously, every device on the host could receive the copy signed for the first device, even when that copy was not valid for the other devices.
+Parallel `kobiton test run --stream` runs install an appropriately signed app on each device, including devices that use different provisioning profiles.
 
-* Devices covered by the same provisioning profile share one signed copy. A device covered by a different profile receives its own copy.
-* `kobiton app sign` shows the binary key of the signed copy in a `Binary Key` line.
-* The signed app version endpoint in the Kobiton API v2, `+GET /v2/apps/{appId}/versions/{id}/signed/{udid}+`, returns the binary key in a new `app_binary_key` field. Existing clients that do not read the field are not affected.
+The `kobiton app sign` command displays the signed app's binary key, which is also available in the `app_binary_key` field of Kobiton API v2 responses for signed app versions.
 
 For command details, see xref:kobiton-cli:cli-commands.adoc#_app_sign[`app sign`].
+
+// Source: KOB-55538 from PR #1016
+// https://github.com/kobiton/docs/pull/1016
+
+== Screen rotation support in Scriptless test runs
+
+Scriptless test runs reproduce screen rotations captured during baseline sessions. This applies to portrait and landscape rotations on Android and iOS devices.
+
+Existing test cases that include screen rotations do not require re-recording.
 
 // Source: KOB-55808 from PR #1029
 // https://github.com/kobiton/docs/pull/1029
 
-== Optional health check for Xcode device connectivity
+// REVIEWER NOTE (KOB-55808): HOLD FROM THIS RELEASE pending SME confirmation
+// of Cloud applicability. This fix adds an optional Xcode connectivity health
+// check for Mac mini hosts in a deviceConnect lab, enabled via a dc.ini
+// setting. Confirm whether Cloud customers manage their own Mac mini hosts in
+// a way that makes this entry relevant. Entry text below is preserved for
+// reuse pending decision.
 
-deviceConnect can now check whether Xcode on the Mac mini host can use each connected iOS or iPadOS 17 and later device. When the check finds a problem, such as Developer Mode turned off or a device that is not paired with the host, the device displays a health warning with the reason on the Device Management page.
-
-* The check is off by default. Turn it on for a Mac mini host by setting `IOSDeviceController.CheckXcodeConnectivity=true` in the `dc.ini` file.
-* Simulators, devices running iOS or iPadOS 16 and earlier, and Android devices are not checked.
-
-For setup steps and warning messages, see xref:device-lab-management:deviceConnect/check-xcode-device-connectivity.adoc[].
+// == Optional health check for Xcode device connectivity
+//
+// deviceConnect can now check whether Xcode on the Mac mini host can use each connected iOS or iPadOS 17 and later device. When the check finds a problem, such as Developer Mode turned off or a device that is not paired with the host, the device displays a health warning with the reason on the Device Management page.
+//
+// * The check is off by default. Turn it on for a Mac mini host by setting `IOSDeviceController.CheckXcodeConnectivity=true` in the `dc.ini` file.
+// * Simulators, devices running iOS or iPadOS 16 and earlier, and Android devices are not checked.
+//
+// For setup steps and warning messages, see xref:device-lab-management:deviceConnect/check-xcode-device-connectivity.adoc[].
 
 // Source: KOB-56272 from PR #1027
 // https://github.com/kobiton/docs/pull/1027
 
-== deviceConnect Console no longer exposes account credentials
+// REVIEWER NOTE (KOB-56272): HOLD FROM THIS RELEASE pending SME confirmation
+// of Cloud applicability. deviceConnect Console is surfaced to Standalone /
+// self-managed customers who log in to an on-prem deviceConnect host. Confirm
+// whether Cloud customers encounter the Console or the exported log bundles
+// described below. Entry text below is preserved for reuse pending decision.
 
-The deviceConnect Console *System* page and exported log bundles no longer expose sensitive account data, and the `devices.csv` schema in exported log bundles has changed.
-
-- Password salts and API tokens of the user who has a device retained are no longer included.
-- In `devices.csv`, the `RetainedBy`, `Events`, `StateInfo`, and `IsNew` columns are removed. The device identifier previously reported in `StateInfo` is now in the `KobitonVendorUniqueIdentifier` column. *Update tooling that parses `devices.csv` to use the new column.*
+// == deviceConnect Console no longer exposes account credentials
+//
+// The deviceConnect Console *System* page and exported log bundles no longer expose sensitive account data, and the `devices.csv` schema in exported log bundles has changed.
+//
+// - Password salts and API tokens of the user who has a device retained are no longer included.
+// - In `devices.csv`, the `RetainedBy`, `Events`, `StateInfo`, and `IsNew` columns are removed. The device identifier previously reported in `StateInfo` is now in the `KobitonVendorUniqueIdentifier` column. *Update tooling that parses `devices.csv` to use the new column.*
 
 // Source: KOB-56648 from PR #1005
 // https://github.com/kobiton/docs/pull/1005
 
-== macOS Local Network privacy no longer blocks deviceConnect silently
+// REVIEWER NOTE (KOB-56648): HOLD FROM THIS RELEASE pending SME confirmation
+// of Cloud applicability. This change addresses macOS Local Network privacy
+// on hosts that run deviceConnect, a self-managed-host surface. Confirm
+// whether Cloud customers encounter this condition and whether the entry
+// belongs in Cloud release notes. Entry text below is preserved for reuse
+// pending decision.
 
-* deviceConnect on macOS 15 and later no longer fails silently when macOS Local Network privacy blocks it after a deviceConnect update. Previously, blocked connections to Kobiton Portal or to Bluetooth modules on the host machine's subnet were reported only as `No route to host` or `Network unreachable`.
-* Added a message that names macOS Local Network privacy as the cause when it blocks deviceConnect, and points to *System Settings > Privacy & Security > Local Network*. The message appears as a banner in the deviceConnect Console and on its login page, and in the error for an affected Bluetooth module.
-
-After installing this update, macOS hosts that reach a Kobiton Portal or Bluetooth module on their own subnet ask once to allow `dc-services` to find devices on local networks. Choose *Allow*. Later deviceConnect updates keep this approval. Connections to Kobiton Cloud and other routed connections are not affected.
-
+// == macOS Local Network privacy no longer blocks deviceConnect silently
+//
+// * deviceConnect on macOS 15 and later no longer fails silently when macOS Local Network privacy blocks it after a deviceConnect update. Previously, blocked connections to Kobiton Portal or to Bluetooth modules on the host machine's subnet were reported only as `No route to host` or `Network unreachable`.
+// * Added a message that names macOS Local Network privacy as the cause when it blocks deviceConnect, and points to *System Settings > Privacy & Security > Local Network*. The message appears as a banner in the deviceConnect Console and on its login page, and in the error for an affected Bluetooth module.
+//
+// After installing this update, macOS hosts that reach a Kobiton Portal or Bluetooth module on their own subnet ask once to allow `dc-services` to find devices on local networks. Choose *Allow*. Later deviceConnect updates keep this approval. Connections to Kobiton Cloud and other routed connections are not affected.
+//
 // REVIEWER NOTE (KOB-56648): "Later deviceConnect updates keep this approval" is the intended outcome of the fix. QA confirmed it only through a simulated update, because no build with a newer .NET SDK exists yet. Confirm the wording before publishing.
 
 // Source: KOB-56759 from PR #1025
 // https://github.com/kobiton/docs/pull/1025
 
-== Device logs
+== Improved handling of large device logs
 
-Sessions with a device log larger than 5 GB are now processed once and finish without a combined device log. Previously, such sessions were retried repeatedly after they ended, which slowed down device log processing. Device metrics, network capture, and log bundle are still available for these sessions. All other sessions are unchanged.
+Sessions that generate more than 5 GB of device logs complete with device metrics, network capture, and log bundles available. A combined device log is not generated for these sessions.
 
-Kobiton Support can retrieve the raw device log of such a session for 7 days after the session ends.
+Kobiton Support can retrieve the raw device log for seven days after the session ends.
 
 // REVIEWER NOTE (KOB-56759): The 5 GB limit applies to Kobiton Cloud. Standalone deployments have no size limit for device logs. Confirm that this entry belongs in the Cloud release notes only.
 // REVIEWER NOTE (KOB-56759): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
 
+// Source: KOB-56900 from PR #1056
+// https://github.com/kobiton/docs/pull/1056
+
+== Improved deviceConnect stability
+
+Resolved excessive memory consumption during ongoing device activity that could cause deviceConnect to restart.
+
 // Source: KOB-56786 from PR #1022
 // https://github.com/kobiton/docs/pull/1022
 
-== Virtual device badge in session headers
+== Virtual Device badge for Android emulators
 
-Sessions on iOS simulators and Android emulators now show a *Virtual Device* badge in the session header, so you can tell a virtual session from a real-device session without opening *More info* or the *Overview* tab.
+Android emulator sessions display a *Virtual Device* badge in the session header during manual sessions and in Session Explorer.
 
-* In a manual session, the badge appears after the OS version, before *More info*.
-* In Session Explorer, the badge appears after the OS version on the *Explorer* and *Overview* tabs, including for virtual-device sessions recorded before this release.
-
-Sessions on real devices do not show the badge. For details, see xref:manual-testing:start-a-virtual-session.adoc#_identify_a_virtual_session[Identify a virtual session].
+For details, see xref:manual-testing:start-a-virtual-session.adoc#_identify_a_virtual_session[Identify a virtual session].
 
 // Source: KOB-53969 from PR #1020
 // https://github.com/kobiton/docs/pull/1020
 
-== Device tag matching in automation sessions
+== Improved device tag matching in automation sessions
 
-A device tag name now matches only tags that are visible to you: _Org_ tags and your own _Me_ tags. Another user's _Me_ tag never matches your session request, even when it has the same name as an _Org_ tag.
+Automation session requests that select devices by tag name match *Org* tags and the requesting user's *Me* tags. Another user's *Me* tag with the same name does not interfere with device selection.
 
-* Session requests that select devices by several device tags now match correctly when one of the tag names is also used by another user's _Me_ tag in the same organization. Previously, such requests found no device and timed out.
-* When `kobiton:deviceTagType` or the Turbo Test Execution `device_tag_type` parameter is set to `private`, only your own _Me_ tags match.
-* In the Kobiton API v2, the tag name filter of `GET /v2/devices` ignores other users' _Me_ tags, and `tags.private_tags` lists only your own _Me_ tags.
-
-A request that matched devices only through another user's _Me_ tag no longer matches those devices.
+Scripts that previously selected devices using another user's *Me* tags must use an *Org* tag or a tag belonging to the requesting user.
 
 For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
 
@@ -201,78 +225,63 @@ For details, see xref:automation-testing:capabilities/available-capabilities.ado
 
 == Provisioning profile details for iOS app versions
 
-The version details of an iOS app in *Apps* now include a *Signing* section that shows what the app's provisioning profile covers.
+The version details of an iOS app in *Apps* include a *Signing* section with provisioning profile information, including device coverage and expiration.
 
-* The *Signing* section shows the profile type, devices covered, profile expiration date, and entitlements.
-* For Ad Hoc and Development profiles, *Devices covered* shows how many of your lab's iOS devices are included in the profile.
-* Versions uploaded before signing analysis was available show `Not analyzed yet`.
-* In the Kobiton API, the `signing` object in v2 app and app version responses includes `devices_covered`, with `covered` and `total` device counts.
+In Kobiton API v2, app and app version responses include a `signing.devices_covered` object with `covered` and `total` device counts.
 
 For details, see xref:apps:app-metadata.adoc#_signing[Signing].
 
-// Source: KOB-56208 from PR #1017
+// Source: KOB-56746 from PR #1014
+// https://github.com/kobiton/docs/pull/1014
+
+== API response types and test-run ordering
+
+In Kobiton API responses, 64-bit ID fields such as `order_id` and `command_id` return as JSON numbers. Integrations that parse these fields as strings should accept numbers.
+
+For a test run with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` returns them in run order (1, 2, …, 10) instead of alphabetical order (1, 10, 2, …).
+
+// REVIEWER NOTE (KOB-56746): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
+
+// Sources:
+// KOB-56208 from PR #1017
 // https://github.com/kobiton/docs/pull/1017
-
-== Long values no longer overlap in PNG report exports
-
-* PNG exports of analytics reports now fit long table values within their own column instead of overlapping the next column. Examples include iOS UDIDs in the *Most Used Devices* table of the Usage Dashboard.
-** Each table column is now sized to fit its values, and the image widens to fit the widest table.
-** A value that is too long for its column ends with an ellipsis (…) instead of overlapping the next column.
-** PNG exports are drawn at twice the previous resolution, so text stays sharp when zoomed.
-** CSV exports are unchanged.
-
-// Source: KOB-55659 from PR #1015
+// KOB-55659 from PR #1015
 // https://github.com/kobiton/docs/pull/1015
 
-== Report descriptions and Category filter in Analytics Reports
+== Improved Analytics Reports page and PNG exports
 
-The Analytics Reports page shows what each report is for and lets you filter the list by category.
-
-* A *Description* column replaces the *Last synced at* column in the reports list. Long descriptions are shortened. Hover over a shortened description to see the full text.
-* Each report page shows the report description below *Last synced*.
-* A *Category* filter next to *Search* narrows the list to the selected categories. Search text and selected categories apply together.
+The Analytics Reports page displays report descriptions and a *Category* filter alongside *Search*. PNG exports render long table values cleanly within their columns.
 
 // Source: KOB-52319 from PR #1013
 // https://github.com/kobiton/docs/pull/1013
 
-== More reliable Lightning Mode connections
+== Improved Lightning Mode connections
 
-Lightning Mode sessions on iOS and Android devices start and stay connected more reliably.
-
-* Lightning Mode no longer ends while it is starting, or about a second after it starts.
-* If the secure connection for the device stream can't be set up, the session now ends with an error instead of staying open with no video.
-* In browsers that support AES-GCM encryption, such as Chrome, the Lightning Mode stream now uses AES-GCM. Other browsers continue to use the same encryption as before.
+Lightning Mode connections on iOS and Android devices are less likely to disconnect during session startup. If a device stream cannot be established, the session ends with an error instead of remaining active without video.
 
 // REVIEWER NOTE (KOB-52319): Confirm which deployments receive this change (Cloud, Standalone, or both) before placing this entry in a release page.
-
-// Source: KOB-52318 from PR #1012
-// https://github.com/kobiton/docs/pull/1012
-
-== Lightning Mode security update
-
-Gigacap now includes libnice 0.1.24, the networking library that Lightning Mode uses to connect to devices. This version fixes a heap overflow vulnerability in TURN relay connections over TCP.
-
-Lightning Mode sessions on iOS and Android devices work the same as before.
-
-// REVIEWER NOTE (KOB-52318): This change ships in the same Gigacap build as KOB-52319
-// (libsrtp update). Consider combining both into one security entry when assembling the release.
 
 // Source: KOB-55841 from PR #1001
 // https://github.com/kobiton/docs/pull/1001
 
-== Per-app re-sign mode for iOS apps in the Kobiton API
+// REVIEWER NOTE (KOB-55841): HOLD FROM THIS RELEASE. This release only scaffolds API
+// fields; the stored per-app re-sign mode has no runtime effect. No app is re-signed
+// differently as a result of setting it. Publish this entry when the feature actually
+// changes how apps are installed. Entry text below is preserved for reuse at that time.
 
-The Kobiton API now stores a re-sign mode for each iOS app and returns the mode that applies to the app. The mode applies to every version of the app, including versions uploaded later.
-
-* Set an iOS app's re-sign mode with the new `PUT /v2/apps/{id}/resign-mode` endpoint. Accepted values are `ORG_DEFAULT`, `AUTO`, `ALWAYS`, and `NEVER`.
-* Every existing and newly uploaded iOS app starts with `ORG_DEFAULT`. While an app uses `ORG_DEFAULT`, its effective mode is the organization's default re-sign mode.
-* `GET /v2/apps` and `GET /v2/apps/{id}` return three new fields for iOS apps: `resign_mode`, `effective_mode`, and `inherited`. `GET /v1/apps` and `GET /v1/apps/{id}` return the same fields as `resignMode`, `effectiveMode`, and `inherited`. Apps on other platforms don't include these fields.
-* The app's uploader, an organization admin, or a user whose role has the *View all applications* permission can change the mode.
-* The endpoint returns `400` for an app that isn't an iOS app or for a value other than the four accepted values. It returns `404` if you can't see the app or aren't allowed to change it.
-
-The stored mode does not change how apps are installed yet.
-
-If your API client validates responses against a strict schema, update the schema to allow the new fields on iOS apps.
+// == Per-app re-sign mode for iOS apps in the Kobiton API
+//
+// The Kobiton API now stores a re-sign mode for each iOS app and returns the mode that applies to the app. The mode applies to every version of the app, including versions uploaded later.
+//
+// * Set an iOS app's re-sign mode with the new `PUT /v2/apps/{id}/resign-mode` endpoint. Accepted values are `ORG_DEFAULT`, `AUTO`, `ALWAYS`, and `NEVER`.
+// * Every existing and newly uploaded iOS app starts with `ORG_DEFAULT`. While an app uses `ORG_DEFAULT`, its effective mode is the organization's default re-sign mode.
+// * `GET /v2/apps` and `GET /v2/apps/{id}` return three new fields for iOS apps: `resign_mode`, `effective_mode`, and `inherited`. `GET /v1/apps` and `GET /v1/apps/{id}` return the same fields as `resignMode`, `effectiveMode`, and `inherited`. Apps on other platforms don't include these fields.
+// * The app's uploader, an organization admin, or a user whose role has the *View all applications* permission can change the mode.
+// * The endpoint returns `400` for an app that isn't an iOS app or for a value other than the four accepted values. It returns `404` if you can't see the app or aren't allowed to change it.
+//
+// The stored mode does not change how apps are installed yet.
+//
+// If your API client validates responses against a strict schema, update the schema to allow the new fields on iOS apps.
 
 // -----------------------------------------------------------------------------
 // Temporary review section
@@ -291,28 +300,6 @@ If your API client validates responses against a strict schema, update the schem
 * `PUT /v1/organizations/:orgId/settings` now returns `404` and makes no changes when the request targets an organization other than the caller's own. Previously, the endpoint accepted such requests. Requests for your own organization, including saves from *Settings* > *Other Settings* in Kobiton Portal, work as before.
 
 // REVIEWER NOTE (KOB-56645): This entry describes a security fix. Confirm that the public wording and level of detail follow the disclosure policy for security fixes before publication.
-
-// Source: KOB-52640 from PR #1046
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1046
-
-== Hide the keyboard without options in Xium sessions
-
-In Xium automation sessions, `mobile: hideKeyboard` now hides the on-screen keyboard when the command is sent without options. This includes `driver.hideKeyboard()` in the Appium Java client. These calls previously failed with `RuntimeBinderException: Cannot perform runtime binding on a null reference.` and the keyboard stayed on screen.
-
-* Calls that pass options, such as `key` or `strategy`, behave as before.
-* Basic Appium 2 sessions are not affected.
-
-// Source: KOB-52723 from PR #1044
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1044
-
-== Android language and locale capabilities in XIUM sessions
-
-XIUM automation sessions on affected Android devices now start when the `appium:language` and `appium:locale` capabilities are set, and the device language and locale are set to the requested values. Previously, session creation returned a `SessionNotCreatedException` error with a `DeviceControlException`, and the device language did not change.
-
-// REVIEWER NOTE (KOB-52723): The fix ships in deviceConnect. Confirm the deviceConnect build that includes it before this entry is released.
-// REVIEWER NOTE (KOB-52723): Jira Impact Analysis says the change also affects other device agent features that use hidden Android APIs (settings reset, camera injection). It does not confirm a customer-visible change for those features, so they are not mentioned here.
 
 // Source: KOB-55957 from PR #1036
 // Review status: Jira status at collection = Wait For Deployment
@@ -347,21 +334,6 @@ Existing setup methods, including adding the server URL manually, continue to wo
 // REVIEWER NOTE (KOB-54703): Do not add a claim that Kobiton appears in the VS Code "MCP Servers" list. Per the ticket, that list comes from a separately curated GitHub registry that does not list Kobiton yet.
 // REVIEWER NOTE (KOB-54703): The registry entry points to the standard Kobiton Cloud server URL. Confirm whether this entry should state that Standalone and custom-domain environments still need the local plugin setup.
 
-// Source: KOB-54263 from PR #1024
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1024
-
-== Find element by image in basic Appium sessions
-
-Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) now works in sessions that set `kobiton:runtime` to `appium`, `appium2` or `appium3`. Previously, these requests failed with `Failed to read screenshot`.
-
-* Image locator requests are handled by the Appium images plugin.
-* Image-match settings, such as `imageMatchThreshold` and `imageMatchMethod`, are passed to Appium as sent.
-* The images plugin is now included with the Appium 2 and Appium 3 servers in deviceConnect, so no manual installation is required.
-* Finding elements by image in Xium sessions is unchanged.
-
-// REVIEWER NOTE (KOB-54263): The ticket has no fixVersion. The fix needs both a server update and a new deviceConnect build, which bundles the images plugin. Confirm the release window, and the deviceConnect version Standalone customers need, before including this entry on a release page.
-
 // Source: KOB-56664 from PR #1023
 // Review status: Jira status at collection = Wait For Deployment
 // https://github.com/kobiton/docs/pull/1023
@@ -372,52 +344,6 @@ Sessions can now start as soon as all Kobiton services are ready. Previously, se
 
 // REVIEWER NOTE (KOB-56664): The fix was verified on a Kobiton-hosted test environment only. No Standalone build with the fix was available for testing. Confirm whether this entry belongs in the Cloud release notes, the Standalone release notes, or both before publishing.
 
-// Source: KOB-56746 from PR #1014
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1014
-
-== API response types and test-run ordering
-
-* *API response types:* Some API fields read from 64-bit database columns are now returned as JSON numbers instead of numeric strings. Integrations that parse these fields as strings should also accept numbers:
-** `GET /v2/test-cases/{testCaseId}`: `steps[].order_id`.
-** `GET /v2/validations` and `GET /v2/validations/flex-correct`: `items[].command_id` and `items[].test_step.order_id`.
-** `GET /v2/test-runs/{testRunId}` with revisit actions included: `order_id` on each revisit action, live remediation action and agent action.
-** The usage report endpoints under `/v1/predefined-report/usage-report/` (Appium script, crash, response time and accessibility validation): the `nQuantities` and `nScreens` counts.
-** The MCP tools that return the same data (`getTestCase`, `listFlexCorrects`).
-+
-Command IDs in other API responses were already numbers and are unchanged.
-* *Test run details:* For a test run with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` now lists them in their run order (1, 2, … 10) instead of text order (1, 10, 2, …).
-
-// REVIEWER NOTE (KOB-56746): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
-
-// Source: KOB-55538 from PR #1016
-// Review status: Jira status at collection = Deployed
-// https://github.com/kobiton/docs/pull/1016
-
-== Scriptless test runs replay captured screen rotations
-
-* Screen rotations captured in a baseline session are now replayed during a Scriptless test run, so later steps find their elements. Previously, the device stayed in its original orientation.
-** A rotation to landscape now rotates the device during the test run on Android and iOS. A rotation back to portrait is also replayed.
-** Existing test cases that include a rotation now replay it correctly, without re-recording.
-** Taps and swipes captured after a rotation land on the intended position.
-** If the app under test cannot rotate, the test run continues instead of stopping.
-
-// Source: KOB-56698 from PR #995
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/995
-
-== Security updates for Standalone
-
-- The Kobiton Portal, user guide, and help widget images for Standalone deployments now use nginx 1.30.7. This update addresses known security vulnerabilities in the web server and system packages of the previous images.
-- The user guide and help widget move from the nginx 1.31.x mainline release to the 1.30.7 stable release, so security scanners may report a lower nginx version number for these images than before.
-- Web server configuration and served content are unchanged.
-
-// REVIEWER NOTE (KOB-56698): This ticket publishes the updated images, but rollout to Standalone is
-// tracked separately in KOB-56700, which is not yet complete. Confirm the Standalone release that
-// includes these images before publishing this entry.
-// REVIEWER NOTE (KOB-56698): Confirm that naming the nginx version publicly is acceptable. The
-// hosted API documentation and API v1 documentation changes are intentionally excluded because they
-// have no customer-visible effect or are tracked in a ticket that has not shipped.
 
 == Component versions
 
