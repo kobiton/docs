@@ -10,85 +10,14 @@ Cloud release notes are typically published weekly and summarize changes since t
 // Gazette harvest only. Editor prepares final publication structure.
 
 // Source: KOB-56481 from PR #1039
-// https://github.com/kobiton/docs/pull/1039
 
 == Kobiton for Codex CLI
 
 Codex CLI users can now set up and verify their Kobiton configuration directly from Codex CLI using the `$automate:setup` and `$automate:doctor` skills.
 
-// Source: KOB-56835 from PR #1038
-// https://github.com/kobiton/docs/pull/1038
-
-== Improved parallel Appium session handling
-
-Appium 2 and Appium 3 sessions continue running when an Android Appium session on the same deviceConnect host ends.
-
-// REVIEWER NOTE (KOB-56835): Confirm the deviceConnect version that includes this fix. The ticket states only that it ships in a deviceConnect update.
-
-// Source: KOB-56724 from PR #1028
-// https://github.com/kobiton/docs/pull/1028
-
-== Improved device availability after Appium session cleanup
-
-A device accepts new basic Appium sessions (`kobiton:runtime` set to `appium`) as soon as the previous session ends, even when the previous session's cleanup encounters a failed step.
-
-// REVIEWER NOTE (KOB-56724): Jira has no fix version or release label. The current-release
-// signals are the Wait For Deployment status and the Release Notes field value (Release Email).
-// Confirm the target publication date and page (Cloud weekly page versus Standalone/Hybrid page).
-// The reproductions and verification in Jira are on Cloud; Standalone applicability is not stated.
-//
-// REVIEWER NOTE (KOB-56724): Xium sessions (no `kobiton:runtime` capability) were not affected,
-// per Jira. The entry names basic Appium sessions only.
-//
-// REVIEWER NOTE (KOB-56724): The Jira impact field also states that when a cleanup step fails, a
-// script that ends its basic Appium session now gets a success response instead of an error. This
-// is omitted from the entry to keep it focused. Add it if the docs team considers it useful.
-//
-// REVIEWER NOTE (KOB-56724): An unnamed Jira custom field on the ticket is set to "Internal".
-// The evidence package does not resolve the field name. Confirm that this value does not mean
-// the change is excluded from public release notes.
-
-// Source: KOB-55811 from PR #1007
-// https://github.com/kobiton/docs/pull/1007
-
-== Improved error message for Appium sessions during device cleanup
-
-Appium session requests for a device undergoing cleanup return an error message indicating that the device is in a cleanup session.
-
-// Source: KOB-56615 from PR #998
-// https://github.com/kobiton/docs/pull/998
-
-== Appium 2 session startup after deviceConnect upgrades
-
-Basic Appium 2 sessions (`kobiton:runtime` set to `appium`) start on macOS hosts after a deviceConnect upgrade. Previously, affected sessions could fail to start with a DC-500 error.
-
-Upgrading deviceConnect resolves the issue without requiring a host restart.
-
-// REVIEWER NOTE (KOB-56615): The ticket does not include a fix version or release label. Confirm the release that ships this fix, and whether the entry belongs in Cloud release notes, Standalone release notes, or both.
-
-// Source: KOB-52640 from PR #1046
-// https://github.com/kobiton/docs/pull/1046
-
-== Keyboard dismissal in Appium automation
-
-In Appium automation sessions, `mobile: hideKeyboard` (and `driver.hideKeyboard()` in the Appium Java client) hides the on-screen keyboard, whether or not you pass options such as `key` or `strategy`.
-
-// Source: KOB-52723 from PR #1044
-// https://github.com/kobiton/docs/pull/1044
-
-== Android language and locale capabilities in Appium automation sessions
-
-In Appium automation sessions on Android devices, the `appium:language` and `appium:locale` capabilities set the device language and locale to the requested values at session start.
-
-// REVIEWER NOTE (KOB-52723): The fix ships in deviceConnect. Confirm the deviceConnect build that includes it before this entry is released.
-// REVIEWER NOTE (KOB-52723): Jira Impact Analysis says the change also affects other device agent features that use hidden Android APIs (settings reset, camera injection). It does not confirm a customer-visible change for those features, so they are not mentioned here.
-
-// Source: KOB-56634 from PR #1061
-// https://github.com/kobiton/docs/pull/1061
-
-== Crash reports for basic Appium sessions in Session Explorer
-
-Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
+// Sources:
+// KOB-56526 from PR #1035
+// KOB-55764 from PR #1034
 
 == Native framework testing improvements
 
@@ -100,14 +29,71 @@ Environment variables passed to XCUITest and UIAutomator runs now reach the test
 
 For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
-// Sources:
-// KOB-56526 from PR #1035
-// https://github.com/kobiton/docs/pull/1035
-// KOB-55764 from PR #1034
-// https://github.com/kobiton/docs/pull/1034
+// Source: KOB-55538 from PR #1016
+
+== Screen rotation support in Scriptless test runs
+
+Scriptless test runs reproduce screen rotations captured during baseline sessions. This applies to portrait and landscape rotations on Android and iOS devices.
+
+Existing test cases that include screen rotations do not require re-recording.
+
+// Source: KOB-52319 from PR #1013
+
+== Improved Lightning Mode connections
+
+Lightning Mode connections on iOS and Android devices are less likely to disconnect during session startup. If a device stream cannot be established, the session ends with an error instead of remaining active without video.
+
+// Source: KOB-56900 from PR #1056
+
+== Improved deviceConnect stability
+
+Resolved excessive memory consumption during ongoing device activity that could cause deviceConnect to restart.
+
+// Source: KOB-56835 from PR #1038
+
+== Improved parallel Appium session handling
+
+Appium 2 and Appium 3 sessions continue running when an Android Appium session on the same deviceConnect host ends.
+
+// Source: KOB-56724 from PR #1028
+
+== Improved device availability after Appium session cleanup
+
+A device accepts new basic Appium sessions (`kobiton:runtime` set to `appium`) as soon as the previous session ends, even when the previous session's cleanup encounters a failed step.
+
+// Source: KOB-55811 from PR #1007
+
+== Improved error message for Appium sessions during device cleanup
+
+Appium session requests for a device undergoing cleanup return an error message indicating that the device is in a cleanup session.
+
+// Source: KOB-56615 from PR #998
+
+== Appium 2 session startup after deviceConnect upgrades
+
+Basic Appium 2 sessions (`kobiton:runtime` set to `appium`) start on macOS hosts after a deviceConnect upgrade. Previously, affected sessions could fail to start with a DC-500 error.
+
+Upgrading deviceConnect resolves the issue without requiring a host restart.
+
+// Source: KOB-52640 from PR #1046
+
+== Keyboard dismissal in Appium automation
+
+In Appium automation sessions, `mobile: hideKeyboard` (and `driver.hideKeyboard()` in the Appium Java client) hides the on-screen keyboard, whether or not you pass options such as `key` or `strategy`.
+
+// Source: KOB-52723 from PR #1044
+
+== Android language and locale capabilities in Appium automation sessions
+
+In Appium automation sessions on Android devices, the `appium:language` and `appium:locale` capabilities set the device language and locale to the requested values at session start.
+
+// Source: KOB-56634 from PR #1061
+
+== Crash reports for basic Appium sessions in Session Explorer
+
+Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
 
 // Source: KOB-56603 from PR #1033
-// https://github.com/kobiton/docs/pull/1033
 
 == Improved app signing for parallel iOS test runs
 
@@ -117,56 +103,7 @@ The `kobiton app sign` command displays the signed app's binary key, which is al
 
 For command details, see xref:kobiton-cli:cli-commands.adoc#_app_sign[`app sign`].
 
-// Source: KOB-55538 from PR #1016
-// https://github.com/kobiton/docs/pull/1016
-
-== Screen rotation support in Scriptless test runs
-
-Scriptless test runs reproduce screen rotations captured during baseline sessions. This applies to portrait and landscape rotations on Android and iOS devices.
-
-Existing test cases that include screen rotations do not require re-recording.
-
-// Source: KOB-56759 from PR #1025
-// https://github.com/kobiton/docs/pull/1025
-
-== Improved handling of large device logs
-
-Sessions that generate more than 5 GB of device logs complete with device metrics, network capture, and log bundles available. A combined device log is not generated for these sessions.
-
-Kobiton Support can retrieve the raw device log for seven days after the session ends.
-
-// REVIEWER NOTE (KOB-56759): The 5 GB limit applies to Kobiton Cloud. Standalone deployments have no size limit for device logs. Confirm that this entry belongs in the Cloud release notes only.
-// REVIEWER NOTE (KOB-56759): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
-
-// Source: KOB-56900 from PR #1056
-// https://github.com/kobiton/docs/pull/1056
-
-== Improved deviceConnect stability
-
-Resolved excessive memory consumption during ongoing device activity that could cause deviceConnect to restart.
-
-// Source: KOB-56786 from PR #1022
-// https://github.com/kobiton/docs/pull/1022
-
-== Virtual Device badge for Android emulators
-
-Android emulator sessions display a *Virtual Device* badge in the session header during manual sessions and in Session Explorer.
-
-For details, see xref:manual-testing:start-a-virtual-session.adoc#_identify_a_virtual_session[Identify a virtual session].
-
-// Source: KOB-53969 from PR #1020
-// https://github.com/kobiton/docs/pull/1020
-
-== Improved device tag matching in automation sessions
-
-Automation session requests that select devices by tag name match *Org* tags and the requesting user's *Me* tags. Another user's *Me* tag with the same name does not interfere with device selection.
-
-Scripts that previously selected devices using another user's *Me* tags must use an *Org* tag or a tag belonging to the requesting user.
-
-For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
-
 // Source: KOB-55843 from PR #1019
-// https://github.com/kobiton/docs/pull/1019
 
 == Provisioning profile details for iOS app versions
 
@@ -176,37 +113,51 @@ In Kobiton API v2, app and app version responses include a `signing.devices_cove
 
 For details, see xref:apps:app-metadata.adoc#_signing[Signing].
 
-// Source: KOB-56746 from PR #1014
-// https://github.com/kobiton/docs/pull/1014
+// Source: KOB-56786 from PR #1022
 
-== Numeric ID fields in API responses
+== Virtual Device badge for Android emulators
 
-In Kobiton API responses, 64-bit ID fields such as `order_id` and `command_id` return as JSON numbers. Integrations that parse these fields as strings should accept numbers.
+Android emulator sessions display a *Virtual Device* badge in the session header during manual sessions and in Session Explorer.
 
-== Test-run ordering in API responses
-
-For test runs with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` returns devices and test cases in run order rather than alphabetical order.
-
-// REVIEWER NOTE (KOB-56746): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
+For details, see xref:manual-testing:start-a-virtual-session.adoc#_identify_a_virtual_session[Identify a virtual session].
 
 // Sources:
 // KOB-56208 from PR #1017
-// https://github.com/kobiton/docs/pull/1017
 // KOB-55659 from PR #1015
-// https://github.com/kobiton/docs/pull/1015
 
 == Improved Analytics Reports page and PNG exports
 
 The Analytics Reports page displays report descriptions and a *Category* filter alongside *Search*. PNG exports render long table values cleanly within their columns.
 
-// Source: KOB-52319 from PR #1013
-// https://github.com/kobiton/docs/pull/1013
+// Source: KOB-53969 from PR #1020
 
-== Improved Lightning Mode connections
+== Improved device tag matching in automation sessions
 
-Lightning Mode connections on iOS and Android devices are less likely to disconnect during session startup. If a device stream cannot be established, the session ends with an error instead of remaining active without video.
+Automation session requests that select devices by tag name match *Org* tags and the requesting user's *Me* tags. Another user's *Me* tag with the same name does not interfere with device selection.
 
-// REVIEWER NOTE (KOB-52319): Confirm which deployments receive this change (Cloud, Standalone, or both) before placing this entry in a release page.
+Scripts that previously selected devices using another user's *Me* tags must use an *Org* tag or a tag belonging to the requesting user.
+
+For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
+
+// Source: KOB-56746 from PR #1014
+
+== Numeric ID fields in API responses
+
+In Kobiton API responses, 64-bit ID fields such as `order_id` and `command_id` return as JSON numbers. Integrations that parse these fields as strings should accept numbers.
+
+// Source: KOB-56746 from PR #1014
+
+== Test-run ordering in API responses
+
+For test runs with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` returns devices and test cases in run order rather than alphabetical order.
+
+// Source: KOB-56759 from PR #1025
+
+== Improved handling of large device logs
+
+Sessions that generate more than 5 GB of device logs complete with device metrics, network capture, and log bundles available. A combined device log is not generated for these sessions.
+
+Kobiton Support can retrieve the raw device log for seven days after the session ends.
 
 == Component versions
 
