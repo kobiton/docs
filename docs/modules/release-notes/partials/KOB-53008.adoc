@@ -1,0 +1,18 @@
+// Source: KOB-53008
+
+== Re-sign iOS apps only when needed, with a mode per app
+
+iOS re-signing is no longer one switch for the whole organization. Each iOS app now has a re-sign mode, so an app that needs its own entitlements, such as Apple Pay, can keep its original signature while other apps are still re-signed.
+
+* Set an app to *Auto*, *Always re-sign*, *Never re-sign*, or *Org default* from its card in *Apps*. The mode applies to every version of the app, including future uploads.
+* The org-wide re-signing setting in *Other settings* becomes an org default mode. Existing organizations keep their current behavior: re-signing on becomes *Always re-sign*, and re-signing off becomes *Never re-sign*. New organizations use *Auto*.
+* With *Auto*, an app installs with its original signature when its provisioning profile covers the session device, such as an Enterprise profile or an Ad Hoc profile that includes the device. The app is re-signed only when the profile doesn't include the device, has expired, or can't be read. If an install with the original signature fails, the app is re-signed and installed once more.
+* See the signing outcome before installing in *Install Apps*, on the install success message, and in the *Signing* column of *Apps Installed* in session details.
+* Expand an iOS version in *Apps* to see its signing details: profile type, devices covered, expiry date, entitlements, and extensions.
+* Apps installed with *Upload File* or *Install From URL* always use the org default.
+* Automation sessions use the app's re-sign mode.
+
+For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
+
+// REVIEWER NOTE (KOB-53008): Confirm which deployments receive this change (Cloud, Standalone, or both) before placing this entry in a release page.
+// REVIEWER NOTE (KOB-53008): Confirm who can change an app's re-sign mode before publishing. The ticket's acceptance flows and a later note disagree.
