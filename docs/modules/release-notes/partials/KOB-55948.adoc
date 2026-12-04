@@ -1,0 +1,13 @@
+// Source: KOB-55948
+
+== iOS app installs follow the re-sign mode
+
+Every iOS app installed during a session now follows the re-sign mode set for the organization and for the app, and the session keeps the signing result of each install.
+
+* In manual, REST API, Appium, XCUITest, and GameDriver sessions, an iOS app is re-signed only when needed, or not at all, as the re-sign mode specifies.
+* When the re-sign mode blocks an install, the install stops immediately with a message that explains why and what to do next.
+* Each iOS install in the session record shows its signing result (re-signed, original, or blocked) and the reason.
+* Android app installs are unchanged.
+
+// REVIEWER NOTE (KOB-55948): The ticket does not name the re-sign modes or where the organization and app modes are set in Kobiton Portal. Confirm that those settings ship in the same release, and add an xref to the settings page once it is documented.
+// REVIEWER NOTE (KOB-55948): Confirm where customers see the per-install signing result, for example Session Explorer, and name that surface in the third bullet.
