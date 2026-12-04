@@ -1,0 +1,68 @@
+= Check that Xcode can use iOS devices
+:navtitle: Check Xcode device connectivity
+
+// Source: KOB-55808
+
+An optional deviceConnect health check confirms that Xcode on the Mac mini host can use each connected iOS or iPadOS device. When the check finds a problem, the device displays a health warning on the xref:device-lab-management:device-management-page.adoc[Device Management] page with the reason.
+
+== Scope
+
+* The check is off by default and is turned on separately for each Mac mini host.
+* Devices running iOS or iPadOS 17 and later are checked.
+* Simulators, devices running iOS or iPadOS 16 and earlier, and Android devices are not checked.
+* Each health check queries Xcode once for every checked device, which takes about one second per device.
+
+== Requirements
+
+* Xcode installed on the Mac mini host.
+* Access to edit the `dc.ini` file on the Mac mini host.
+
+== Turn on the check
+
+. On the Mac mini host, open the `dc.ini` file in `/usr/local/deviceconnect/` with a text editor. Create a backup before making changes.
+. Add the following line under the `[set]` section, not `[config]`:
++
+[source,plaintext]
+----
+IOSDeviceController.CheckXcodeConnectivity=true
+----
+. Save the file.
+. xref:deviceConnect/restart-deviceconnect-services.adoc[Restart deviceConnect services] on the Mac mini host.
+
+== Verify the check
+
+. Sign in to Kobiton Portal and open the xref:device-lab-management:device-management-page.adoc[Device Management] page.
+. Wait for the next device health check.
+. Confirm that iOS and iPadOS 17 and later devices that are paired with the Mac mini host and have Developer Mode turned on remain available with no Xcode warning.
+
+== Resolve Xcode warnings
+
+Each warning message begins with `Xcode cannot use the device:` followed by the reason. A warning does not take the device offline.
+
+[cols="2,2,3"]
+|===
+|Message |Cause |Action
+
+|`Xcode cannot use the device: Developer Mode is not enabled`
+|Developer Mode is turned off on the device.
+|xref:ios-devices/prepare-ios-device.adoc#_turn_on_developer_mode_and_ui_automation[Turn on Developer Mode], then restart the device and confirm that you want to enable Developer Mode.
+
+|`Xcode cannot use the device: not paired with this host`
+|The device is not paired with Xcode on the Mac mini host.
+|Connect the device to the Mac mini host, open Xcode, and tap *Trust* on the device when prompted.
+
+|`Xcode cannot use the device:` followed by an Xcode error
+|Xcode cannot reach the device, or Xcode is not installed on the Mac mini host.
+|Confirm that Xcode is installed on the Mac mini host and that the device is connected. Use the error text to identify the problem.
+|===
+
+After you resolve the cause, the warning clears at the next health check. A deviceConnect restart is not required.
+
+// REVIEWER NOTE (KOB-55808): The ticket description says the check runs before a device is offered for xcodebuild sessions, but QA observed that a device with this warning stays online with Launch enabled. Confirm whether a device with an Xcode warning is still offered for sessions.
+
+== Turn off the check
+
+. Remove the `IOSDeviceController.CheckXcodeConnectivity` line from the `dc.ini` file on the Mac mini host.
+. xref:deviceConnect/restart-deviceconnect-services.adoc[Restart deviceConnect services] on the Mac mini host.
+
+After the restart, Xcode warnings no longer appear for devices on that host.
