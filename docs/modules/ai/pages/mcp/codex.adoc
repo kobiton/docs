@@ -134,20 +134,26 @@ For the Codex CLI, switch to API key authentication by adding an `env_http_heade
 OAuth and API key authentication cannot be used together in the same `.mcp.json`.
 ====
 
+// Source: KOB-56481
+// REVIEWER NOTE (KOB-56481): Confirm the automate plugin version that ships the Codex setup and doctor skills, and whether Git Bash must be installed for setup on Windows.
 === Bootstrap credentials
 
-After installation and OAuth login, run setup to fetch your credentials:
+On the Codex CLI, setup and doctor are plugin skills. Run them with the `$` prefix, or select them from `/skills`.
+
+After installation and OAuth sign-in, run setup to fetch your credentials from the signed-in Kobiton MCP server:
 
 [source,bash]
 ----
-/automate:setup
+$automate:setup
 ----
 
-The bundled SessionStart hook keeps the CLI wrapper installed automatically. To verify everything is wired correctly:
+Setup writes your credentials to `~/.kobiton/.credentials`. Your API key does not appear in the chat. Setup works on macOS, Linux, and Windows with Git Bash.
+
+The bundled SessionStart hook keeps the CLI wrapper installed automatically. To check the CLI, credentials file, profile, and virtualUSB client:
 
 [source,bash]
 ----
-/automate:doctor
+$automate:doctor
 ----
 
 === Run a command
@@ -307,6 +313,15 @@ If using the manual fallback config, also check:
 ----
 grep -A 4 "mcp_servers.kobiton" ~/.codex/config.toml
 ----
+
+// Source: KOB-56481
+=== "Missing KOBITON_USER KOBITON_API_KEY"
+
+The `kobiton` CLI and the skills that read `~/.kobiton/.credentials` report this error when the credentials file does not exist. Earlier versions of the plugin's Codex bundle could not write this file.
+
+. Update the plugin. See <<_updating_the_plugin,Updating the plugin>>.
+. Run `$automate:setup` to write `~/.kobiton/.credentials`.
+. Run `$automate:doctor` to confirm the credentials file and profile.
 
 === Device not found
 
