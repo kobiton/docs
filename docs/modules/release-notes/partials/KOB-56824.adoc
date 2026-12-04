@@ -1,0 +1,13 @@
+// Source: KOB-56824
+
+== Shorter-lived file links in MCP tool results
+
+Signed file links returned by MCP tools are now valid for 15 minutes, and session details no longer include file links. Previously, these links stayed valid for up to a day, and they could end up in AI assistant transcripts and saved evidence.
+
+* `uploadAppToStore` returns an upload link that is valid for 15 minutes.
+* `getSession` returns no file links. `getSessionArtifacts` returns session video, log, and report links that are valid for 15 minutes.
+* Crash log and screenshot links from `listCrashValidations` and `listAccessibilityValidations`, and app icon links from `getTestCase` and `getTestSuite`, are valid for 15 minutes.
+* `uploadAppToStore` returns an error for an unsupported file extension or for a user whose role can't upload apps, instead of returning an upload link.
+* Links in Kobiton Portal and the REST API keep their existing lifetimes.
+
+For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
