@@ -19,7 +19,7 @@ Codex CLI users can now set up and verify their Kobiton configuration directly f
 // Source: KOB-56835 from PR #1038
 // https://github.com/kobiton/docs/pull/1038
 
-== Parallel Appium sessions keep running on a shared host
+== Improved parallel Appium session handling
 
 Appium 2 and Appium 3 sessions continue running when an Android Appium session on the same deviceConnect host ends.
 
@@ -28,7 +28,7 @@ Appium 2 and Appium 3 sessions continue running when an Android Appium session o
 // Source: KOB-56724 from PR #1028
 // https://github.com/kobiton/docs/pull/1028
 
-== Devices stay available between basic Appium sessions
+== Improved device availability after Appium session cleanup
 
 A device accepts new basic Appium sessions (`kobiton:runtime` set to `appium`) as soon as the previous session ends, even when the previous session's cleanup encounters a failed step.
 
@@ -58,7 +58,7 @@ Appium session requests for a device undergoing cleanup return an error message 
 // Source: KOB-56615 from PR #998
 // https://github.com/kobiton/docs/pull/998
 
-== Basic Appium 2 sessions after a deviceConnect upgrade
+== Appium 2 session startup after deviceConnect upgrades
 
 Basic Appium 2 sessions (`kobiton:runtime` set to `appium`) start on macOS hosts after a deviceConnect upgrade. Previously, affected sessions could fail to start with a DC-500 error.
 
@@ -69,7 +69,7 @@ Upgrading deviceConnect resolves the issue without requiring a host restart.
 // Source: KOB-52640 from PR #1046
 // https://github.com/kobiton/docs/pull/1046
 
-== Improved `hideKeyboard` in Appium automation sessions
+== Keyboard dismissal in Appium automation
 
 In Appium automation sessions, `mobile: hideKeyboard` (and `driver.hideKeyboard()` in the Appium Java client) hides the on-screen keyboard, whether or not you pass options such as `key` or `strategy`.
 
@@ -89,7 +89,6 @@ In Appium automation sessions on Android devices, the `appium:language` and `app
 == Crash reports for basic Appium sessions in Session Explorer
 
 Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
-
 
 == Native framework testing improvements
 
@@ -180,11 +179,13 @@ For details, see xref:apps:app-metadata.adoc#_signing[Signing].
 // Source: KOB-56746 from PR #1014
 // https://github.com/kobiton/docs/pull/1014
 
-== API response types and test-run ordering
+== Numeric ID fields in API responses
 
 In Kobiton API responses, 64-bit ID fields such as `order_id` and `command_id` return as JSON numbers. Integrations that parse these fields as strings should accept numbers.
 
-For a test run with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` returns them in run order (1, 2, …, 10) instead of alphabetical order (1, 10, 2, …).
+== Test-run ordering in API responses
+
+For test runs with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` returns devices and test cases in run order rather than alphabetical order.
 
 // REVIEWER NOTE (KOB-56746): The ticket has no fixVersion. Confirm the release window this entry belongs to before including it on a release page.
 
