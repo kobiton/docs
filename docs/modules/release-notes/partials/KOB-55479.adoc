@@ -1,0 +1,7 @@
+// Source: KOB-55479
+
+=== Lightning mode
+
+- Fixed an issue where the *Lightning Mode Diagnostics* panel reported the STUN and TURN checks as failed when Lightning mode connected quickly over a direct network path, even though the servers were working. In this case, the checks now report an inconclusive result and note that a connection path already worked. A server error still fails the check.
+
+// REVIEWER NOTE (KOB-55479): The TURN check applies only when a TURN server is configured for Lightning mode. TURN server configuration is delivered by a separate feature that is not yet documented. If that feature is not part of the same release, remove the TURN reference and keep the STUN wording.
