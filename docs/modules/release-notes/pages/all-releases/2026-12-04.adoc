@@ -283,68 +283,6 @@ Lightning Mode connections on iOS and Android devices are less likely to disconn
 //
 // If your API client validates responses against a strict schema, update the schema to allow the new fields on iOS apps.
 
-// -----------------------------------------------------------------------------
-// Temporary review section
-// Entries below are not Released in Jira as of the scope-verification pass.
-// Status recorded per ticket. Re-check before publication.
-// -----------------------------------------------------------------------------
-
-== Temporary review section (not Released)
-
-// Source: KOB-56645 from PR #1047
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1047
-
-== API v1 organization settings reject cross-organization writes
-
-* `PUT /v1/organizations/:orgId/settings` now returns `404` and makes no changes when the request targets an organization other than the caller's own. Previously, the endpoint accepted such requests. Requests for your own organization, including saves from *Settings* > *Other Settings* in Kobiton Portal, work as before.
-
-// REVIEWER NOTE (KOB-56645): This entry describes a security fix. Confirm that the public wording and level of detail follow the disclosure policy for security fixes before publication.
-
-// Source: KOB-55957 from PR #1036
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1036
-
-== Clearer device state and availability fields in the API reference
-
-The API v2 reference now explains what each device `state` value means and which fields to check to find a device you can use.
-
-* To find an available device, check that `is_online` is `true` and that `is_booked` and `is_reserved` are both `false`. Check `is_healthy` as well to avoid devices with problems. A `true` value for `is_healthy` means that no health check failed, not that the device is usable.
-* `state` is a broad status that can lag behind `is_online`. A device can keep showing `ACTIVATED` or `UTILIZING` after it goes offline, so check `is_online` first. `state` can be `null` for a device that has never been online.
-* `is_booked` applies only when `is_online` is `true`. An offline device can still show `is_booked` as `true` from before it went offline.
-* `UTILIZING` covers device cleanup as well as active sessions. `ACTIVATED` does not guarantee that a device is free of problems, and `ERROR` can appear briefly while a new device is being set up.
-* `PLUGGED`, `READY`, `ACTIVATING`, `DEACTIVATING`, and `DEACTIVATED` are legacy states that appear only on devices that have not been online since an earlier release. Treat these devices as offline.
-* Reserving a device does not change its `state`, and the Get device status response does not include `is_reserved`.
-* Creating an API session on an offline device returns 404 `No device found with UDID`. Creating one on a booked device, including a device that is being cleaned up, returns 400 `The device is currently in use`.
-
-These fields reflect the last status received from the device's host machine. If the host loses its connection, a device can appear available for several minutes and a session started on it can fail, so scripts should handle session failures even when they select a device that looks available.
-
-// REVIEWER NOTE (KOB-55957): The API reference is generated outside this repo. Confirm the updated device descriptions are live in the published API reference, and that the wording above matches them, before publishing this entry.
-
-// Source: KOB-54703 from PR #1026
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1026
-
-== Kobiton MCP server in the MCP Registry
-
-The Kobiton MCP server is now listed in the official https://registry.modelcontextprotocol.io[MCP Registry] as `com.kobiton/mcp`. MCP clients that read the registry can find and add the Kobiton MCP server without entering the server URL. Sign-in still uses Kobiton OAuth.
-
-Existing setup methods, including adding the server URL manually, continue to work. For setup guides by AI assistant, see xref:ai:mcp/index.adoc[MCP].
-
-// REVIEWER NOTE (KOB-54703): Do not add a claim that Kobiton appears in the VS Code "MCP Servers" list. Per the ticket, that list comes from a separately curated GitHub registry that does not list Kobiton yet.
-// REVIEWER NOTE (KOB-54703): The registry entry points to the standard Kobiton Cloud server URL. Confirm whether this entry should state that Standalone and custom-domain environments still need the local plugin setup.
-
-// Source: KOB-56664 from PR #1023
-// Review status: Jira status at collection = Wait For Deployment
-// https://github.com/kobiton/docs/pull/1023
-
-== Faster session availability after a server restart
-
-Sessions can now start as soon as all Kobiton services are ready. Previously, sessions were unavailable for several extra minutes after a server reboot or a full restart of Kobiton services.
-
-// REVIEWER NOTE (KOB-56664): The fix was verified on a Kobiton-hosted test environment only. No Standalone build with the fix was available for testing. Confirm whether this entry belongs in the Cloud release notes, the Standalone release notes, or both before publishing.
-
-
 == Component versions
 
 // Editor review required: component versions not yet verified.
