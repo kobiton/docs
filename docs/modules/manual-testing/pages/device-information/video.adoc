@@ -1,0 +1,220 @@
+= Video
+:navtitle: Video
+
+// Source: KOB-56963
+
+During a manual session, select *Video* to check the frame rate, encoding, and network quality of the Lightning Mode stream. Use these values to find out why the device screen looks slow, choppy, or blurry.
+
+image:manual-testing:video-tab-context.png[width=, alt="A manual session displaying a device and the Video tab selected in the sidebar."]
+
+== Availability
+
+The *Video* tab is available in Kobiton Cloud. It isn't available in Standalone yet.
+
+The tab appears on public and local or private devices that support Lightning Mode. On other devices, the sidebar has no *Video* tab.
+
+== Show the metrics
+
+Metrics appear only while Lightning Mode is on. When Lightning Mode is off, or its stream hasn't started, the *Video Metrics* pane shows this message:
+
+_Video metrics appear once the Lightning Mode stream is running._
+
+image:manual-testing:video-tab-lightning-off.png[width=, alt="Lightning Mode turned off in the Speedometer and the message shown in the Video Metrics pane."]
+
+To show the metrics, select the *Speedometer* and enable *Lightning Mode*. For details, see xref:manual-testing:device-controls.adoc#_speedometer[Speedometer].
+
+While Lightning Mode is on, values refresh every second. A value that isn't available yet shows `--`.
+
+== Read the metrics
+
+Values in red are warnings. Each one is a reading poor enough to explain a slow, choppy, or blurry stream.
+
+image:manual-testing:video-tab-warning.png[width=, alt="The Video Metrics pane with the Frames dropped value shown in red."]
+
+// REVIEWER NOTE (KOB-56963): deviceConnect team to confirm the descriptions in this section before publishing.
+
+=== Frame rate
+
+The top of the pane shows the current frame rate, for example `24 fps`, and a chart of the last 30 seconds. The chart is scaled to its own peak, so a dip shows a stall compared with the frame rate the device has been reaching.
+
+=== Notices
+
+A notice appears above the frame rate when the stream shows screenshots instead of the device's own video.
+
+[cols="1,1", options="header"]
+|===
+|Notice |Meaning
+
+|_Screenshots: the device's own video is unavailable, so the frame rate is low._
+|The device's video is unavailable. Screenshots are shown instead, at a low frame rate.
+
+|_Restarting the device's own video. Screenshots stand in meanwhile, at a low frame rate._
+|The device's video is restarting. Screenshots are shown until the video is back.
+|===
+
+=== Encoder
+
+How the device turns its screen into video. This section appears only when the device reports encoder details.
+
+[cols="1,3,1", options="header"]
+|===
+|Value |Description |Red when
+
+|*Codec*
+|Video format the device encodes in.
+|
+
+|*Encoding*
+|Encoding method: *Hardware*, *Likely software*, *Software*, or *Unknown*. Software encoding is slower and lowers the frame rate.
+|*Software* or *Likely software*
+
+|*Encoder latency*
+|Time the device takes to encode a frame.
+|
+
+|*Encoder backlog*
+|Time that frames wait to be encoded. A growing backlog means the device can't keep up.
+|
+
+|*Encoder fps*
+|Frames per second the device encodes.
+|
+|===
+
+=== Stream
+
+The video as it arrives in the browser.
+
+[cols="1,3,1", options="header"]
+|===
+|Value |Description |Red when
+
+|*Frame rate*
+|Frames per second shown in the browser. Below 10 fps, the stream visibly stutters instead of only looking soft.
+|Below 10 fps
+
+|*Resolution*
+|Resolution of the received video.
+|
+
+|*Codec*
+|Video format the browser decodes.
+|
+
+|*Decode time*
+|Average time the browser takes to decode a frame.
+|
+
+|*Frames received*
+|Frames that reached the browser.
+|
+
+|*Frames decoded*
+|Frames the browser decoded. When frames are received but not decoded, the stream is arriving but can't be shown. This is different from a stream that stopped.
+|
+
+|*Frames dropped*
+|Frames the browser discarded.
+|More than 0
+
+|*Key frames*
+|Full frames that let the picture recover after a glitch.
+|
+|===
+
+=== Network
+
+The connection between the device and the browser.
+
+[cols="1,3,1", options="header"]
+|===
+|Value |Description |Red when
+
+|*Bitrate*
+|Rate at which video data arrives.
+|
+
+|*Packets lost*
+|Number of packets that didn't arrive.
+|More than 0
+
+|*Packet loss*
+|Percentage of packets lost. Up to 2%, the picture usually hides the loss. Above 2%, visible artifacts appear.
+|Above 2%
+
+|*Round trip*
+|Time for data to travel to the device and back.
+|
+
+|*Jitter buffer*
+|How long the browser holds frames to smooth out uneven arrival. Higher values add delay.
+|
+
+|*Received*
+|Total data received.
+|
+
+|*NACK / PLI*
+|Number of requests to resend lost data (NACK) or to send a new full frame (PLI). Rising counts mean the network is losing data.
+|
+
+|*Route*
+|Network path the stream takes. A relayed connection works but adds latency.
+|Relayed
+|===
+
+=== Audio
+
+This section appears only when the session has sound.
+
+[cols="1,3,1", options="header"]
+|===
+|Value |Description |Red when
+
+|*Codec*
+|Audio format.
+|
+
+|*Bitrate*
+|Rate at which audio data arrives.
+|
+
+|*Packets received*
+|Number of audio packets that arrived.
+|
+
+|*Packets lost*
+|Number of audio packets that didn't arrive.
+|More than 0
+
+|*Dropped as late*
+|Audio that arrived too late to play live.
+|More than 0
+|===
+
+== Troubleshoot a poor stream
+
+// REVIEWER NOTE (KOB-56963): deviceConnect team to confirm the causes and next steps in this table before publishing.
+
+[cols="1,1,1", options="header"]
+|===
+|If you see |Likely cause |Try
+
+|Low *Frame rate* and *Encoding* of *Software* or *Likely software*
+|The device encodes video slowly.
+|Use a different device.
+
+|A growing *Encoder backlog*
+|The device can't encode frames as fast as the screen changes.
+|Use a different device.
+
+|Red *Packets lost* or *Packet loss*, a high *Round trip*, or a relayed *Route*
+|The network between the device and the browser.
+|Use a faster or less congested network connection.
+
+|The _Screenshots_ notice
+|The device's own video is unavailable.
+|Turn *Lightning Mode* off and on.
+|===
+
+For connection details that help troubleshoot Lightning Mode, see xref:manual-testing:device-controls.adoc#_lightning_mode_diagnostics[Lightning Mode diagnostics].
