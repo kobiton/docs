@@ -1,0 +1,7 @@
+// Source: KOB-55541
+
+== Kobiton CLI
+
+* When a `kobiton file push` or `kobiton file pull` transfer fails on the device, the error now includes the reason reported by the device, such as `Read-only file system` or `No such file or directory`. Previously, some failed transfers ended with a generic error that did not include the reason. The command still exits with a non-zero status.
+
+// REVIEWER NOTE (KOB-55541): Confirm whether customers who manage their own deviceConnect hosts need a minimum deviceConnect version for this fix. Per the ticket, a host running an older deviceConnect can report a successful push as failed (exit 1) even though the file arrives complete.
