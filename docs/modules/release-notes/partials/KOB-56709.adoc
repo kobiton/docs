@@ -1,0 +1,19 @@
+// Source: KOB-56709
+
+== Turn a device passcode on or off with API v2
+
+Organizations in PIN or Password passcode mode can now turn the passcode on or off for an individual private device with the `PUT /v2/devices/udid/{udid}/passcode/enabled` endpoint.
+
+* To turn the passcode off, send `{"enabled": false}`. The passcode stored for the device is cleared. Remove the passcode from the device before you turn it off.
+* To turn the passcode on, send `{"enabled": true}`. The response returns `202` with a `next_step` field. Replug the device so a new PIN is set, then read the PIN with `GET /v2/devices/udid/{udid}`.
+* Responses never include the passcode.
+
+=== Requirements
+
+* The device must be available: not in a session, being cleaned up, retained, or reserved.
+* The device must be online to turn the passcode on. An offline device can be turned off.
+* The caller needs the Config passcode permission. Admins have this permission by default.
+* Android devices earlier than version 8 cannot have the passcode turned on.
+
+// REVIEWER NOTE (KOB-56709): Confirm the exact Portal label for the Config passcode permission. The roles and permissions page does not list it.
+// REVIEWER NOTE (KOB-56709): Add a link to the API v2 reference entry for this endpoint once the API reference update is published.
