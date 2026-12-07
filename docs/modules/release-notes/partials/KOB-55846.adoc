@@ -1,0 +1,13 @@
+// Source: KOB-55846
+
+== iOS app signing details in session overview
+
+Session details show how each iOS app was signed and why an app installation failed, for manual and automation sessions.
+
+* In *Session Overview*, the *Apps Installed* table has a *Signing* column for iOS sessions that shows `Re-signed` or `Not re-signed`. Hover over the value to see the reason.
+* When an iOS app installation fails, a tooltip next to `Fail` shows the failure reason.
+* The session API (`GET /v2/sessions/:id` and `GET /v2/sessions`) returns the installed apps with their signing outcome and error message.
+
+Android sessions are unchanged.
+
+For details, see xref:session-explorer:session-metadata.adoc#_apps[Session metadata].
