@@ -1,0 +1,11 @@
+// Source: KOB-56934
+=== Kobiton CLI and virtualUSB sign in with a saved credentials profile
+
+Kobiton CLI and the virtualUSB CLI (`vusb`) can sign in with the credentials profile that `/automate:setup` from the Kobiton AI plugin saves in `~/.kobiton/.credentials`. After a profile is saved, environment variables and credential flags are not required.
+
+* When `KOBITON_USER` and `KOBITON_API_KEY` are both set, they are still used first, so existing scripts and CI pipelines work as before.
+* Set `KOBITON_PROFILE=<profile-name>` to use a profile other than `default`.
+* `vusb login` without `--apikey` signs in with the saved profile and asks for credentials only when none are found. `vusb login --username <username> --apikey <api-key>` works as before.
+* A missing credentials file, profile, or profile value produces a one-line error. The API key is never printed.
+
+For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_login[vusb login].
