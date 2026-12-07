@@ -662,12 +662,14 @@ For Basic Appium 2 sessions, follow the https://appium.io/docs/en/2.0/guides/mig
 * <<app,app>>
 * <<autowebview,autoWebview>>
 * <<browsername,browserName>>
+* <<_customSnapshotTimeout,customSnapshotTimeout>>
 * <<devicename,deviceName>>
 * <<deviceorientation,deviceOrientation>>
 * <<enforceappinstall,enforceAppInstall>>
 * <<fullreset,fullReset>>
 * <<noreset,noReset>>
 * <<platformname,platformName>>
+* <<_snapshotMaxDepth,snapshotMaxDepth>>
 * <<udid,udid>>
 * <<username,username>>
 * <<_waitForIdleTimeout,waitForIdleTimeout>>
@@ -750,6 +752,45 @@ The browser used during the test session.
 ----
 capabilities.setCapability("browserName", "safari");
 capabilities.setCapability("browserName", "chrome");
+----
+
+// Source: KOB-56711
+[#_customSnapshotTimeout]
+=== `customSnapshotTimeout`
+
+[NOTE]
+This capability applies to Appium automation sessions on iOS devices.
+
+The maximum time, in seconds, to wait for the app to return its UI tree when the session reads the page source or runs an XPath search. Default is `15`.
+
+If the UI tree is not returned in time, the XPath search ends with `no such element` or an error. For apps that are slow to return their UI tree, increase the value so that XPath searches can find elements that are on the screen.
+
+A value of `0` or lower uses the default. A value that is not a number returns an invalid argument error.
+
+* *Type:* `number`
+* *Required capabilities:* None
+* *Optional capabilities:* None
+
+.Example
+[source,java]
+----
+capabilities.setCapability("appium:customSnapshotTimeout", 30);
+----
+
+The value can also be set inside the `appium:settings` capability.
+
+.Example
+[source,java]
+----
+capabilities.setCapability("appium:settings", Map.of("customSnapshotTimeout", 30));
+----
+
+You can also change this value during the session with the Appium Settings API. The new value applies to later page source reads and XPath searches in the same session. When the session ends, the value returns to the default.
+
+.Example
+[source,java]
+----
+driver.setSetting("customSnapshotTimeout", 30);
 ----
 
 === `deviceName`
@@ -839,6 +880,43 @@ The device platform: `Android` or `iOS`. Required when `udid` isn't provided. Wi
 * *Type:* `string`
 * *Required capabilities:* None
 * *Optional capabilities:* None
+
+// Source: KOB-56711
+[#_snapshotMaxDepth]
+=== `snapshotMaxDepth`
+
+[NOTE]
+This capability applies to Appium automation sessions on iOS devices.
+
+The maximum depth of the UI tree returned in the page source. Elements below this depth are not included. Default is `60`.
+
+A value of `0` or lower uses the default. A value that is not a number returns an invalid argument error.
+
+* *Type:* `integer`
+* *Required capabilities:* None
+* *Optional capabilities:* None
+
+.Example
+[source,java]
+----
+capabilities.setCapability("appium:snapshotMaxDepth", 10);
+----
+
+The value can also be set inside the `appium:settings` capability.
+
+.Example
+[source,java]
+----
+capabilities.setCapability("appium:settings", Map.of("snapshotMaxDepth", 10));
+----
+
+You can also change this value during the session with the Appium Settings API. The new value applies to later page source reads in the same session. When the session ends, the value returns to the default.
+
+.Example
+[source,java]
+----
+driver.setSetting("snapshotMaxDepth", 10);
+----
 
 === `udid`
 
