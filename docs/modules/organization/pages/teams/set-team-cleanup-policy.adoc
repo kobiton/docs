@@ -2,9 +2,9 @@
 :navtitle: Set a team cleanup policy
 :page-aliases: devices:create-a-device-cleanup-policy.adoc
 
-Assign a cleanup policy to a team so the team's Private & Local Devices are cleaned up at the end of each session. A team-level policy overrides the xref:devices:local-devices/cleanup-policy/manage-device-cleanup-policies.adoc#_assign_as_organization_default[organization default].
+A team cleanup policy runs on Private & Local devices at the end of each session that belongs to the team. For those sessions, it replaces the xref:devices:local-devices/cleanup-policy/manage-device-cleanup-policies.adoc#_assign_as_organization_default[organization default].
 
-NOTE: If a device is assigned to multiple teams with different cleanup policies, the policies may conflict. A confirmation popup warns you of this when saving.
+NOTE: If a device is assigned to multiple teams with different cleanup policies, each session runs only its own team's policy. When you save the team settings, a confirmation popup warns that the policies may conflict. For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_devices_in_multiple_teams[Devices in multiple teams].
 
 == Open team settings
 
@@ -21,8 +21,9 @@ NOTE: If a device is assigned to multiple teams with different cleanup policies,
 
 . Next to the cleanup policy dropdown, select *New*.
 . Enter a name and an optional description.
-. Select the *Android* tab and check the configurations to apply. Then select the *iOS*
-tab and do the same.
+. Select the *Android* tab and clear the options you don't need. Then select the *iOS* tab and do the same.
++
+Every option on both tabs is selected by default. Each selected option runs when the policy runs.
 +
 For details on each option, see
 xref:devices:local-devices/cleanup-policy/cleanup-configurations.adoc[Cleanup configurations].
