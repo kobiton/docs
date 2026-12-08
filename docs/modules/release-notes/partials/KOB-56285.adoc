@@ -1,0 +1,11 @@
+// Source: KOB-56285
+
+== Improved passcode setup on iOS devices with a passcode policy
+
+In passcode mode, iOS devices with a configuration profile that requires a passcode now receive their passcode when the iOS *Passcode Requirement* alert covers *Settings*. Previously, the passcode was not set and the device reported a connectivity error.
+
+During passcode setup, the *New Passcode* alert is no longer dismissed, so the device does not open the emergency dialer.
+
+In automation scripts, a dismiss alert action on the iOS *New Passcode* or *Re-enter* passcode alerts now returns an error instead of tapping *Emergency Call*.
+
+// REVIEWER NOTE (KOB-56285): Confirm which automation surface exposes the dismiss alert action (for example, Appium alert commands or Scriptless steps) and the exact title of the Re-enter alert, so the last paragraph names them accurately.
