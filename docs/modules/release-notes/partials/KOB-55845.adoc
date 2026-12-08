@@ -1,0 +1,14 @@
+// Source: KOB-55845
+== Signing result in iOS install messages
+
+Install messages for iOS apps in manual sessions now show how the app was signed.
+
+* After a successful install from *Apps*, *Upload File*, or *Install From URL*, the success message adds a *Re-signed by Kobiton* or *Original signature* line with the reason. When the app was re-signed, an information icon lists the entitlements that re-signing removed.
+* Failed installs show the same signing line, so you can tell which build failed. When Kobiton's provisioning profile or certificate prevents re-signing, the message shows `Re-signing by Kobiton failed`.
+* Apps installed with *Upload File* or *Install From URL* use the organization's default re-sign mode. If that default is Never re-sign and the app's provisioning profile doesn't include the device, the install is blocked and the message explains how to proceed.
+
+Android install messages do not change.
+
+For details, see xref:manual-testing:install-an-app.adoc#_ios_install_messages[iOS install messages].
+
+// REVIEWER NOTE (KOB-55845): Confirm availability before publishing. These messages ship behind the iOS re-sign modes switch, and the ticket that turns re-sign modes on by default (KOB-56756) is still in review. Publish with the release that turns re-sign modes on, or add availability wording.

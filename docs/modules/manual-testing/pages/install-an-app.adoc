@@ -29,9 +29,7 @@ Compress a `.app` bundle to a `.zip` archive before uploading. If the selected `
 [#_ios_signing_status]
 == iOS signing status
 
-When you install an iOS app from your app repository during a manual session, *Install Apps* shows how each app version will be signed on the session device before you install it. Android apps don't show a mode or a status.
-
-// REVIEWER NOTE (KOB-55844): Per-app re-sign modes (Auto, Always, Never, and the organization default) are not described in the docs yet. Confirm where the modes are documented so this section can link to them, for example from xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
+When you install an iOS app from your app repository during a manual session, *Install Apps* shows how each app version will be signed on the session device before you install it. Android apps don't show a mode or a status. For how each re-sign mode works, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_re_sign_modes[Re-sign modes,window=read-later].
 
 [#_re_sign_mode]
 === Re-sign mode
@@ -75,4 +73,39 @@ The following statuses affect how you install:
 |The version's provisioning profile can't be read. With *Auto re-sign*, the version is re-signed. With *Never re-sign*, the status reads *Profile unreadable · will try original signature*, and *Install* stays available.
 |===
 
-For details on how iOS apps are re-signed, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
+// Source: KOB-55845
+[#_ios_install_messages]
+== iOS install messages
+
+On iOS devices, the message that confirms or fails an installation also shows how the app was signed. The uploading, downloading, and installing progress messages do not change, and Android install messages do not change.
+
+[#_ios_successful_installs]
+=== Successful installs
+
+When an iOS app installs from *Apps*, *Upload File*, or *Install From URL*, the success message adds one signing line:
+
+* *Re-signed by Kobiton* followed by the reason the app was re-signed, for example `Re-signed by Kobiton: profile doesn't include this device` or `Re-signed by Kobiton: original signature install failed`.
+* *Original signature* followed by details about the original signature, for example `Original signature: Enterprise profile`.
+
+When the app was re-signed, an information icon next to the signing line lists the entitlements that re-signing removed. For background, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_entitlements_stripped_by_re_signing[Entitlements stripped by re-signing,window=read-later].
+
+[#_ios_upload_file_install_from_url]
+=== Upload File and Install From URL
+
+Apps installed with *Upload File* or *Install From URL* use your organization's default re-sign mode, even when the app matches an app in *Apps*. An app-specific re-sign mode applies only to apps installed from *Apps*.
+
+If the organization default is Never re-sign and the app's provisioning profile doesn't include the device, the install is blocked. No progress bar appears, and the following error message is shown:
+
+`Can't install '<file>'. The org default is Never re-sign, and this app's profile doesn't include this device. Upload it to Apps so an admin can set its re-sign mode.`
+
+To install a blocked app, upload it to *Apps* and ask an admin to set its re-sign mode.
+
+[#_ios_failed_installs]
+=== Failed installs
+
+When an iOS install fails, the error message includes the same signing line, so you can tell whether the re-signed app or the app with its original signature failed.
+
+When re-signing itself fails, the app does not reach the device and the error message shows no signing line:
+
+* If Kobiton's provisioning profile or certificate caused the failure, the error message adds the line `Re-signing by Kobiton failed`.
+* For other re-signing errors, the error message shows only the error text.
