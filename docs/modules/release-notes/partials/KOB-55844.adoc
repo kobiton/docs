@@ -1,0 +1,14 @@
+// Source: KOB-55844
+
+== iOS signing status in Install Apps
+
+During a manual session, *Install Apps* now shows how each iOS app version will be signed on the session device before you install it.
+
+* Each iOS app shows its re-sign mode, such as *Auto re-sign*, *Always re-sign*, or *Never re-sign*, and whether the mode is the organization default.
+* Each version shows what the install will do and why, for example *Will re-sign · profile doesn't include this device* or *Installs as-is · Enterprise profile*.
+* *Install* is disabled when the app uses *Never re-sign* and the version can't be installed on the session device.
+* Versions that haven't been checked yet show *Checked when you install*.
+
+// REVIEWER NOTE (KOB-55844): Source evidence conflicts on availability. One Jira field says the feature stays off in production until general availability; another says a related change ships it on by default. Confirm the feature is on in production before publishing this entry.
+
+See xref:manual-testing:install-an-app.adoc#_ios_signing_status[].
