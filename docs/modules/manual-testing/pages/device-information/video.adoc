@@ -1,41 +1,41 @@
-= Video
+= Video stream metrics
 :navtitle: Video
 
 // Source: KOB-56963
 
-During a manual session, select *Video* to check the frame rate, encoding, and network quality of the Lightning Mode stream. Use these values to find out why the device screen looks slow, choppy, or blurry.
+The *Video* tab displays live metrics for the Lightning Mode stream, the video of the device screen that plays in your browser. Use these metrics to find out why the device screen looks slow, choppy, or blurry.
+
+During a manual session, select *Video* to check the frame rate, encoding, and network quality of the stream.
 
 image:manual-testing:video-tab-context.png[width=, alt="A manual session displaying a device and the Video tab selected in the sidebar."]
 
 == Availability
 
-The *Video* tab is available in Kobiton Cloud. It isn't available in Standalone yet.
+The *Video* tab is available in Kobiton Cloud on devices that support Lightning Mode. Devices that don't support Lightning Mode don't display the tab.
 
-The tab appears on public and local or private devices that support Lightning Mode. On other devices, the sidebar has no *Video* tab.
+The tab isn't available in Standalone.
 
-== Show the metrics
+== Display the metrics
 
-Metrics appear only while Lightning Mode is on. When Lightning Mode is off, or its stream hasn't started, the *Video Metrics* pane shows this message:
+Metrics appear when Lightning Mode is on. To display the metrics, select the *Speedometer* and turn on *Lightning Mode*. For details, see xref:manual-testing:device-controls.adoc#_speedometer[Speedometer].
+
+While Lightning Mode is on, values refresh every second. A value that isn't available yet shows `--`.
+
+When Lightning Mode is off, or its stream hasn't started, the *Video Metrics* pane displays this message:
 
 _Video metrics appear once the Lightning Mode stream is running._
 
 image:manual-testing:video-tab-lightning-off.png[width=, alt="Lightning Mode turned off in the Speedometer and the message shown in the Video Metrics pane."]
 
-To show the metrics, select the *Speedometer* and enable *Lightning Mode*. For details, see xref:manual-testing:device-controls.adoc#_speedometer[Speedometer].
-
-While Lightning Mode is on, values refresh every second. A value that isn't available yet shows `--`.
-
 == Read the metrics
+
+The *Video Metrics* pane displays any notices first, then the frame rate, then the *Encoder*, *Stream*, *Network*, and *Audio* sections. The following sections describe each part of the pane and the values it contains.
 
 Values in red are warnings. Each one is a reading poor enough to explain a slow, choppy, or blurry stream.
 
 image:manual-testing:video-tab-warning.png[width=, alt="The Video Metrics pane with the Frames dropped value shown in red."]
 
 // REVIEWER NOTE (KOB-56963): deviceConnect team to confirm the descriptions in this section before publishing.
-
-=== Frame rate
-
-The top of the pane shows the current frame rate, for example `24 fps`, and a chart of the last 30 seconds. The chart is scaled to its own peak, so a dip shows a stall compared with the frame rate the device has been reaching.
 
 === Notices
 
@@ -52,9 +52,13 @@ A notice appears above the frame rate when the stream shows screenshots instead 
 |The device's video is restarting. Screenshots are shown until the video is back.
 |===
 
+=== Frame rate
+
+Below any notices, the pane shows the current frame rate, for example `24 fps`, and a chart of the last 30 seconds. The chart is scaled to its own peak, so a dip shows a stall compared with the frame rate the device has been reaching.
+
 === Encoder
 
-How the device turns its screen into video. This section appears only when the device reports encoder details.
+Encoding details the device reports, such as the video format and how quickly frames are encoded. This section appears on devices that report these details.
 
 [cols="1,3,1", options="header"]
 |===
@@ -83,7 +87,7 @@ How the device turns its screen into video. This section appears only when the d
 
 === Stream
 
-The video as it arrives in the browser.
+The video of the device screen as it arrives in your browser.
 
 [cols="1,3,1", options="header"]
 |===
@@ -165,7 +169,7 @@ The connection between the device and the browser.
 
 === Audio
 
-This section appears only when the session has sound.
+This section appears when the test session includes audio.
 
 [cols="1,3,1", options="header"]
 |===
@@ -192,7 +196,7 @@ This section appears only when the session has sound.
 |More than 0
 |===
 
-== Troubleshoot a poor stream
+== Troubleshooting
 
 // REVIEWER NOTE (KOB-56963): deviceConnect team to confirm the causes and next steps in this table before publishing.
 
