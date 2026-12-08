@@ -13,6 +13,52 @@
 ** Linux - x64
 ** Windows - x64
 
+== Install the CLI with an install script
+
+The install scripts download the Kobiton CLI for your platform, check the download against its sha256 checksum, install `kobiton`, and add it to your `PATH`. If the checksum doesn't match, nothing is installed. To install from the package you downloaded from the Kobiton Portal instead, skip to <<_setup_and_authentication>>.
+
+// REVIEWER NOTE (KOB-56621): Replace the install command placeholders with the published commands and confirm where customers find them. The source gives no public URL for the install scripts.
+
+[tabs]
+====
+macOS or Linux::
++
+--
+In a terminal, run the install command:
+
+[source,bash]
+----
+<macos-linux-install-command>
+----
+
+The script installs `kobiton` into `~/.local/bin` and adds that folder to the `PATH` in your shell's startup file.
+--
+
+Windows::
++
+--
+In PowerShell, run the install command:
+
+[source,powershell]
+----
+<windows-install-command>
+----
+
+The script installs `kobiton` for the current user and adds it to your user `Path`.
+--
+====
+
+Open a new terminal window and confirm that `kobiton` runs from any directory:
+
+[source,shell]
+----
+kobiton --version
+----
+
+Running the install script again over an existing install leaves one `kobiton` on your `PATH`.
+
+Next, set the authentication environment variables in <<_setup_and_authentication>>. Skip the steps that extract the downloaded package.
+
 == Setup and authentication
 
 [tabs]
@@ -121,6 +167,8 @@ Windows - Command Prompt::
 kobiton device list --private
 --
 ====
+
+If you installed the CLI with an install script, run `kobiton device list --private` from any directory.
 
 If the device list is returned without any error, then the CLI is set up and ready for use.
 
