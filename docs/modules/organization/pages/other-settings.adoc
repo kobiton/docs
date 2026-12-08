@@ -28,14 +28,21 @@ These settings take precedence over any video or screenshot-capture configuratio
 
 * _Show Android's Navigation bar and Status bar layer_: Enable or disable display of the Navigation and Status bar layers in Manual sessions on Android devices.
 
+[#_kobiton_re_signing_process]
 === Kobiton Re-signing Process
 
-* _App signing using Kobiton Certificate (iOS)_: Enable/disable the use of Kobiton app re-signing for iOS/iPadOS devices in all session types.
+// Source: KOB-53008
+* The org default re-sign mode sets the mode that iOS apps follow unless a mode is set on the app in xref:apps:manage-apps.adoc[Apps,window=read-later]. Choose *Auto*, *Always re-sign*, or *Never re-sign*.
+** *Auto*: Apps install with their original signature when their provisioning profile covers the session device, and are re-signed when it doesn't.
+** *Always re-sign*: Every iOS app is re-signed on every install.
+** *Never re-sign*: Apps install with their original signature. Apps whose profile doesn't include the session device can't be installed.
+
+Apps installed with *Upload File* or *Install From URL* in a manual session always use the org default. For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_re_sign_modes[Re-sign modes,window=read-later].
+
+// REVIEWER NOTE (KOB-53008): Confirm the final label of the org default control in Other settings. The ticket describes the change from a checkbox to a dropdown but doesn't give the new label.
 
 [IMPORTANT]
 ====
-
-When enabled, *all* apps installed on *all* iOS/iPadOS devices in the organization will be re-signed by Kobiton.
 
 For Hybrid and Standalone/On-Prem customers, deviceShare must be xref:device-lab-management:deviceShare/install-update-deviceshare.adoc[installed,window=read-later] and valid xref:device-lab-management:ios-devices/import-ios-signing-certificates-and-provisioning-profiles.adoc#_import_developer_certificates_and_provisioning_profiles_to_deviceshare[developer certificates/provisioning profiles,window=read-later] must be imported to deviceShare to use Kobiton re-signing.
 
