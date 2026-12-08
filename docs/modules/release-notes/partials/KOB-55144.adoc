@@ -1,0 +1,13 @@
+// Source: KOB-55144
+
+== HarmonyOS 5 or later session support
+
+Sessions on HarmonyOS 5 or later devices now start as HarmonyOS. Requests that HarmonyOS 5 or later does not yet support return an error that names HarmonyOS, instead of running the session as Android or iOS.
+
+* Xium automation sessions and manual sessions start on HarmonyOS 5 or later devices. Home and Back work in manual sessions.
+* UIAutomator, XCUITest, and GameDriver requests for a HarmonyOS 5 or later device return an error that names HarmonyOS 5 or later, for example `platformName must be Android; HarmonyOS 5 or later is not supported by UIAutomator`.
+* Requests that install an app through the `app` capability on a HarmonyOS 5 or later device return the error `App installation on HarmonyOS 5 or later is not yet supported`.
+
+Image-based element finding is not supported on HarmonyOS 5 or later devices.
+
+// REVIEWER NOTE (KOB-55144): Confirm whether HarmonyOS 5 or later device support is available to all customers in this release or only to enabled organizations, and add availability wording if it is limited.
