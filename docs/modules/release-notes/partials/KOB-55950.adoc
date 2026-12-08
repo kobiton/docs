@@ -1,0 +1,11 @@
+// Source: KOB-55950
+
+== Signing checks for iOS apps uploaded before signing analysis
+
+iOS app versions uploaded before signing analysis was available are now checked against their own provisioning profile on their first install. You do not need to re-upload these versions.
+
+* The first install of such a version under the Auto or Never re-sign mode reads its provisioning profile once, so that install takes a few seconds longer. The result is saved, and later installs of the version use the saved result.
+* Appium sessions that install an app from a URL, XCUITest sessions, and GameDriver installs are now decided from the app's provisioning profile. An app with an expired profile is re-signed under Auto and blocked under Never.
+* If the provisioning profile cannot be read, the install continues and is decided as before.
+
+// REVIEWER NOTE (KOB-55950): The Auto and Never re-sign modes are not yet described in the published docs. Confirm that the per-app re-sign modes are released and documented before this entry is published.
