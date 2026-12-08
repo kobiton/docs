@@ -1,0 +1,12 @@
+// Source: KOB-55143
+
+== HarmonyOS as a separate platform in the API
+
+The API treats HarmonyOS 5 and later as its own platform, alongside Android and iOS.
+
+* The app list (`GET /v2/apps`) and test suite filters accept `HarmonyOS` as a platform value, in any letter case.
+* Device Summary (`GET /v1/devices-summary`) reports HarmonyOS devices in a separate `harmonyos` section, grouped by version starting from `5.x or below`. HarmonyOS devices no longer appear in the iOS section.
+* Session Overview (`GET /v1/sessions/overview`) counts HarmonyOS sessions separately. HarmonyOS sessions no longer appear in the Android count.
+* Session Overview no longer fails for organizations that have CLI or Appium sessions.
+
+// REVIEWER NOTE (KOB-55143): HarmonyOS device support in Portal is tracked separately and is not confirmed as released. Confirm that customers can have HarmonyOS devices before publishing this entry, or hold it for the HarmonyOS release.
