@@ -15,7 +15,26 @@ image:session-explorer:launch-device-logs.png[width=1000,alt="Device Logs select
 
 === Filter the device logs
 
-By default, the log filter is set to *All*. To filter the logs by a message type, select the dropdown and choose *Debug*, *Info*, *Verbal*, *Warning*, or *Error*.
+// Source: KOB-55151
+By default, the log filter is set to *All*. To filter the logs by level, select the dropdown and choose a level.
+
+The available levels depend on the device platform:
+
+[cols="1,3"]
+|===
+|Platform |Levels
+
+|Android
+|*Debug*, *Info*, *Verbal*, *Warning*, *Error*
+
+|iOS
+|*Notice*, *Info*, *Warning*, *Error*
+
+|HarmonyOS
+|*Debug*, *Info*, *Warning*, *Error*, *Fatal*
+|===
+
+If a session's platform is unknown, the available levels match the format of its device logs. If the log format is not recognized, only *All* is available.
 
 image:session-explorer:review-device-logs-filter-closeup.png[width=250,alt="A closeup to the filter of Review Device Log feature"]
 

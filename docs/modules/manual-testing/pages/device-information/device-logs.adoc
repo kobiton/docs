@@ -26,7 +26,26 @@ image:manual-testing:download-logs-closeup.png[width=,alt="A closeup of the down
 [#_filters]
 == Filters
 
-To filter logs, select the *filter dropdown* and choose *Notice*, *Info*, *Warning*, or *Error*.By default, the filter is set to *All*.
+// Source: KOB-55151
+By default, the filter is set to *All*. To filter logs by level, select the *filter dropdown* and choose a level.
+
+The available levels depend on the device platform:
+
+[cols="1,3"]
+|===
+|Platform |Levels
+
+|Android
+|*Debug*, *Info*, *Verbal*, *Warning*, *Error*
+
+|iOS
+|*Notice*, *Info*, *Warning*, *Error*
+
+|HarmonyOS
+|*Debug*, *Info*, *Warning*, *Error*, *Fatal*
+|===
+
+If a session's platform is unknown, the available levels match the format of its device logs. If the log format is not recognized, only *All* is available.
 
 image:manual-testing:log-dropdown-closeup.png[width=,alt="A closeup of the list of filters with Warning highlighted."]
 
