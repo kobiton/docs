@@ -1,0 +1,9 @@
+// Source: KOB-56719
+
+== Clear errors for web-only commands outside a web context in Xium sessions
+
+In Xium sessions, Get URL, Get Title, Add Cookie, Delete Cookie, and Get Element Shadow Root now return a `no such window` error that states a web context is required when they are sent in the native context. On iOS, the same error is returned when the Safari page in the current web context has closed. Previously, these commands returned an `unknown error` with HTTP status 500.
+
+In a web context with an open page, these commands behave as before.
+
+// REVIEWER NOTE (KOB-56719): The ticket lists an open review point that, on iOS after the Safari page has closed, Get Window Handle, Switch To Frame with a null ID, and Switch To Parent Frame change from a silent success to an error. Confirm whether this shipped and, if so, add it to this entry.
