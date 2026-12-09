@@ -10,9 +10,9 @@ iOS app re-signing is now controlled by re-sign modes, which are turned on for e
 * *Always re-sign*: The app is re-signed on every install.
 * *Never re-sign*: The app installs with its original signature. When the profile doesn't cover the session device, the install is blocked, and the message explains why and what to do next.
 
-Set an app's mode to *Auto*, *Always re-sign*, *Never re-sign*, or *Org default* from its card in *Apps*. The mode applies to every version of the app, including future uploads.
+Set an app's mode to *Auto*, *Always re-sign*, *Never re-sign*, or *Org default* from the shield icon on its card in *Apps*. The mode applies to every version of the app, including future uploads. Org Admins, the user who first uploaded the app, and users with permission to view all applications can change an app's mode.
 
-Org Admins set the organization's default re-sign mode in *Other settings*. It replaces the *App signing using Kobiton Certificate (iOS)* checkbox. Existing organizations keep their current behavior: re-signing on becomes *Always re-sign*, and re-signing off becomes *Never re-sign*. New organizations use *Auto*.
+Org Admins and users with permission to modify organization settings set the organization's default with *Default re-sign mode for iOS apps* in *Other Settings*. It replaces the *App signing using Kobiton Certificate (iOS)* checkbox. Existing organizations keep their current behavior: re-signing on becomes *Always re-sign*, and re-signing off becomes *Never re-sign*. New organizations use *Auto*.
 
 === Where the modes apply
 
@@ -31,6 +31,5 @@ Org Admins set the organization's default re-sign mode in *Other settings*. It r
 
 For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[], xref:manual-testing:install-an-app.adoc#_ios_signing_status[iOS signing status], and xref:session-explorer:session-metadata.adoc#_apps[Session metadata].
 
-// REVIEWER NOTE (KOB-53008): Confirm who can change an app's re-sign mode. The ticket's acceptance flows and a later note disagree.
 // REVIEWER NOTE (KOB-56756): The ticket states the change reaches Cloud and Standalone environments at their next deploy. Confirm the Standalone release that includes it before publishing a Standalone note.
 // REVIEWER NOTE (KOB-55949): For the REST install API, a failed install now returns HTTP 500 with the final error message and a new `errorType` key after the retry finishes. Confirm whether this belongs in this entry or in the API docs.
