@@ -1,8 +1,6 @@
 = Audio testing with audio injection
 :navtitle: Audio testing
 
-== What audio injection is
-
 Audio injection delivers a prepared audio file into a device's microphone input during a Kobiton session. The device treats the audio as live microphone input, so applications that rely on the microphone, including phone calls, voice recorders, and voice-input features, process the audio without a tester speaking into the device.
 
 Audio produced by the device can also be captured during the session, including supported return call audio. Captured audio is available as a separate downloadable artifact after the session ends.
@@ -46,11 +44,13 @@ Kobiton does not evaluate audio for correctness. Comparing output audio against 
 
 == Requirements and availability
 
-Audio injection has device, file, and infrastructure requirements. Administrator setup is documented separately.
+Audio injection has device, file, and infrastructure requirements.
 
 === Devices
 
-Audio injection is available on private Kobiton devices paired with a configured Bluetooth host. Eligible devices display a microphone icon in the device list.
+Audio injection is available on private devices in Standalone and Hybrid deployments with Lightning mode enabled. Devices must be paired with a configured Bluetooth host.
+
+Eligible devices display a microphone icon in the device list.
 
 * Supported on iOS and Android devices
 * Android devices require Android 13 or newer
@@ -78,11 +78,6 @@ Files that do not meet these requirements cannot be injected, or inject only sta
 Audio injection requires a configured Bluetooth host paired with the device. The audio connection uses the Bluetooth Hands-Free Profile (HFP), the audio channel used by phone calls and call-style voice apps such as Google Meet and Zoom.
 
 Audio delivered through the Advanced Audio Distribution Profile (A2DP), including music, video, and other media playback, is not captured by audio injection.
-
-Administrator setup is documented separately:
-
-* link:https://admin.docs.kobiton.com/advanced-features/setup-bluetooth-integrations/[Set up a Bluetooth host]
-* link:https://admin.docs.kobiton.com/advanced-features/enable-audio-injection/[Enable audio injection]
 
 === Automation hosting
 
