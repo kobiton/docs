@@ -1,0 +1,8 @@
+// Source: KOB-54695
+== Fewer unexpected DEVICE-500 session failures
+
+Fixed an issue where sessions on healthy devices ended with `DEVICE-500` ("Unsync detected"). This happened most often under heavy load or just as a session started.
+
+* A device health check that finishes as a session starts no longer ends that session.
+* A brief or outdated device status report no longer ends a running session. The session ends only if the device stays in a bad state.
+* Devices that lose their connection are still taken out of service, as before.
