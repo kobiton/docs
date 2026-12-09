@@ -50,7 +50,7 @@ The mode set on an app applies to every version of the app with the same bundle 
 
 With *Auto*, the session device is checked against the version's provisioning profile at every install. A device added to your lab after the app was uploaded is checked the same way, so no re-upload is needed.
 
-If an install with the original signature fails, the app is re-signed and installed again once. The signing result shows *Re-signed by Kobiton: original signature install failed*, and the session log records why the first install failed.
+If an install with the original signature fails, the app is re-signed and installed again once. Installs in XCUITest sessions are not retried. The signing result shows *Re-signed by Kobiton: original signature install failed*, and the session log records why the first install failed.
 
 [#_never_re_sign_mode]
 === Never re-sign mode
@@ -144,7 +144,7 @@ Expand an iOS version in *Apps* to see its *Signing* section:
 * *Entitlements*
 * *Extensions*, when the app has extensions, including how many don't cover all devices.
 
-Versions uploaded before re-sign modes were available have no signing facts until their first install. The facts are saved at that install and shown afterward.
+Versions uploaded before signing analysis was available have no signing facts until their first install under *Auto* or *Never re-sign*. The facts are saved at that install and shown afterward.
 
 [#_install_apps_status]
 === Status in Install Apps
@@ -154,7 +154,7 @@ In a manual session, *Install Apps* shows the re-sign mode of each iOS app after
 * *Installs as-is*, with the reason, for example *Enterprise profile* or *this device is in the Ad Hoc profile*.
 * *Will re-sign*, with the reason, for example *profile doesn't include this device* or *profile expired*.
 * *Can't install*, with the reason. *Install* is unavailable.
-* *Checked when you install*, for a version uploaded before re-sign modes were available.
+* *Checked when you install*, for a version uploaded before signing analysis was available.
 
 Versions of an app set to *Always re-sign* show no per-version status.
 
@@ -163,7 +163,7 @@ Versions of an app set to *Always re-sign* show no per-version status.
 
 When an install finishes, the success message adds a line with the signing result, for example *Re-signed by Kobiton: profile doesn't include this device* or *Original signature: Enterprise profile*.
 
-In session details, *Apps Installed* shows a *Signing* column for iOS sessions, including automation sessions. The column shows *Re-signed* or *Not re-signed*, and the tooltip shows the reason. When an install fails, the tooltip on *Fail* shows the reason.
+In session details, *Apps Installed* shows a *Signing* column for iOS sessions, including automation sessions. The column shows `Re-signed` or `Not re-signed`, and the tooltip shows the reason. When an install fails, the tooltip on *Fail* shows the reason.
 
 [#_automation_sessions]
 === Automation sessions

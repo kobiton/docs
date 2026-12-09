@@ -64,7 +64,7 @@ The following statuses affect how you install:
 |*Can't install · profile doesn't include this device*
 
 *Can't install · profile expired <date>*
-|The app uses *Never re-sign*, and the version can't be installed on the session device. *Install* is disabled for that version.
+|The app uses *Never re-sign*, and the version can't be installed on the session device. *Install* isn't available for that version.
 
 |*Checked when you install*
 |The version hasn't been checked yet. It is checked when you install it. *Install* stays available.
@@ -77,7 +77,7 @@ The following statuses affect how you install:
 [#_ios_install_messages]
 == iOS install messages
 
-On iOS devices, the message that confirms or fails an installation also shows how the app was signed. The uploading, downloading, and installing progress messages do not change, and Android install messages do not change.
+On iOS devices, the message that confirms or fails an installation also shows how the app was signed. Progress messages and Android install messages don't include a signing line.
 
 [#_ios_successful_installs]
 === Successful installs
@@ -94,7 +94,7 @@ When the app was re-signed, an information icon next to the signing line lists t
 
 Apps installed with *Upload File* or *Install From URL* use your organization's default re-sign mode, even when the app matches an app in *Apps*. An app-specific re-sign mode applies only to apps installed from *Apps*.
 
-If the organization default is Never re-sign and the app's provisioning profile doesn't include the device, the install is blocked. No progress bar appears, and the following error message is shown:
+If the organization default is *Never re-sign* and the app's provisioning profile doesn't include the device, the install is blocked. No progress bar appears, and the following error message is shown:
 
 `Can't install '<file>'. The org default is Never re-sign, and this app's profile doesn't include this device. Upload it to Apps so an admin can set its re-sign mode.`
 
@@ -107,5 +107,5 @@ When an iOS install fails, the error message includes the same signing line, so 
 
 When re-signing itself fails, the app does not reach the device and the error message shows no signing line:
 
-* If Kobiton's provisioning profile or certificate caused the failure, the error message adds the line `Re-signing by Kobiton failed`.
+* If the signing certificate or provisioning profile used for re-signing caused the failure, the error message adds the line `Re-signing by Kobiton failed`.
 * For other re-signing errors, the error message shows only the error text.
