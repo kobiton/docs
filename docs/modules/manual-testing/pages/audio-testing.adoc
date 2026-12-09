@@ -1,68 +1,54 @@
 = Audio testing with audio injection
-:navtitle: Audio testing
+:navtitle: Audio injection overview
 
-Audio injection delivers a prepared audio file into a device's microphone input during a Kobiton session. The device treats the audio as live microphone input, so applications that rely on the microphone, including phone calls, voice recorders, and voice-input features, process the audio without a tester speaking into the device.
+Audio injection delivers a prepared audio file into a device's microphone input during a session. Applications that accept microphone input, including phone calls, voice recorders, and voice-enabled features, process the audio as if it were spoken into the device's microphone.
 
-Audio produced by the device can also be captured during the session, including supported return call audio. Captured audio is available as a separate downloadable artifact after the session ends.
+Audio that the device produces or receives during the session, including audio from an incoming phone call, can also be captured. Captured audio is available as a separate downloadable file after the session ends.
 
-Audio injection delivers prepared files only. Live audio from a tester's microphone is not routed to the device.
+Audio injection delivers prepared files only. Live audio from your microphone is not routed to the device.
 
-== Supported audio testing scenarios
-
-The following workflows have been validated against the audio injection feature.
+== Audio injection use cases
 
 === Phone-system testing
 
-Call a phone system from a Kobiton device, inject a prepared spoken request into the call, and download the audio returned by the other end after the session to validate the system's response.
+Test an automated phone system by calling it from a device, injecting prerecorded speech during the call, and reviewing the phone system's response in the session's output audio file afterward.
 
-* The injected audio is heard on the receiving phone as the caller's speech.
-* The audio returned by the phone system is captured in the session's output audio artifact.
-* In validated Android call testing, keypad tones were audible during the session, but the returned speech from the phone system was captured in the output recording rather than played back live. Workflows that depend on hearing phone-system responses in real time require separate validation.
+* The phone system receives the injected audio through the device's microphone, as if the caller had spoken it.
+* The phone system's spoken response is captured in the session's output audio file.
+
+In IVR testing, injected audio often works alongside keypad input. For example, a tester can select a menu option with the keypad and then provide account information as spoken audio when the system prompts for it.
+
+NOTE: Whether the phone system's spoken response is audible live during the call has not been verified across device configurations. The response is captured in the output audio file and can be reviewed after the session.
 
 === Application voice-input testing
 
-Put an application into a listening or recording state, inject a prepared audio clip, and verify how the application responds.
+Test applications that accept voice input, such as speech-to-text, voice commands, and voice recorders. Injecting a prerecorded clip lets you run the same voice input repeatedly, which is useful for validating application behavior that would otherwise depend on a tester speaking the same phrase each time.
 
-* The application under test processes the injected audio as microphone input.
-* Transcription, speech recognition, and pass or fail outcomes are performed by the application under test, not by Kobiton.
+The application receives the injected audio through the device's microphone and processes it using the application's own speech recognition or recording logic.
 
-=== Keypad-driven IVR testing
+== Audio files from a session
 
-Enter known keypad selections during a call and inspect the resulting action on the device, such as a routed menu, a saved message, or a state change.
-
-== Session audio artifacts
-
-Sessions that use audio injection produce separately downloadable audio artifacts in Session Overview:
+After a session that uses audio injection, the following audio files are available for download in *Session Overview*:
 
 * *Input audio*: the file supplied for injection.
 * *Injected audio*: the audio delivered to the device.
-* *Output audio*: the audio captured from the device during the session, including returned call audio where applicable.
+* *Output audio*: audio captured during the session, including audio received during a phone call.
 
-Output audio is captured even when no file is injected. The combination of artifacts produced in any specific session depends on what the session performed.
-
-Kobiton does not evaluate audio for correctness. Comparing output audio against expected results requires your own assertion mechanism, such as transcription with an expected-response comparison.
+The combination of files depends on the session's activity. Output audio is available whenever the device produces or receives audio during the session, including sessions where no audio was injected.
 
 == Requirements and availability
 
-Audio injection has device, file, and infrastructure requirements.
-
 === Devices
 
-Audio injection is available on private devices in Standalone and Hybrid deployments. Devices must be paired with a configured Bluetooth host.
+Audio injection is available on private devices in Standalone and Hybrid deployments. It is not available on public Cloud devices and does not require Lightning mode.
 
-Contact your Kobiton administrator to enable audio injection and configure the Bluetooth host for your deployment.
+Audio injection supports iOS and Android devices. Android devices require Android 13 or newer. Appium automation uses the XCUITest engine on iOS and the UiAutomator2 engine on Android.
 
-Eligible devices display a microphone icon in the device list.
+Each device must be paired with a configured Bluetooth host. Contact your Kobiton administrator to enable audio injection and configure the Bluetooth host for your deployment.
 
-* Supported on iOS and Android devices
-* Android devices require Android 13 or newer
-* Appium automation is supported with the XCUITest engine on iOS and the UiAutomator2 engine on Android
-
-If a device that should support audio injection does not display the microphone icon, contact Kobiton Support.
+After enablement, eligible devices display a microphone icon in the *Device List*. If a device has been enabled for audio injection but does not display the microphone icon, contact Kobiton Support.
 
 === Audio file format
-
-Audio files must meet the following requirements:
 
 |===
 | Setting | Value
@@ -73,27 +59,18 @@ Audio files must meet the following requirements:
 | Maximum file size | 30 MB
 |===
 
-Files that do not meet these requirements cannot be injected, or inject only static noise.
+Audio injection fails for files outside these specifications, or the resulting playback is only static noise.
 
 === Bluetooth host and audio profile
 
-Audio injection requires a configured Bluetooth host paired with the device. The audio connection uses the Bluetooth Hands-Free Profile (HFP), the audio channel used by phone calls and call-style voice apps such as Google Meet and Zoom.
+Audio injection requires a configured Bluetooth host paired with the device. Audio flows over the Bluetooth Hands-Free Profile (HFP), which is the Bluetooth channel used for phone call audio.
 
-Audio delivered through the Advanced Audio Distribution Profile (A2DP), including music, video, and other media playback, is not captured by audio injection.
-
-=== Automation hosting
-
-Appium audio injection commands require the audio file to be reachable at a direct-download URL from the device at test runtime. Public, private, and internal hosting locations are all supported, provided the device can download the file. Confirm reachability for your deployment before using a new hosting location in a test run.
+Media audio that uses the Advanced Audio Distribution Profile (A2DP), such as music and video playback, cannot be injected through this feature and is not captured as output audio.
 
 == Get started
 
 For manual sessions, see xref:manual-testing:inject-audio.adoc[Inject audio during a manual session].
 
-For automated sessions, see xref:automation-testing:scripting/add-audio-injection-to-appium-script.adoc[Add audio injection to an Appium script].
-
-== Related
-
-* xref:manual-testing:screen-reader/voice-over-manual-session.adoc[]
-* xref:manual-testing:screen-reader/talkback-manual-session.adoc[]
+For automated sessions, see xref:automation-testing:scripting/add-audio-injection-to-appium-script.adoc[Add audio injection to Appium script].
 
 // Source: KOB-56869
