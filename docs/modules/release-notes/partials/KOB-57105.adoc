@@ -1,0 +1,15 @@
+// Source: KOB-57105
+
+== Clear error for session list API requests beyond the result limit
+
+Session list API requests for pages that extend beyond the first 500,000 matching sessions return HTTP `400` with a message that explains the limit. Previously, these requests returned a server error. The message suggests narrowing the results with `startDate` and `endDate` or with filters.
+
+This applies to the following endpoints:
+
+* `GET /v1/sessions/es`
+* `POST /v2/sessions/es/_search`
+* `POST /v2/sessions/es/search`
+
+The `totalPages` value in the response no longer includes pages beyond the limit.
+
+The `page` and `pageSize` parameters must be positive integers. Invalid values return HTTP `400`.
