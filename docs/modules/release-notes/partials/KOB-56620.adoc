@@ -1,0 +1,12 @@
+// Source: KOB-56620
+
+== Update notices in the Kobiton CLI and virtualUSB CLI
+
+The Kobiton CLI and the virtualUSB CLI (`vusb`) now tell you when a newer build is published.
+
+* At most once a day, an outdated CLI prints one line naming the newer build and how to get it. The Kobiton CLI shows its install command, and virtualUSB shows its installer download link.
+* The notice is written to standard error (stderr), so command output is unchanged.
+* The check runs in the background, does not update the CLI automatically, and prints nothing when offline.
+* Set `KOBITON_UPDATE_CHECK=0` to turn off the check, for example on Standalone hosts that should not contact `public.kobiton.download`. The check is off in CI unless `KOBITON_UPDATE_CHECK=1` is set.
+
+For details, see xref:kobiton-cli:set-up-cli.adoc#_update_notices[Update notices for the Kobiton CLI] and xref:debugging:virtualusb-cli-commands.adoc#_update_notices[Update notices for virtualUSB].
