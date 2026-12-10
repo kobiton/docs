@@ -62,6 +62,106 @@ Session commands and the final session state are no longer dropped when the data
 
 During an interruption, recent commands and session updates can take longer than usual to appear in session details.
 
+// Source: KOB-55142 from PR #1059
+// https://github.com/kobiton/docs/pull/1059
+
+== HarmonyOS device improvements
+
+HarmonyOS devices connected to deviceConnect are recognized and listed correctly in Kobiton Portal.
+
+* HarmonyOS devices and emulators show *HarmonyOS* as their platform and come online in the device list.
+* The OS version shows the HarmonyOS version reported by the device, for example `6.1.0.117`, instead of the device model.
+* Real devices show their marketing name, for example HUAWEI Mate 80, instead of the model code.
+* Fixed an issue where ending a session on a HarmonyOS device failed during post-session cleanup.
+
+// REVIEWER NOTE (KOB-55142): Confirm that HarmonyOS devices are available to all organizations in this release. The ticket states that organization-level availability and device list API support are delivered by related tickets in the same epic.
+// REVIEWER NOTE (KOB-55142): The OS version and device name corrections require an updated deviceConnect on the host. Confirm whether this entry needs to state the minimum deviceConnect version.
+
+// Source: KOB-55143 from PR #1077
+// https://github.com/kobiton/docs/pull/1077
+
+== HarmonyOS as a separate platform in the API
+
+The API treats HarmonyOS 5 and later as its own platform, alongside Android and iOS.
+
+* The app list (`GET /v2/apps`) and test suite filters accept `HarmonyOS` as a platform value, in any letter case.
+* Device Summary (`GET /v1/devices-summary`) reports HarmonyOS devices in a separate `harmonyos` section, grouped by version starting from `5.x or below`. HarmonyOS devices no longer appear in the iOS section.
+* Session Overview (`GET /v1/sessions/overview`) counts HarmonyOS sessions separately. HarmonyOS sessions no longer appear in the Android count.
+* Session Overview no longer fails for organizations that have CLI or Appium sessions.
+
+// REVIEWER NOTE (KOB-55143): HarmonyOS device support in Portal is tracked separately and is not confirmed as released. Confirm that customers can have HarmonyOS devices before publishing this entry, or hold it for the HarmonyOS release.
+
+// Source: KOB-55144 from PR #1081
+// https://github.com/kobiton/docs/pull/1081
+
+== HarmonyOS 5 or later session support
+
+Sessions on HarmonyOS 5 or later devices now start as HarmonyOS. Requests that HarmonyOS 5 or later does not yet support return an error that names HarmonyOS, instead of running the session as Android or iOS.
+
+* Xium automation sessions and manual sessions start on HarmonyOS 5 or later devices. Home and Back work in manual sessions.
+* UIAutomator, XCUITest, and GameDriver requests for a HarmonyOS 5 or later device return an error that names HarmonyOS 5 or later, for example `platformName must be Android; HarmonyOS 5 or later is not supported by UIAutomator`.
+* Requests that install an app through the `app` capability on a HarmonyOS 5 or later device return the error `App installation on HarmonyOS 5 or later is not yet supported`.
+
+Image-based element finding is not supported on HarmonyOS 5 or later devices.
+
+// REVIEWER NOTE (KOB-55144): Confirm whether HarmonyOS 5 or later device support is available to all customers in this release or only to enabled organizations, and add availability wording if it is limited.
+
+// Source: KOB-55145 from PR #1078
+// https://github.com/kobiton/docs/pull/1078
+
+== Existing features with HarmonyOS 5 or later devices
+
+Existing Kobiton Portal features continue to work when HarmonyOS 5 or later devices are connected to your organization. Android and iOS behavior is unchanged.
+
+* The Device List and device bundle tables load when a device reports an OS version that is not a standard version number, such as `5.0.1(13)`.
+* Scriptless capture does not start in manual sessions on HarmonyOS 5 or later devices. Selecting *Start Capture* shows a message that capture is not yet supported for HarmonyOS 5 or later.
+* Scriptless automation is not available for HarmonyOS 5 or later devices and sessions. Converting a session to a test case, creating a device bundle or test run with a HarmonyOS 5 or later device, and requesting Scriptless capabilities in an automation session return the message `Scriptless Automation is not yet supported for HarmonyOS 5 or later`. Convert and rerun options are not available for HarmonyOS 5 or later sessions in Portal.
+
+// Source: KOB-55148 from PR #1079
+// https://github.com/kobiton/docs/pull/1079
+
+== HarmonyOS devices in the device list
+
+HarmonyOS devices now appear as a separate platform in the *Devices* list in Kobiton Portal.
+
+* Device cards and list rows show the HarmonyOS icon and the OS version, such as `HarmonyOS 6.0.0`.
+* The device counters show separate totals for iOS, Android, and HarmonyOS devices. HarmonyOS devices are no longer counted as iOS devices.
+* A *HarmonyOS* filter appears when the list includes at least one HarmonyOS device. Select it to display only HarmonyOS devices.
+
+The device list is unchanged for organizations without HarmonyOS devices.
+
+For details, see xref:devices:search-for-a-device.adoc#_operating_system[Operating system filter].
+
+// REVIEWER NOTE (KOB-55148): Confirm this entry ships in the same release as HarmonyOS device connection support. Customers see these changes only when a HarmonyOS device is connected.
+
+// Source: KOB-55150 from PR #1076
+// https://github.com/kobiton/docs/pull/1076
+
+== HarmonyOS devices in Portal admin pages
+
+Organization admins can view and count HarmonyOS devices in Kobiton Portal settings.
+
+* *Device Management*: Each host machine card displays the number of connected HarmonyOS devices, with the number that are offline, after the Android and iOS counts. The HarmonyOS count appears only when HarmonyOS devices are connected to the host machine.
+* *Teams*: HarmonyOS devices display the HarmonyOS icon in the device tables used to assign devices to a team.
+
+Organizations without HarmonyOS devices see no change.
+
+For details, see xref:device-lab-management:device-management-page.adoc#_host_machine_details[Host machine details].
+
+// Source: KOB-55151 from PR #1080
+// https://github.com/kobiton/docs/pull/1080
+
+== HarmonyOS sessions in the Session List and device logs
+
+The Session List, the Sessions Excel export, and device logs now support HarmonyOS sessions.
+
+* HarmonyOS session rows in the Session List show the HarmonyOS icon.
+* When your organization has HarmonyOS sessions, the Sessions Excel export includes a HarmonyOS column.
+* Device logs of HarmonyOS sessions can be filtered by *All*, *Debug*, *Info*, *Warning*, *Error*, and *Fatal* during a manual session, in Session Details, and in Session Explorer.
+* For sessions whose platform is unknown, such as some emulator sessions, the device log filter offers the levels that match the log format. Previously, filtering these logs by level returned no results.
+
+For details, see xref:manual-testing:device-information/device-logs.adoc#_filters[Device logs] and xref:session-explorer:analytics/review-device-logs.adoc#_filter_the_device_logs[Review device logs].
+
 // Source: KOB-55168 from PR #1083
 // https://github.com/kobiton/docs/pull/1083
 
@@ -95,173 +195,6 @@ Android and iOS sessions are unchanged.
 
 // REVIEWER NOTE (KOB-55621): The ticket identifies no fix version or release label. Confirm the release this entry belongs to, and whether it applies to Cloud only or also to a Standalone release, before placing it in release notes.
 // REVIEWER NOTE (KOB-55621): HarmonyOS is not yet mentioned elsewhere in the docs. Confirm that HarmonyOS device support is announced publicly in the same release before publishing this entry.
-
-// Source: KOB-55144 from PR #1081
-// https://github.com/kobiton/docs/pull/1081
-
-== HarmonyOS 5 or later session support
-
-Sessions on HarmonyOS 5 or later devices now start as HarmonyOS. Requests that HarmonyOS 5 or later does not yet support return an error that names HarmonyOS, instead of running the session as Android or iOS.
-
-* Xium automation sessions and manual sessions start on HarmonyOS 5 or later devices. Home and Back work in manual sessions.
-* UIAutomator, XCUITest, and GameDriver requests for a HarmonyOS 5 or later device return an error that names HarmonyOS 5 or later, for example `platformName must be Android; HarmonyOS 5 or later is not supported by UIAutomator`.
-* Requests that install an app through the `app` capability on a HarmonyOS 5 or later device return the error `App installation on HarmonyOS 5 or later is not yet supported`.
-
-Image-based element finding is not supported on HarmonyOS 5 or later devices.
-
-// REVIEWER NOTE (KOB-55144): Confirm whether HarmonyOS 5 or later device support is available to all customers in this release or only to enabled organizations, and add availability wording if it is limited.
-
-// Source: KOB-55151 from PR #1080
-// https://github.com/kobiton/docs/pull/1080
-
-== HarmonyOS sessions in the Session List and device logs
-
-The Session List, the Sessions Excel export, and device logs now support HarmonyOS sessions.
-
-* HarmonyOS session rows in the Session List show the HarmonyOS icon.
-* When your organization has HarmonyOS sessions, the Sessions Excel export includes a HarmonyOS column.
-* Device logs of HarmonyOS sessions can be filtered by *All*, *Debug*, *Info*, *Warning*, *Error*, and *Fatal* during a manual session, in Session Details, and in Session Explorer.
-* For sessions whose platform is unknown, such as some emulator sessions, the device log filter offers the levels that match the log format. Previously, filtering these logs by level returned no results.
-
-For details, see xref:manual-testing:device-information/device-logs.adoc#_filters[Device logs] and xref:session-explorer:analytics/review-device-logs.adoc#_filter_the_device_logs[Review device logs].
-
-// Source: KOB-55148 from PR #1079
-// https://github.com/kobiton/docs/pull/1079
-
-== HarmonyOS devices in the device list
-
-HarmonyOS devices now appear as a separate platform in the *Devices* list in Kobiton Portal.
-
-* Device cards and list rows show the HarmonyOS icon and the OS version, such as `HarmonyOS 6.0.0`.
-* The device counters show separate totals for iOS, Android, and HarmonyOS devices. HarmonyOS devices are no longer counted as iOS devices.
-* A *HarmonyOS* filter appears when the list includes at least one HarmonyOS device. Select it to display only HarmonyOS devices.
-
-The device list is unchanged for organizations without HarmonyOS devices.
-
-For details, see xref:devices:search-for-a-device.adoc#_operating_system[Operating system filter].
-
-// REVIEWER NOTE (KOB-55148): Confirm this entry ships in the same release as HarmonyOS device connection support. Customers see these changes only when a HarmonyOS device is connected.
-
-// Source: KOB-55145 from PR #1078
-// https://github.com/kobiton/docs/pull/1078
-
-== Existing features with HarmonyOS 5 or later devices
-
-Existing Kobiton Portal features continue to work when HarmonyOS 5 or later devices are connected to your organization. Android and iOS behavior is unchanged.
-
-* The Device List and device bundle tables load when a device reports an OS version that is not a standard version number, such as `5.0.1(13)`.
-* Scriptless capture does not start in manual sessions on HarmonyOS 5 or later devices. Selecting *Start Capture* shows a message that capture is not yet supported for HarmonyOS 5 or later.
-* Scriptless automation is not available for HarmonyOS 5 or later devices and sessions. Converting a session to a test case, creating a device bundle or test run with a HarmonyOS 5 or later device, and requesting Scriptless capabilities in an automation session return the message `Scriptless Automation is not yet supported for HarmonyOS 5 or later`. Convert and rerun options are not available for HarmonyOS 5 or later sessions in Portal.
-
-// Source: KOB-55143 from PR #1077
-// https://github.com/kobiton/docs/pull/1077
-
-== HarmonyOS as a separate platform in the API
-
-The API treats HarmonyOS 5 and later as its own platform, alongside Android and iOS.
-
-* The app list (`GET /v2/apps`) and test suite filters accept `HarmonyOS` as a platform value, in any letter case.
-* Device Summary (`GET /v1/devices-summary`) reports HarmonyOS devices in a separate `harmonyos` section, grouped by version starting from `5.x or below`. HarmonyOS devices no longer appear in the iOS section.
-* Session Overview (`GET /v1/sessions/overview`) counts HarmonyOS sessions separately. HarmonyOS sessions no longer appear in the Android count.
-* Session Overview no longer fails for organizations that have CLI or Appium sessions.
-
-// REVIEWER NOTE (KOB-55143): HarmonyOS device support in Portal is tracked separately and is not confirmed as released. Confirm that customers can have HarmonyOS devices before publishing this entry, or hold it for the HarmonyOS release.
-
-// Source: KOB-55150 from PR #1076
-// https://github.com/kobiton/docs/pull/1076
-
-== HarmonyOS devices in Portal admin pages
-
-Organization admins can view and count HarmonyOS devices in Kobiton Portal settings.
-
-* *Device Management*: Each host machine card displays the number of connected HarmonyOS devices, with the number that are offline, after the Android and iOS counts. The HarmonyOS count appears only when HarmonyOS devices are connected to the host machine.
-* *Teams*: HarmonyOS devices display the HarmonyOS icon in the device tables used to assign devices to a team.
-
-Organizations without HarmonyOS devices see no change.
-
-For details, see xref:device-lab-management:device-management-page.adoc#_host_machine_details[Host machine details].
-
-// Source: KOB-56709 from PR #1066
-// https://github.com/kobiton/docs/pull/1066
-
-== Turn a device passcode on or off with API v2
-
-Organizations in PIN or Password passcode mode can now turn the passcode on or off for an individual private device with the `PUT /v2/devices/udid/{udid}/passcode/enabled` endpoint.
-
-* To turn the passcode off, send `{"enabled": false}`. The passcode stored for the device is cleared. Remove the passcode from the device before you turn it off.
-* To turn the passcode on, send `{"enabled": true}`. The response returns `202` with a `next_step` field. Replug the device so a new PIN is set, then read the PIN with `GET /v2/devices/udid/{udid}`.
-* Responses never include the passcode.
-
-=== Requirements
-
-* The device must be available: not in a session, being cleaned up, retained, or reserved.
-* The device must be online to turn the passcode on. An offline device can be turned off.
-* The caller needs the Config passcode permission. Admins have this permission by default.
-* Android devices earlier than version 8 cannot have the passcode turned on.
-
-// REVIEWER NOTE (KOB-56709): Confirm the exact Portal label for the Config passcode permission. The roles and permissions page does not list it.
-// REVIEWER NOTE (KOB-56709): Add a link to the API v2 reference entry for this endpoint once the API reference update is published.
-
-// Source: KOB-55541 from PR #1062
-// https://github.com/kobiton/docs/pull/1062
-
-== Kobiton CLI
-
-* When a `kobiton file push` or `kobiton file pull` transfer fails on the device, the error now includes the reason reported by the device, such as `Read-only file system` or `No such file or directory`. Previously, some failed transfers ended with a generic error that did not include the reason. The command still exits with a non-zero status.
-
-// REVIEWER NOTE (KOB-55541): Confirm whether customers who manage their own deviceConnect hosts need a minimum deviceConnect version for this fix. Per the ticket, a host running an older deviceConnect can report a successful push as failed (exit 1) even though the file arrives complete.
-
-// Source: KOB-55723 from PR #1060
-// https://github.com/kobiton/docs/pull/1060
-
-== Device Availability and MTBF reports load for large organizations
-
-The *Local Devices* tab of the *Device Availability* report now loads for organizations with a large device history. Previously, its charts could fail to load.
-
-The *Mean Time Between Failure (MTBF)* report also loads faster for organizations with large device fleets.
-
-// REVIEWER NOTE (KOB-55723): Jira confirms deployment to US Production only, with rollout to dedicated environments in a later release. Confirm whether this entry needs an availability qualifier. An earlier entry (KOB-54746, 2026-10-30) already states that the MTBF report loads for large device fleets, so confirm whether the MTBF sentence should stay.
-
-// Source: KOB-55142 from PR #1059
-// https://github.com/kobiton/docs/pull/1059
-
-== HarmonyOS device improvements
-
-HarmonyOS devices connected to deviceConnect are recognized and listed correctly in Kobiton Portal.
-
-* HarmonyOS devices and emulators show *HarmonyOS* as their platform and come online in the device list.
-* The OS version shows the HarmonyOS version reported by the device, for example `6.1.0.117`, instead of the device model.
-* Real devices show their marketing name, for example HUAWEI Mate 80, instead of the model code.
-* Fixed an issue where ending a session on a HarmonyOS device failed during post-session cleanup.
-
-// REVIEWER NOTE (KOB-55142): Confirm that HarmonyOS devices are available to all organizations in this release. The ticket states that organization-level availability and device list API support are delivered by related tickets in the same epic.
-// REVIEWER NOTE (KOB-55142): The OS version and device name corrections require an updated deviceConnect on the host. Confirm whether this entry needs to state the minimum deviceConnect version.
-
-// Source: KOB-55510 from PR #1052
-// https://github.com/kobiton/docs/pull/1052
-
-=== MCP server
-
-- Fixed the `listSessions` tool returning complete session records, including internal settings, alongside the session list. `listSessions` now returns only the documented session fields and the paging fields `current_page`, `current_size`, and `total_items`.
-- MCP tools no longer pass through additional, undocumented fields from the underlying API in their responses.
-- MCP list tools now return their results in one consistent response structure.
-
-// REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
-
-// Source: KOB-56824 from PR #1051
-// https://github.com/kobiton/docs/pull/1051
-
-== Shorter-lived file links in MCP tool results
-
-Signed file links returned by MCP tools are now valid for 15 minutes, and session details no longer include file links. Previously, these links stayed valid for up to a day, and they could end up in AI assistant transcripts and saved evidence.
-
-* `uploadAppToStore` returns an upload link that is valid for 15 minutes.
-* `getSession` returns no file links. `getSessionArtifacts` returns session video, log, and report links that are valid for 15 minutes.
-* Crash log and screenshot links from `listCrashValidations` and `listAccessibilityValidations`, and app icon links from `getTestCase` and `getTestSuite`, are valid for 15 minutes.
-* `uploadAppToStore` returns an error for an unsupported file extension or for a user whose role can't upload apps, instead of returning an upload link.
-* Links in Kobiton Portal and the REST API keep their existing lifetimes.
-
-For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
 
 // Source: KOB-54337 from PR #1031
 // https://github.com/kobiton/docs/pull/1031
@@ -544,6 +477,73 @@ In the *Virtual Device Info* card on the *Session Overview* page of an iOS simul
 // REVIEWER NOTE:
 // The fix also changes how the host app starts on real iOS devices. The ticket documents no
 // user-visible real-device symptom, so this entry does not claim a real-device fix.
+
+// Source: KOB-56709 from PR #1066
+// https://github.com/kobiton/docs/pull/1066
+
+== Turn a device passcode on or off with API v2
+
+Organizations in PIN or Password passcode mode can now turn the passcode on or off for an individual private device with the `PUT /v2/devices/udid/{udid}/passcode/enabled` endpoint.
+
+* To turn the passcode off, send `{"enabled": false}`. The passcode stored for the device is cleared. Remove the passcode from the device before you turn it off.
+* To turn the passcode on, send `{"enabled": true}`. The response returns `202` with a `next_step` field. Replug the device so a new PIN is set, then read the PIN with `GET /v2/devices/udid/{udid}`.
+* Responses never include the passcode.
+
+=== Requirements
+
+* The device must be available: not in a session, being cleaned up, retained, or reserved.
+* The device must be online to turn the passcode on. An offline device can be turned off.
+* The caller needs the Config passcode permission. Admins have this permission by default.
+* Android devices earlier than version 8 cannot have the passcode turned on.
+
+// REVIEWER NOTE (KOB-56709): Confirm the exact Portal label for the Config passcode permission. The roles and permissions page does not list it.
+// REVIEWER NOTE (KOB-56709): Add a link to the API v2 reference entry for this endpoint once the API reference update is published.
+
+// Source: KOB-55541 from PR #1062
+// https://github.com/kobiton/docs/pull/1062
+
+== Kobiton CLI
+
+* When a `kobiton file push` or `kobiton file pull` transfer fails on the device, the error now includes the reason reported by the device, such as `Read-only file system` or `No such file or directory`. Previously, some failed transfers ended with a generic error that did not include the reason. The command still exits with a non-zero status.
+
+// REVIEWER NOTE (KOB-55541): Confirm whether customers who manage their own deviceConnect hosts need a minimum deviceConnect version for this fix. Per the ticket, a host running an older deviceConnect can report a successful push as failed (exit 1) even though the file arrives complete.
+
+// Source: KOB-55723 from PR #1060
+// https://github.com/kobiton/docs/pull/1060
+
+== Device Availability and MTBF reports load for large organizations
+
+The *Local Devices* tab of the *Device Availability* report now loads for organizations with a large device history. Previously, its charts could fail to load.
+
+The *Mean Time Between Failure (MTBF)* report also loads faster for organizations with large device fleets.
+
+// REVIEWER NOTE (KOB-55723): Jira confirms deployment to US Production only, with rollout to dedicated environments in a later release. Confirm whether this entry needs an availability qualifier. An earlier entry (KOB-54746, 2026-10-30) already states that the MTBF report loads for large device fleets, so confirm whether the MTBF sentence should stay.
+
+// Source: KOB-55510 from PR #1052
+// https://github.com/kobiton/docs/pull/1052
+
+=== MCP server
+
+- Fixed the `listSessions` tool returning complete session records, including internal settings, alongside the session list. `listSessions` now returns only the documented session fields and the paging fields `current_page`, `current_size`, and `total_items`.
+- MCP tools no longer pass through additional, undocumented fields from the underlying API in their responses.
+- MCP list tools now return their results in one consistent response structure.
+
+// REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
+
+// Source: KOB-56824 from PR #1051
+// https://github.com/kobiton/docs/pull/1051
+
+== Shorter-lived file links in MCP tool results
+
+Signed file links returned by MCP tools are now valid for 15 minutes, and session details no longer include file links. Previously, these links stayed valid for up to a day, and they could end up in AI assistant transcripts and saved evidence.
+
+* `uploadAppToStore` returns an upload link that is valid for 15 minutes.
+* `getSession` returns no file links. `getSessionArtifacts` returns session video, log, and report links that are valid for 15 minutes.
+* Crash log and screenshot links from `listCrashValidations` and `listAccessibilityValidations`, and app icon links from `getTestCase` and `getTestSuite`, are valid for 15 minutes.
+* `uploadAppToStore` returns an error for an unsupported file extension or for a user whose role can't upload apps, instead of returning an upload link.
+* Links in Kobiton Portal and the REST API keep their existing lifetimes.
+
+For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
 
 == Review section — entries not yet Released
 
