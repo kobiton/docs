@@ -105,7 +105,7 @@ During an interruption, recent commands and session updates can take longer than
 // Source: KOB-54450 from PR #1031
 // https://github.com/kobiton/docs/pull/1031
 
-- `GET /v2/devices` now returns virtual devices, such as Android emulators and iOS simulators, in a new `virtual_devices` list. Previously, the response included only private and cloud devices, so virtual devices were available only through `GET /v1/devices`. The same filters and team scoping that apply to `private_devices` also apply to `virtual_devices`. The list is empty for accounts without access to virtual devices. Existing response fields are unchanged.
+- `GET /v2/devices` now returns virtual devices, such as Android emulators, in a new `virtual_devices` list. Previously, the response included only private and cloud devices, so virtual devices were available only through `GET /v1/devices`. The same filters and team scoping that apply to `private_devices` also apply to `virtual_devices`. The list is empty for accounts without access to virtual devices. Existing response fields are unchanged.
 
 // REVIEWER NOTE:
 // KOB-54450 | Type: Bug | Component: API v2 | Priority: Medium | Jira status: Wait For Deployment
@@ -137,14 +137,13 @@ During an interruption, recent commands and session updates can take longer than
 
 == Kobiton API
 
-- Fixed an issue where Kobiton API endpoints rejected Android emulators and iOS simulators, or left them out of results. Users with access to virtual devices can now use the API to:
+- Fixed an issue where Kobiton API endpoints rejected Android emulators, or left them out of results. Users with access to virtual devices can now use the API to:
 ** Install an app on a virtual device, directly or in a session. This includes `kobiton app install` in Kobiton CLI.
 ** Mark a virtual device as a favorite.
 ** Assign and remove tags on a virtual device, and find virtual devices in tag listings.
 ** Rename a virtual device and restore its original name.
 ** Find virtual devices in the available devices list and reserve them.
 ** Convert an automation session that ran on a virtual device into a test case.
-- Kobiton does not re-sign apps installed on an iOS simulator. Install a simulator build of the app. Device builds (`.ipa` files) do not install on simulators.
 - Users without access to virtual devices now receive `403` with the message `You don't have permission to use virtual devices.` instead of `400` when they install an app on, favorite, or convert a session from a virtual device.
 
 The following are not yet supported for virtual devices:
