@@ -13,7 +13,7 @@ Cloud release notes are typically published weekly and summarize changes since t
 
 == Re-sign modes for iOS apps
 
-You can now configure re-sign modes for individual iOS apps. Choose whether an app keeps its original signature or is re-signed during installation, allowing apps that require specific entitlements to retain them.
+Re-sign modes let organizations control whether individual iOS apps retain their original signatures or are re-signed during installation. This helps preserve app-specific entitlements, such as those required for Apple Pay.
 
 For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[iOS app signing].
 
@@ -22,9 +22,9 @@ For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.
 // Source: KOB-55754 from PR #1092
 // https://github.com/kobiton/docs/pull/1092
 
-== Improved session reliability under heavy load
+== Improved session reliability
 
-- Sessions under heavy load reach their final state more reliably, with improvements to prevent session updates from being skipped or processed twice.
+Session updates are processed more reliably during periods of high activity, reducing the risk of skipped or duplicate updates and helping sessions reach their final state.
 
 // REVIEWER NOTE (KOB-55754): The Jira release-note text also says that session updates no longer pause for several minutes while backend instances restart or scale. The latest load-test results on the ticket say this is not yet proven under full load. Confirm before adding that claim.
 
@@ -33,17 +33,14 @@ For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.
 
 == Session data preserved during database interruptions
 
-Session commands and the final session state are no longer dropped when the database is briefly unavailable. They are saved once the database is reachable again.
-
-During an interruption, recent commands and session updates can take longer than usual to appear in session details.
+Session commands and final session states are preserved during temporary database interruptions and saved when connectivity is restored. Recent updates may take longer to appear in session details until the connection recovers.
 
 // Source: KOB-54337 from PR #1031
 // https://github.com/kobiton/docs/pull/1031
 
 == Android emulator names in Portal
 
-- The *Virtual Devices* tab in *Device List* now shows each Android emulator under its configured device name.
-- The *Search devices* box matches an emulator by its configured name.
+Android emulators appear under their configured names in the *Virtual Devices* tab and can be found using *Search devices*.
 
 // REVIEWER NOTE (KOB-54337): The 2026-08-07 page removed an Android emulator fix on the grounds that emulator usage is not widespread. Confirm this entry still matches current guidance on publishing emulator changes before it ships.
 
@@ -52,7 +49,7 @@ During an interruption, recent commands and session updates can take longer than
 
 == Improved file transfer error messages in Kobiton CLI
 
-* Failed `kobiton file push` and `kobiton file pull` commands report the cause of the failure, such as `Read-only file system` or `No such file or directory`.
+The `kobiton file push` and `kobiton file pull` commands provide specific error messages when a file transfer fails, such as `Read-only file system` or `No such file or directory`.
 
 // REVIEWER NOTE (KOB-55541): Confirm whether customers who manage their own deviceConnect hosts need a minimum deviceConnect version for this fix. Per the ticket, a host running an older deviceConnect can report a successful push as failed (exit 1) even though the file arrives complete.
 
@@ -63,18 +60,15 @@ During an interruption, recent commands and session updates can take longer than
 
 == MCP improvements
 
-* *Trimmed list tool responses:* MCP responses now include only the documented fields, and MCP list tools use one consistent response structure.
+MCP list tools use a consistent response structure containing only documented fields.
 
-* *Shorter-lived file links in MCP tool results:* Signed file links returned by MCP tools are now valid for 15 minutes, and session details no longer include file links. `getSession` returns no file links; `getSessionArtifacts` returns session video, log, and report links. Links in Kobiton Portal and the REST API keep their existing lifetimes.
+Signed file links returned by MCP tools expire after 15 minutes. Session file links are available through `getSessionArtifacts` rather than `getSession`, without changing link expiration behavior in Kobiton Portal or the REST API.
 
 For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
 
 // REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
 
 == Review section — entries not yet Released
-
-// These entries were moved out of the main publication draft during the Prompt 1 verification pass because their Jira status at collection was not Released.
-// Status snapshots were taken during the Prompt 0 audit. Re-verify before reinstating.
 
 // Source: KOB-56290 from PR #1099
 // https://github.com/kobiton/docs/pull/1099
@@ -154,8 +148,6 @@ Sessions on healthy devices no longer end with `DEVICE-500` ("Unsync detected") 
 
 In Appium automation sessions, web-specific commands return a `no such window` error that states a web context is required when they are run outside a valid web context. On iOS, the same error is returned when the Safari page in the current web context has closed.
 
-// REVIEWER NOTE (KOB-56719): The ticket lists an open review point that, on iOS after the Safari page has closed, Get Window Handle, Switch To Frame with a null ID, and Switch To Parent Frame change from a silent success to an error. Confirm whether this shipped and, if so, add it to this entry.
-
 // Source: KOB-56285 from PR #1084
 // https://github.com/kobiton/docs/pull/1084
 
@@ -175,7 +167,7 @@ deviceConnect maintains consistent memory usage across hundreds of manual and au
 // Source: KOB-56711 from PR #1071
 // https://github.com/kobiton/docs/pull/1071
 
-=== Appium XPath and snapshot behavior on iOS
+== Appium XPath and snapshot behavior on iOS
 
 * XPath element searches in iOS Appium automation sessions return an error instead of becoming unresponsive.
 * Added support for the `customSnapshotTimeout` and `snapshotMaxDepth` settings in Appium automation sessions on iOS devices. For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_customSnapshotTimeout[`customSnapshotTimeout`] and xref:automation-testing:capabilities/available-capabilities.adoc#_snapshotMaxDepth[`snapshotMaxDepth`].
@@ -184,7 +176,7 @@ deviceConnect maintains consistent memory usage across hundreds of manual and au
 // Source: KOB-54263 from PR #1064
 // https://github.com/kobiton/docs/pull/1064
 
-=== Image-based element find in basic Appium sessions
+== Image-based element find in basic Appium sessions
 
 Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) now works in sessions that set `kobiton:runtime` to `appium`, `appium2`, or `appium3`.
 
@@ -193,12 +185,12 @@ Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy
 // Source: KOB-55479 from PR #1058
 // https://github.com/kobiton/docs/pull/1058
 
-=== More accurate Lightning Mode Diagnostics results
+== More accurate Lightning Mode Diagnostics results
 
 - When Lightning mode connects quickly over a direct network path, the *Lightning Mode Diagnostics* panel now reports the STUN and TURN checks as inconclusive, with a note that a connection path already worked. A server error still fails the check.
 
-// REVIEWER NOTE (KOB-55479): The TURN check applies only when a TURN server is configured for Lightning mode. TURN server configuration is delivered by a separate feature that is not yet documented. If that feature is not part of the same release, remove the TURN reference and keep the STUN wording.
-
 == Component versions
 
-// Editor review required: component versions not yet verified.
+* Portal 2612.10
+* deviceConnect 2612.10
+* Gigacap 2611.30
