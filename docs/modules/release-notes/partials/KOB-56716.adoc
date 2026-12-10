@@ -1,0 +1,13 @@
+// Source: KOB-56716
+
+== Response time targets from your script in Session Explorer
+
+The *Response Time Analysis* graph in Session Explorer now shows the response time target that applies to each command, including targets set with `kobiton:performanceMs` in Appium scripts.
+
+* *Stepped target line:* The line starts at the 2-second default and changes at the command where the script sets `kobiton:performanceMs`. When the setting is `null`, the line is hidden and those commands show grey markers that are not counted as issues.
+* *Target details:* Hover over the line to see the target and its source, such as *Target 3s (set in script)* or *Target 2s (default)*. The details for a selected command show its target, or *Target: Not checked*.
+* *Marker colors:* Red and green markers are colored against each command's own target.
+
+Sessions that do not set `kobiton:performanceMs` keep the 2-second target line.
+
+For details, see xref:session-explorer:analytics/review-network-payload-data.adoc#_review_response_times[Review response times].

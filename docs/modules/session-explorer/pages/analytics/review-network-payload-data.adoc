@@ -42,7 +42,22 @@ In Session Explorer, select *Response Time Analysis*.
 
 image:select-analyze-response-time-context.png[width=1000,alt="Select Response Time Analysis"]
 
-In the graph, select a *green* or *red* marker.
+// Source: KOB-56716
+The target line in the graph shows the response time target that applies to each command. The default target is 2 seconds. In automation sessions, the target changes at the command where the script updates the `kobiton:performanceMs` setting:
+
+* When `kobiton:performanceMs` is set to a number, the line moves to that value from that command on.
+* When `kobiton:performanceMs` is set to `null`, the line is hidden from that command on. Commands in this period show *grey* markers and are not counted as issues.
+* When `kobiton:performanceMs` is set to a number again, the line reappears at the new value.
+
+Sessions that do not set `kobiton:performanceMs`, including manual and scriptless sessions, use the 2-second target for the whole session.
+
+Each marker is colored against the target of its own period. A *red* marker indicates a command that is over its target. A *green* marker indicates a command that is under its target.
+
+To see a target and its source, hover over the target line. The tooltip shows the value and source, such as *Target 3s (set in script)* or *Target 2s (default)*.
+
+// REVIEWER NOTE (KOB-56716): Link `kobiton:performanceMs` to its setup documentation once that page exists. The setting is introduced by KOB-56287, which has no published docs page yet.
+
+In the graph, select a *green*, *red*, or *grey* marker. The details show the target for the selected command, such as *Target: 3 seconds*. For a grey marker, the details show *Target: Not checked*.
 
 image:select-red-dots-context.png[width=1000,alt="Select red or green dots"]
 
