@@ -49,7 +49,7 @@ For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.
 
 == Session updates no longer skipped or duplicated under heavy load
 
-- Fixed an issue where, under heavy load, session updates could be skipped or applied twice, and a session could miss its final state.
+- Under heavy load, session updates are now applied once and in order, and sessions reach their final state.
 
 // REVIEWER NOTE (KOB-55754): The Jira release-note text also says that session updates no longer pause for several minutes while backend instances restart or scale. The latest load-test results on the ticket say this is not yet proven under full load. Confirm before adding that claim.
 
@@ -106,7 +106,7 @@ During an interruption, recent commands and session updates can take longer than
 // Source: KOB-55541 from PR #1062
 // https://github.com/kobiton/docs/pull/1062
 
-== Kobiton CLI
+== Kobiton CLI file transfer errors include the device-reported reason
 
 * When a `kobiton file push` or `kobiton file pull` transfer fails on the device, the error now includes the reason reported by the device, such as `Read-only file system` or `No such file or directory`. Previously, some failed transfers ended with a generic error that did not include the reason. The command still exits with a non-zero status.
 
@@ -117,7 +117,7 @@ During an interruption, recent commands and session updates can take longer than
 
 == Trimmed responses from MCP list tools
 
-- Fixed the `listSessions` tool returning complete session records alongside the session list. `listSessions` now returns only the documented session fields and paging fields.
+- The `listSessions` tool now returns only the documented session fields and paging fields. Previously, it returned complete session records alongside the session list.
 - MCP tools no longer pass through additional, undocumented fields in their responses.
 - MCP list tools now return their results in one consistent response structure.
 
@@ -236,7 +236,7 @@ If the service cannot be recovered, the device reports an error and goes offline
 
 == virtualUSB installers and Kobiton CLI install scripts add commands to your PATH
 
-The virtualUSB installers for macOS and Windows now add the `vusb` command to your `PATH`, as the Linux packages already do. The Kobiton CLI now also has install scripts that install `kobiton` and add it to your `PATH`. After you install virtualUSB or install the CLI with a script, open a new terminal window and run `vusb --version` or `kobiton --version` from any directory.
+virtualUSB installers for macOS and Windows now add the `vusb` command to your `PATH`, as the Linux packages already do. Kobiton CLI now also has install scripts that install `kobiton` and add it to your `PATH`. After you install virtualUSB or install the CLI with a script, open a new terminal window and run `vusb --version` or `kobiton --version` from any directory.
 
 *Highlights*
 
@@ -269,7 +269,7 @@ The `totalPages` value in the response no longer includes pages beyond the limit
 
 == Fewer unexpected DEVICE-500 session failures
 
-Fixed an issue where sessions on healthy devices ended with `DEVICE-500` ("Unsync detected"). This happened most often under heavy load or just as a session started.
+Sessions on healthy devices no longer end with `DEVICE-500` ("Unsync detected") under heavy load or at session start.
 
 * Devices that lose their connection are still taken out of service, as before.
 
@@ -289,7 +289,7 @@ In a web context with an open page, these commands behave as before.
 
 == Update notices in the Kobiton CLI and virtualUSB CLI
 
-The Kobiton CLI and the virtualUSB CLI (`vusb`) now tell you when a newer build is published.
+Kobiton CLI and virtualUSB CLI (`vusb`) now tell you when a newer build is published.
 
 * At most once a day, an outdated CLI prints one line naming the newer build and how to get it. The Kobiton CLI shows its install command, and virtualUSB shows its installer download link.
 * The notice is written to standard error (stderr), so command output is unchanged.
@@ -316,12 +316,14 @@ In automation scripts, a dismiss alert action on the iOS *New Passcode* or *Re-e
 
 == Steady deviceConnect memory use across many sessions
 
-Fixed an issue where deviceConnect memory use grew slightly with every device session and was released only when deviceConnect restarted. Memory use now stays flat on hosts that run hundreds of manual and automated sessions without a restart.
+deviceConnect memory use now stays flat on hosts that run hundreds of manual and automated sessions without a restart. Previously, memory use grew slightly with every device session and was released only when deviceConnect restarted.
 
 // Source: KOB-56711 from PR #1071
 // https://github.com/kobiton/docs/pull/1071
 
-* Fixed an issue where an XPath search in an Appium automation session on an iOS device could stop responding until the test client timed out. When the app does not return its UI tree in time, the search now ends with `no such element` or an error.
+=== Appium XPath and snapshot behavior on iOS
+
+* An XPath search in an Appium automation session on an iOS device now ends with `no such element` or an error when the app does not return its UI tree in time. Previously, the search could stop responding until the test client timed out.
 * Added support for the `customSnapshotTimeout` and `snapshotMaxDepth` settings in Appium automation sessions on iOS devices. Previously, these values had no effect. For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_customSnapshotTimeout[`customSnapshotTimeout`] and xref:automation-testing:capabilities/available-capabilities.adoc#_snapshotMaxDepth[`snapshotMaxDepth`].
 * Commands that fail with an invalid argument error now return HTTP status `400` instead of `500`.
 
@@ -330,7 +332,7 @@ Fixed an issue where deviceConnect memory use grew slightly with every device se
 
 === Kobiton CLI and virtualUSB sign in with a saved credentials profile
 
-Kobiton CLI and the virtualUSB CLI (`vusb`) can sign in with the credentials profile that `/automate:setup` from the Kobiton AI plugin saves in `~/.kobiton/.credentials`. After a profile is saved, environment variables and credential flags are not required.
+Kobiton CLI and virtualUSB CLI (`vusb`) can sign in with the credentials profile that `/automate:setup` from the Kobiton AI plugin saves in `~/.kobiton/.credentials`. After a profile is saved, environment variables and credential flags are not required.
 
 * When `KOBITON_USER` and `KOBITON_API_KEY` are both set, they are still used first, so existing scripts and CI pipelines work as before.
 * Set `KOBITON_PROFILE=<profile-name>` to use a profile other than `default`.
@@ -342,16 +344,18 @@ For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profi
 // Source: KOB-54263 from PR #1064
 // https://github.com/kobiton/docs/pull/1064
 
-* *Find element by image in basic Appium sessions:* Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) now works in sessions that set `kobiton:runtime` to `appium`, `appium2`, or `appium3`. Previously, these requests failed with `Failed to read screenshot`.
+=== Image-based element find in basic Appium sessions
+
+Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) now works in sessions that set `kobiton:runtime` to `appium`, `appium2`, or `appium3`. Previously, these requests failed with `Failed to read screenshot`.
 
 // REVIEWER NOTE (KOB-54263): The fix requires a new deviceConnect build that bundles the Appium images plugin. Confirm the deviceConnect version Standalone customers need before publishing this entry.
 
 // Source: KOB-55479 from PR #1058
 // https://github.com/kobiton/docs/pull/1058
 
-=== Lightning mode
+=== Lightning Mode Diagnostics reports inconclusive when a direct path works
 
-- Fixed an issue where the *Lightning Mode Diagnostics* panel reported the STUN and TURN checks as failed when Lightning mode connected quickly over a direct network path, even though the servers were working. In this case, the checks now report an inconclusive result and note that a connection path already worked. A server error still fails the check.
+- When Lightning mode connects quickly over a direct network path, the *Lightning Mode Diagnostics* panel now reports the STUN and TURN checks as inconclusive, with a note that a connection path already worked. A server error still fails the check.
 
 // REVIEWER NOTE (KOB-55479): The TURN check applies only when a TURN server is configured for Lightning mode. TURN server configuration is delivered by a separate feature that is not yet documented. If that feature is not part of the same release, remove the TURN reference and keep the STUN wording.
 
