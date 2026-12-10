@@ -1,0 +1,12 @@
+// Source: KOB-56287
+
+== Set response time targets in Appium scripts
+
+Appium scripts can now set the response time target for automation sessions that use network payload capture, with the `kobiton:performanceMs` Appium setting.
+
+* Set the target in milliseconds with the `updateSettings` command. The target applies to the commands that follow it, so one script can use different targets for different parts of the flow.
+* Set the target to `null` to turn off response time checks for the commands that follow, until a new target is set.
+* Commands sent before the first update, and scripts that don't use the setting, are checked against the 2-second default.
+* Invalid values return an error, and the current target stays unchanged.
+
+For details, see xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].

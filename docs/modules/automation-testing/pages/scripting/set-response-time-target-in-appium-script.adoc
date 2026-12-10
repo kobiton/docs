@@ -1,0 +1,73 @@
+= Set a response time target in an Appium script
+:navtitle: Set a response time target in Appium script
+
+// Source: KOB-56287
+
+Use the `kobiton:performanceMs` Appium setting to set the response time target that commands in an automation session are checked against. A script can change the target part way through, or turn off response time checks for some of its commands.
+
+== Requirements
+
+* An automation session started from an Appium script.
+* Network payload capture turned on for the session. See xref:automation-testing:local-devices/capture-network-payload-data.adoc[Capture network payload data]. Without network payload capture, the setting is accepted but response times are not checked.
+
+== Response time target setting
+
+[options="header"]
+|=======================
+|Appium setting |Description |Default value
+|`kobiton:performanceMs`
+|Response time target, in milliseconds, for the commands sent after the setting is updated. Set a positive number to set the target. Set `null` to turn off response time checks.
+|`2000` (2 seconds)
+|=======================
+
+The target applies to every command sent after the update, until the next update:
+
+* Commands sent before the first update are checked against the 2-second default.
+* A new update changes the target only for the commands sent after it.
+* After the target is set to `null`, the following commands are not checked for response time until the target is set to a number again.
+* The `updateSettings` command itself is not checked for response time.
+
+== Set the target
+
+Use the `updateSettings` Appium command to set `kobiton:performanceMs` to a number of milliseconds.
+
+.Example (JavaScript)
+[source,javascript]
+----
+await driver.updateSettings({'kobiton:performanceMs': 3000})
+----
+
+== Change or turn off the target
+
+Run `updateSettings` again with a new value to change the target, or with `null` to turn off response time checks for the commands that follow.
+
+.Example (JavaScript)
+[source,javascript]
+----
+// Commands here are checked against the 2-second default.
+
+await driver.updateSettings({'kobiton:performanceMs': 3000})
+// Commands here are checked against 3000 ms.
+
+await driver.updateSettings({'kobiton:performanceMs': null})
+// Commands here are not checked.
+
+await driver.updateSettings({'kobiton:performanceMs': 5000})
+// Commands here are checked against 5000 ms.
+----
+
+== Invalid values
+
+If `kobiton:performanceMs` is set to `0`, a negative number, or a value that is not a number, `updateSettings` returns an error. The current target stays unchanged.
+
+== Review response time results
+
+Response time validation issues for the session are based on the targets set in the script. See xref:session-explorer:analytics/review-test-result-analysis.adoc[Review test result analysis].
+
+// REVIEWER NOTE (KOB-56287): Confirm that the Response time (R) validation issues in Test Result Analysis reflect the script targets. The ticket's test notes state that the Session Explorer Response Time Analysis graph still uses 2 seconds until KOB-56716 ships. If KOB-56716 is not in the same release, decide whether to document that limitation here.
+
+== Limitations
+
+* Only Appium scripts in automation sessions can set the target. Manual sessions, scriptless sessions, and other session types are checked against the 2-second default for the whole session.
+
+// REVIEWER NOTE (KOB-56287): Confirm which automation session types support this setting (for example, Xium and Basic Appium sessions) and whether iOS devices are supported. Automated device tests in the ticket cover Android only.
