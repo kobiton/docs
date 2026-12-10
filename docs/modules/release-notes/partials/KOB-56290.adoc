@@ -1,0 +1,13 @@
+// Source: KOB-56290
+=== Session events, device scope, and signed requests for webhooks
+
+Webhooks can now report session crashes and slow command responses, report on selected teams only, and sign every request so your application can confirm it came from Kobiton.
+
+* Turn on session events to receive `session.crash` and `session.response_time.slow` events in addition to device events. Slow response events require network payload capture and are sent once per session, after the session ends.
+* Set the device scope to *All devices* or *Selected teams*. The scope applies to both device events and session events.
+* Failed deliveries (no `2xx` response before the timeout) are retried up to 3 times, after 1, 5, and 25 minutes, with the same `X-Kobiton-Delivery` ID.
+* Each request is signed with HMAC SHA-256 in the `X-Kobiton-Signature` header, using a signing secret for each webhook. You can copy or regenerate the secret.
+
+Existing webhooks keep working unchanged. They use *All devices* and have session events turned off.
+
+See xref:integrations:create-and-manage-webhooks.adoc[Create and manage webhooks].

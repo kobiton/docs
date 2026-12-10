@@ -3,7 +3,7 @@
 
 Learn how to use Kobiton webhooks to send a notification via HTTP to another application when an event occurs.
 
-You can use Kobiton webhooks to notify your app or an internal system when certain events occur in Kobiton. For example, you might use webhooks to alert your remote application when a device has gone offline or becomes available instead of periodically polling Kobiton via REST APIs to determine whether changes have occurred.
+You can use Kobiton webhooks to notify your app or an internal system when certain events occur in Kobiton. For example, you might use webhooks to alert your remote application when a device has gone offline or becomes available, or when a session crashes, instead of periodically polling Kobiton via REST APIs to determine whether changes have occurred.
 
 Webhooks can be set up by org admins or any role with the *org_setting.modify* permission enabled.
 
@@ -11,7 +11,9 @@ Webhooks can be set up by org admins or any role with the *org_setting.modify* p
 
 A webhook is triggered to send an HTTP callback when a particular event occurs.
 
-Kobiton currently supports creating device status webhooks for the following events:
+=== Device events
+
+Device status webhooks support the following events:
 
 . *Online*: from any status, except utilizing, to *online*
 . *Offline*: from any status to offline
@@ -22,6 +24,26 @@ Kobiton currently supports creating device status webhooks for the following eve
 ===============================
 Device status webhooks are only available for *Private* and *Local* devices. They cannot be used to report status for *Public* devices. For On-prem deployments, the functionality can be used if the receiving application/system can access the API service from the Dell server.
 ===============================
+
+=== Session events
+
+Turn on session events for a webhook to receive both of the following events:
+
+* `session.crash`: a crash is detected in a session. Applies to every session type. Crash events are sent in near real time.
+* `session.response_time.slow`: one or more commands in a session exceed their response time target. Applies to sessions with xref:manual-testing:local-devices/capture-network-payload-data.adoc[network payload capture]. One event is sent per session, after the session ends, and lists every slow command in that session.
+
+Exact delivery times are not guaranteed.
+
+// REVIEWER NOTE (KOB-56290): Confirm whether session events are sent for sessions on Public devices, or only for Private and Local devices like device events.
+
+=== Device scope
+
+Device scope sets which devices a webhook reports on. It applies to both device events and session events.
+
+* *All devices*: every device in the org.
+* *Selected teams*: only devices assigned to the selected teams when the event occurs. Devices added to a team later are included automatically.
+
+Webhooks created before session events were available use *All devices* and have session events turned off.
 
 == Create a webhook
 
@@ -44,7 +66,12 @@ Complete the required information as described below:
 |URL|Yes|512 characters maximum, valid URL syntax|The URL where the callback should be sent|https://webhook.site/49e1592a-6736-4b8b-bd58-c97ab
 |Description|No|512 characters maximum|Description of the webhook|Webhook for offline devices
 |Event|Yes (at least 1 event enabled)|On/off toggle|The type of event to trigger the callback |
+|Session events|No|On/off toggle|Sends `session.crash` and `session.response_time.slow` events. See <<Session events>>.|
+|Device scope|Yes|*All devices* or *Selected teams*|The devices the webhook reports on. See <<Device scope>>.|All devices
+|Teams|Yes, when *Selected teams* is chosen|One or more teams in the org|The teams whose devices the webhook reports on|
 |=======================
+
+// REVIEWER NOTE (KOB-56290): Confirm the final UI labels for the session events toggle, device scope options and team selector, the default device scope for a new webhook, and whether a webhook can be saved with session events on and every device event off. Update the screenshots in this section to show the new settings.
 
 image:integrations:webhooks-create-new-webhook-context.png[width=750, alt="Page to create new webhook"]
 
@@ -54,9 +81,11 @@ image:integrations:webhooks-create-new-webhook-events.png[width=750, alt="Toggle
 
 == Execute a webhook
 
-When a webhook is created, it tracks the status of the Private and Local devices in an org. It sends HTTP callbacks to the specified URL when a condition is met for those devices.
+When a webhook is created, it sends an HTTP `POST` request with a JSON body to the specified URL for each subscribed event that occurs on a device in its device scope.
 
-The body of the callback will be similar to the below:
+=== Device event body
+
+The body of a device event callback is similar to the following:
 
 [source,JavaScript]
 ----
@@ -94,6 +123,65 @@ For unplugged and utilizing events, it appears with the format: device.state.<ev
 |webhookName|The webhook name
 |=======================
 
+=== Session event body
+
+Each session event body includes:
+
+* Event type, event ID, and the time the event was detected
+* Device name, OS version, and UDID
+* Session ID, name, type, and tags
+* `links.session`: a link that opens the session in Kobiton Portal
+
+A `session.crash` event also includes a crash summary and the last command before the crash.
+
+A `session.response_time.slow` event also includes a summary of the commands checked and the slow commands, and a `slowCommands` list. Each entry in `slowCommands` contains:
+
+* Command name and its number in the session
+* Start time
+* Response time target and its source, either the system default or the script
+* Actual response time and the amount it exceeded the target
+* A link that opens the command in Session Explorer
+
+// REVIEWER NOTE (KOB-56290): Add a sample JSON body for each session event, with the exact field names, before publishing.
+
+=== Request headers
+
+Each request includes the following headers:
+
+[options="header"]
+|=======================
+|Header|Description
+|`X-Kobiton-Event`|The event type
+|`X-Kobiton-Delivery`|A unique delivery ID. Retries of the same event use the same ID, so you can use it to ignore duplicate deliveries.
+|`X-Kobiton-Timestamp`|The timestamp included in the signature
+|`X-Kobiton-Signature`|An HMAC SHA-256 signature of the timestamp and the raw request body, created with the webhook's signing secret
+|=======================
+
+=== Retries
+
+A delivery fails when the URL does not return a `2xx` status code before the request times out. A failed delivery is retried up to 3 times, after 1, 5, and 25 minutes. Retries stop as soon as the URL returns a `2xx` status code.
+
+// REVIEWER NOTE (KOB-56290): Confirm the request timeout to publish (source evidence lists a 10-second default that can be changed per deployment).
+
+== Verify webhook signatures
+
+Each webhook has one active signing secret, created when the webhook is first saved. The secret is masked in Portal. Select *Copy* to copy it.
+
+To confirm that a request came from your Kobiton webhook:
+
+. Compute an HMAC SHA-256 of the `X-Kobiton-Timestamp` value and the raw request body, using the signing secret as the key.
+. Compare the result with the `X-Kobiton-Signature` value. Reject the request if they do not match.
+
+// REVIEWER NOTE (KOB-56290): Confirm how the timestamp and body are combined before signing, the signature encoding (for example, hex) and any prefix in X-Kobiton-Signature, and the recommended maximum request age. Step 1 cannot be followed exactly without these details.
+
+=== Regenerate the signing secret
+
+Regenerate the signing secret if it may have been exposed. The previous secret stops working immediately. Every request sent after you regenerate the secret, including retries of earlier events, is signed with the new secret.
+
+Update the secret in your receiving application after you regenerate it.
+
+// REVIEWER NOTE (KOB-56290): Confirm the UI label and location of the control that regenerates the signing secret.
+
 == Delete a webhook
 
 If you no longer want to receive a callback, delete the webhook.
@@ -122,5 +210,5 @@ To quickly verify a Kobiton webhook, use an online webhook testing site such as 
 
 == Limitations
 
-* Authentication to URLs for webhook callbacks is currently not supported.
-* It is not possible to limit the scope of devices tracked by webhook to specific teams or device bundles.
+* Authentication to URLs for webhook callbacks is currently not supported. Use <<Verify webhook signatures,request signatures>> to confirm that requests come from your webhook.
+* It is not possible to limit the scope of devices tracked by webhook to device bundles.
