@@ -1,0 +1,18 @@
+// Source: KOB-56710
+
+// REVIEWER NOTE (KOB-56710): This entry describes `dc.ini` settings on customer-managed Linux deviceConnect hosts. Place it in Standalone or Hybrid release notes, not Cloud release notes.
+
+== Fixed UDP port range for Lightning Mode on Linux hosts
+
+Lightning Mode on a Linux deviceConnect host needs inbound UDP access to the host. Previously, a host firewall with only the TCP ports opened during installation blocked this traffic. Lightning Mode did not start in manual sessions, and the session continued at a low frame rate.
+
+Two optional `dc.ini` settings now limit Lightning Mode to a fixed UDP port range, so only that range needs to be open in the host firewall:
+
+* `RtcConfig.ViewerUdpPortRangeStart`
+* `RtcConfig.ViewerUdpPortRangeEnd`
+
+When both settings are set, each Lightning Mode stream uses an even port from the range. A range of 100 ports supports up to 50 Lightning Mode streams at the same time. When every port in the range is in use, the next session starts without Lightning Mode, and sessions already streaming are not affected.
+
+If only one setting is set, or the range is not valid, the settings are ignored and Lightning Mode uses the host's ephemeral UDP port range as before.
+
+The `dc.ini.default` file now describes the UDP requirement for Lightning Mode and includes `firewalld` and `ufw` commands to open either the fixed range or the ephemeral range.
