@@ -11,36 +11,11 @@ Cloud release notes are typically published weekly and summarize changes since t
 // Source: KOB-53008 from PR #1075
 // https://github.com/kobiton/docs/pull/1075
 
-== Re-sign iOS apps only when needed, with a mode per app
+== Re-sign modes for iOS apps
 
-iOS app re-signing is now controlled by re-sign modes, which are turned on for every organization. Each iOS app has its own re-sign mode, so an app that needs its own entitlements, such as Apple Pay, can keep its original signature while other apps are still re-signed.
+You can now configure re-sign modes for individual iOS apps. Choose whether an app keeps its original signature or is re-signed during installation, allowing apps that require specific entitlements to retain them.
 
-=== Re-sign modes
-
-* *Auto*: The app installs with its original signature when its provisioning profile covers the session device, such as an Enterprise profile or an Ad Hoc profile that includes the device. The app is re-signed when the profile doesn't include the device, has expired, or can't be read. If the device rejects the original signature, the app is re-signed and installed once more, with no action from the tester.
-* *Always re-sign*: The app is re-signed on every install.
-* *Never re-sign*: The app installs with its original signature. When the profile doesn't cover the session device, the install is blocked, and the message explains why and what to do next.
-
-Set an app's mode to *Auto*, *Always re-sign*, *Never re-sign*, or *Org default* from the shield icon on its card in *Apps*. The mode applies to every version of the app, including future uploads. Org Admins, the user who first uploaded the app, and users with permission to view all applications can change an app's mode.
-
-Org Admins and users with permission to modify organization settings set the organization's default with *Default re-sign mode for iOS apps* in *Other Settings*. It replaces the *App signing using Kobiton Certificate (iOS)* checkbox. Existing organizations keep their current behavior: re-signing on becomes *Always re-sign*, and re-signing off becomes *Never re-sign*. New organizations use *Auto*.
-
-=== Where the modes apply
-
-* Every iOS app install follows the re-sign mode, in manual, REST API, Appium, XCUITest, and GameDriver sessions, and for installs outside a session through the API or CLI.
-* Apps installed with *Upload File* or *Install From URL* in a manual session always use the org default, even when the app matches an app in *Apps*.
-* App versions uploaded before signing analysis was available are checked against their provisioning profile on their first install under *Auto* or *Never re-sign*. That install takes a few seconds longer, and you don't need to re-upload the version.
-* Android app installs are unchanged.
-
-=== See how each app was signed
-
-* *Apps*: iOS app cards show the app's re-sign mode.
-* *Install Apps*: Each iOS app shows its re-sign mode, and each version shows what the install will do and why, for example *Will re-sign · profile doesn't include this device* or *Installs as-is · Enterprise profile*. *Install* isn't available for a version that can't be installed on the session device under *Never re-sign*.
-* Install messages: In manual sessions, the success or failure message adds a *Re-signed by Kobiton* or *Original signature* line with the reason.
-* Session details: In manual and automation sessions, the *Apps Installed* table in *Session Overview* has a *Signing* column that shows `Re-signed` or `Not re-signed`, with the reason on hover. When an install fails, a tooltip next to `Fail` shows why.
-* Kobiton API v2: `GET /v2/sessions` and `GET /v2/sessions/:id` return each installed app with its signing outcome and error message.
-
-For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[], xref:manual-testing:install-an-app.adoc#_ios_signing_status[iOS signing status], and xref:session-explorer:session-metadata.adoc#_apps[Session metadata].
+For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[iOS app signing].
 
 // REVIEWER NOTE (KOB-55949): For the REST install API, a failed install now returns HTTP 500 with the final error message and a new `errorType` key after the retry finishes. Confirm whether this belongs in this entry or in the API docs.
 
@@ -49,7 +24,7 @@ For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.
 
 == Session updates no longer skipped or duplicated under heavy load
 
-- Under heavy load, session updates are now applied once and in order, and sessions reach their final state.
+- Sessions under heavy load reach their final state more reliably, with improvements to prevent session updates from being skipped or processed twice.
 
 // REVIEWER NOTE (KOB-55754): The Jira release-note text also says that session updates no longer pause for several minutes while backend instances restart or scale. The latest load-test results on the ticket say this is not yet proven under full load. Confirm before adding that claim.
 
