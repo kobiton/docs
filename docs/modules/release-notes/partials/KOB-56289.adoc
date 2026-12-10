@@ -1,0 +1,12 @@
+// Source: KOB-56289
+
+== Slow response alerts through webhooks
+
+Webhooks can now notify you when commands in a session respond slower than their response time target. After a session with Network Payload Capture ends and its network data is processed, one `session.response_time.slow` event is sent for that session. The event lists the slow commands in time order, with each command's target, measured response time, how far it went over the target, and a link to the command in Session Explorer.
+
+* Each command is checked against the `kobiton:performanceMs` target in effect when it ran. Commands without a target set by the script are checked against the 2-second default.
+* Automation, Manual, and Scriptless sessions with Network Payload Capture are checked. Only Automation sessions can change the target.
+* No event is sent when no command in the session is slow.
+* Response time validations in Session Explorer and the API also use each command's own target instead of a fixed 2 seconds.
+
+// REVIEWER NOTE (KOB-56289): Delivery of this event depends on session event support for webhooks (KOB-56290) and on setting the target with kobiton:performanceMs (KOB-56287). Confirm both ship in the same release as this entry, and confirm the event name shown in Webhook Settings.

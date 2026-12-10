@@ -11,6 +11,8 @@ Webhooks can be set up by org admins or any role with the *org_setting.modify* p
 
 A webhook is triggered to send an HTTP callback when a particular event occurs.
 
+=== Device status events
+
 Kobiton currently supports creating device status webhooks for the following events:
 
 . *Online*: from any status, except utilizing, to *online*
@@ -22,6 +24,35 @@ Kobiton currently supports creating device status webhooks for the following eve
 ===============================
 Device status webhooks are only available for *Private* and *Local* devices. They cannot be used to report status for *Public* devices. For On-prem deployments, the functionality can be used if the receiving application/system can access the API service from the Dell server.
 ===============================
+
+=== Session events
+
+// Source: KOB-56289
+
+*Slow response* (`session.response_time.slow`): sent when at least one command in a session responds slower than its response time target.
+
+Slow response events are sent only for sessions with Network Payload Capture enabled. Sessions without Network Payload Capture are not checked.
+
+The event is sent after the session ends and its network data is processed, not when the slow command runs. Each session sends at most one event, and no event is sent when no command is slow.
+
+Each command is checked against the target in effect when it ran:
+
+* *Automation sessions*: commands run before the script sets `kobiton:performanceMs` are checked against the 2-second default. After `kobiton:performanceMs` is set to a number, commands are checked against that number in milliseconds. After it is set to `null`, commands are not checked until a number is set again.
+* *Manual, Scriptless, and other session types*: every action is checked against the 2-second default.
+
+The response time compared with the target is the *Actual* value shown in *Analyze Validations*, which includes time between commands. The same per-command target is used for response time validations in Session Explorer and the API.
+
+The event includes:
+
+* Session ID, name, type, tags, and end time
+* Device name, OS version, and UDID
+* The number of commands checked and the number of slow commands
+* A link to the session in Session Explorer
+* A list of slow commands in time order. For each command: the command or action name, its number in the session, its start time, its target and whether the target came from the default or the script, its response time, how far it went over the target, and a link to the command in *Analyze Validations*.
+
+The list includes up to the first 100 slow commands and indicates when it was cut. The full list remains available in Session Explorer.
+
+// REVIEWER NOTE (KOB-56289): Confirm the event label shown in Webhook Settings when creating a webhook, whether session events are limited to Private and Local devices like device status events, the usual delay between session end and delivery, and the final callback body. The ticket states field names are illustrative and the final payload is defined by KOB-56290, so no example body is included here.
 
 == Create a webhook
 
