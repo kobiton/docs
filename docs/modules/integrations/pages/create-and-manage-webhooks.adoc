@@ -9,7 +9,11 @@ Webhooks can be set up by org admins or any role with the *org_setting.modify* p
 
 == Supported webhook events
 
-A webhook is triggered to send an HTTP callback when a particular event occurs.
+// Source: KOB-56291
+
+A webhook is triggered to send an HTTP callback when a particular event occurs. Webhooks support device events and session events.
+
+=== Device events
 
 Kobiton currently supports creating device status webhooks for the following events:
 
@@ -22,6 +26,15 @@ Kobiton currently supports creating device status webhooks for the following eve
 ===============================
 Device status webhooks are only available for *Private* and *Local* devices. They cannot be used to report status for *Public* devices. For On-prem deployments, the functionality can be used if the receiving application/system can access the API service from the Dell server.
 ===============================
+
+=== Session events
+
+The *Session Events* switch subscribes a webhook to both of the following events. The two events are turned on or off together.
+
+* *App Crash*: an app crashes during a session. App crash events apply to every session type.
+* *Response time threshold exceeded*: a command in a session takes longer than the response time target. Response time events apply only to sessions with xref:devices:local-devices/network-payload-capture/index.adoc[Network Payload Capture] turned on. The default target is 2 seconds. Appium scripts can set a different target with the `kobiton:performanceMs` capability.
+
+// REVIEWER NOTE (KOB-56291): Confirm whether the Private and Local device restriction in the preceding note also applies to session events.
 
 == Create a webhook
 
@@ -46,15 +59,28 @@ Complete the required information as described below:
 |Event|Yes (at least 1 event enabled)|On/off toggle|The type of event to trigger the callback |
 |=======================
 
+// REVIEWER NOTE (KOB-56291): Confirm the URL maximum length. The source evidence refers to a lower URL limit than the 512 characters listed in the preceding table.
+
+// REVIEWER NOTE (KOB-56291): The following screenshots show the previous page layout. Replace them with screenshots of the updated create page.
+
 image:integrations:webhooks-create-new-webhook-context.png[width=750, alt="Page to create new webhook"]
 
-Choose one or more event triggers by enabling the toggle of each event. Then, select *Save*.
+Under *Events*, turn on one or more device events, the *Session Events* switch, or both. At least one event must be on to save the webhook.
 
 image:integrations:webhooks-create-new-webhook-events.png[width=750, alt="Toggle to enable event"]
 
+Under *Device scope*, choose which devices can trigger events for this webhook:
+
+* *All devices*: events from all devices.
+* *Selected teams*: events from devices assigned to the teams you choose. Select *Add teams*, then choose one or more teams. Each selected team appears in the card and can be removed. At least one team is required to save the webhook.
+
+Device scope applies to both device events and session events.
+
+Select *Save*. A signing secret is created for the webhook when it is first saved. See <<Manage the signing secret>>.
+
 == Execute a webhook
 
-When a webhook is created, it tracks the status of the Private and Local devices in an org. It sends HTTP callbacks to the specified URL when a condition is met for those devices.
+When a webhook is created, it tracks the status of the Private and Local devices in its device scope. It sends HTTP callbacks to the specified URL when a condition is met for those devices.
 
 The body of the callback will be similar to the below:
 
@@ -94,6 +120,8 @@ For unplugged and utilizing events, it appears with the format: device.state.<ev
 |webhookName|The webhook name
 |=======================
 
+// REVIEWER NOTE (KOB-56291): The callback body for session events is not in the source evidence. Add an example and parameter details for session events before publication.
+
 == Delete a webhook
 
 If you no longer want to receive a callback, delete the webhook.
@@ -116,6 +144,24 @@ Make changes and select *Save*.
 
 image:integrations:webhooks-edit-context.png[width=750, alt="Button to save webhook"]
 
+Webhooks created before session events and device scope were available keep their settings. They open with *Session Events* off and *Device scope* set to *All devices*.
+
+== Manage the signing secret
+
+Each webhook has a signing secret. Use the secret on your endpoint to check that requests really come from Kobiton.
+
+The *Security* section of the webhook page shows the secret masked, for example `whsec_••••••3f9a`.
+
+To copy the full secret, select *Copy*.
+
+To replace the secret:
+
+. Select *Regenerate*.
+. Confirm the change. The current secret stops working right away, and requests signed with the old secret no longer validate.
+. Update your endpoint with the new secret.
+
+// REVIEWER NOTE (KOB-56291): The *How to verify* link on the webhook page opens the user guide for request verification. The verification steps are not in the source evidence for this ticket. Add them or link to that guide when it is available.
+
 == Verify a webhook
 
 To quickly verify a Kobiton webhook, use an online webhook testing site such as link:https://webhook.site/[webhook.site] or build your own API to receive the webhook.
@@ -123,4 +169,5 @@ To quickly verify a Kobiton webhook, use an online webhook testing site such as 
 == Limitations
 
 * Authentication to URLs for webhook callbacks is currently not supported.
-* It is not possible to limit the scope of devices tracked by webhook to specific teams or device bundles.
+// REVIEWER NOTE (KOB-56291): Confirm whether the preceding limitation is still accurate now that webhooks have a signing secret.
+* It is not possible to limit the scope of devices tracked by webhook to device bundles.
