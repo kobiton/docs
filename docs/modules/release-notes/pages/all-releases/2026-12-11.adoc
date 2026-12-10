@@ -89,27 +89,24 @@ During an interruption, recent commands and session updates can take longer than
 
 // Source: KOB-55510 from PR #1052
 // https://github.com/kobiton/docs/pull/1052
-
-== Trimmed responses from MCP list tools
-
-- The `listSessions` tool now returns only the documented session fields and paging fields. Previously, it returned complete session records alongside the session list.
-- MCP tools no longer pass through additional, undocumented fields in their responses.
-- MCP list tools now return their results in one consistent response structure.
-
-// REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
-
 // Source: KOB-56824 from PR #1051
 // https://github.com/kobiton/docs/pull/1051
 
-== Shorter-lived file links in MCP tool results
+== MCP improvements
 
-Signed file links returned by MCP tools are now valid for 15 minutes, and session details no longer include file links. Previously, these links stayed valid for up to a day, and they could end up in AI assistant transcripts and saved evidence.
+* *Trimmed list tool responses:*
+** The `listSessions` tool now returns only the documented session fields and paging fields. Previously, it returned complete session records alongside the session list.
+** MCP tools no longer pass through additional, undocumented fields in their responses.
+** MCP list tools now return their results in one consistent response structure.
 
-* `getSession` returns no file links. `getSessionArtifacts` returns session video, log, and report links.
-* `uploadAppToStore` returns an error for an unsupported file extension or for a user whose role can't upload apps, instead of returning an upload link.
-* Links in Kobiton Portal and the REST API keep their existing lifetimes.
+* *Shorter-lived file links in MCP tool results:* Signed file links returned by MCP tools are now valid for 15 minutes, and session details no longer include file links. Previously, these links stayed valid for up to a day, and they could end up in AI assistant transcripts and saved evidence.
+** `getSession` returns no file links. `getSessionArtifacts` returns session video, log, and report links.
+** `uploadAppToStore` returns an error for an unsupported file extension or for a user whose role can't upload apps, instead of returning an upload link.
+** Links in Kobiton Portal and the REST API keep their existing lifetimes.
 
 For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
+
+// REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
 
 == Review section — entries not yet Released
 
@@ -118,82 +115,27 @@ For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
 
 // Source: KOB-56290 from PR #1099
 // https://github.com/kobiton/docs/pull/1099
-
-=== Session events, device scope, and signed requests for webhooks
-
-Webhooks can now report session crashes and slow command responses, report on selected teams only, and sign every request so your application can confirm it came from Kobiton.
-
-* Turn on session events to receive `session.crash` and `session.response_time.slow` events in addition to device events. Slow response events require network payload capture and are sent once per session, after the session ends.
-* Set the device scope to *All devices* or *Selected teams*. The scope applies to both device events and session events.
-* Failed deliveries (no `2xx` response before the timeout) are retried up to 3 times, after 1, 5, and 25 minutes, with the same `X-Kobiton-Delivery` ID.
-* Each request is signed with HMAC SHA-256 in the `X-Kobiton-Signature` header, using a signing secret for each webhook. You can copy or regenerate the secret.
-
-Existing webhooks keep working unchanged. They use *All devices* and have session events turned off.
-
-See xref:integrations:create-and-manage-webhooks.adoc[Create and manage webhooks].
-
 // Source: KOB-56291 from PR #1098
 // https://github.com/kobiton/docs/pull/1098
-
-=== Webhook session events, device scope, and signing secrets
-
-Webhook settings in Kobiton Portal now support session events, device scope, and a signing secret.
-
-* Turn on *Session Events* to send a webhook when an app crashes during a session or when a command exceeds the response time threshold. Response time events require Network Payload Capture.
-* Use *Device scope* to send events from all devices or only from devices assigned to selected teams.
-* Use the signing secret to check that webhook requests come from Kobiton. The secret is shown masked and can be copied or regenerated from the webhook page.
-
-Existing webhooks keep their settings, with session events off and device scope set to all devices.
-
-// Source: KOB-56289 from PR #1097
-// https://github.com/kobiton/docs/pull/1097
-
-== Slow response alerts through webhooks
-
-Webhooks can now notify you when commands in a session respond slower than their response time target. After a session with Network Payload Capture ends and its network data is processed, one `session.response_time.slow` event is sent for that session. The event lists the slow commands in time order, with each command's target, measured response time, how far it went over the target, and a link to the command in Session Explorer.
-
-* Each command is checked against the `kobiton:performanceMs` target in effect when it ran. Commands without a target set by the script are checked against the 2-second default.
-* Automation, Manual, and Scriptless sessions with Network Payload Capture are checked. Only Automation sessions can change the target.
-* No event is sent when no command in the session is slow.
-
-// REVIEWER NOTE (KOB-56289): Delivery of this event depends on session event support for webhooks (KOB-56290) and on setting the target with kobiton:performanceMs (KOB-56287). Confirm both ship in the same release as this entry, and confirm the event name shown in Webhook Settings.
-
-// Source: KOB-56716 from PR #1096
-// https://github.com/kobiton/docs/pull/1096
-
-== Response time targets from your script in Session Explorer
-
-The *Response Time Analysis* graph in Session Explorer now shows the response time target that applies to each command, including targets set with `kobiton:performanceMs` in Appium scripts.
-
-* *Stepped target line:* The line starts at the 2-second default and changes at the command where the script sets `kobiton:performanceMs`. When the setting is `null`, the line is hidden and those commands show grey markers that are not counted as issues.
-* *Target details:* Hover over the line to see the target and its source, such as *Target 3s (set in script)* or *Target 2s (default)*. The details for a selected command show its target, or *Target: Not checked*.
-* *Marker colors:* Red and green markers are colored against each command's own target.
-
-For details, see xref:session-explorer:analytics/review-network-payload-data.adoc#_review_response_times[Review response times].
-
-// Source: KOB-56287 from PR #1095
-// https://github.com/kobiton/docs/pull/1095
-
-== Set response time targets in Appium scripts
-
-Appium scripts can now set the response time target for automation sessions that use network payload capture, with the `kobiton:performanceMs` Appium setting.
-
-* Set the target in milliseconds with the `updateSettings` command. The target applies to the commands that follow it.
-* Set the target to `null` to turn off response time checks for the commands that follow, until a new target is set.
-* Commands sent before the first update, and scripts that don't use the setting, are checked against the 2-second default.
-* Invalid values return an error, and the current target stays unchanged.
-
-For details, see xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
-
 // Source: KOB-56288 from PR #1094
 // https://github.com/kobiton/docs/pull/1094
 
-== Session crash webhook event
+== Webhook improvements
 
-Webhooks can now notify you when an app crashes during a session.
+Webhooks can now report session events in addition to device events, with device scope and signed requests. Configure these options from the webhook settings page in Kobiton Portal.
 
-* A new `session.crash` event is sent after the session ends. The event includes session, device, and crash details, and a link to Session Explorer.
-* The event is delivered to webhooks that have session events turned on.
+* Turn on *Session Events* to receive `session.crash` events.
+* Set the device scope to *All devices* or *Selected teams*. The scope applies to both device events and session events.
+* Each request is signed with HMAC SHA-256 in the `X-Kobiton-Signature` header, using a per-webhook signing secret. The secret is shown masked and can be copied or regenerated.
+* Failed deliveries (no `2xx` response before the timeout) are retried up to 3 times, after 1, 5, and 25 minutes, with the same `X-Kobiton-Delivery` ID.
+
+Existing webhooks keep working unchanged. They use *All devices* and have session events turned off.
+
+=== Session crash events
+
+A new `session.crash` event is sent after the session ends when an app crashes during the session. The event includes session, device, and crash details, and a link to Session Explorer. Crash events apply to every session type.
+
+See xref:integrations:create-and-manage-webhooks.adoc[Create and manage webhooks].
 
 // Source: KOB-56006 from PR #1093
 // https://github.com/kobiton/docs/pull/1093
@@ -208,8 +150,14 @@ If the service cannot be recovered, the device reports an error and goes offline
 
 // Source: KOB-56621 from PR #1073
 // https://github.com/kobiton/docs/pull/1073
+// Source: KOB-56620 from PR #1086
+// https://github.com/kobiton/docs/pull/1086
+// Source: KOB-56934 from PR #1065
+// https://github.com/kobiton/docs/pull/1065
 
-== virtualUSB installers and Kobiton CLI install scripts add commands to your PATH
+== Kobiton CLI and virtualUSB improvements
+
+=== Installation and PATH configuration
 
 virtualUSB installers for macOS and Windows now add the `vusb` command to your `PATH`, as the Linux packages already do. Kobiton CLI now also has install scripts that install `kobiton` and add it to your `PATH`. After you install virtualUSB or install the CLI with a script, open a new terminal window and run `vusb --version` or `kobiton --version` from any directory.
 
@@ -223,6 +171,28 @@ virtualUSB installers for macOS and Windows now add the `vusb` command to your `
 * The install scripts check the download against its sha256 checksum. If the checksum doesn't match, nothing is installed.
 
 See xref:debugging:add-virtualusb-to-your-path.adoc[Run virtualUSB commands from any directory] and xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton CLI].
+
+=== Update notices
+
+Kobiton CLI and virtualUSB CLI (`vusb`) now tell you when a newer build is published.
+
+* At most once a day, an outdated CLI prints one line naming the newer build and how to get it. The Kobiton CLI shows its install command, and virtualUSB shows its installer download link.
+* The notice is written to standard error (stderr), so command output is unchanged.
+* The check runs in the background, does not update the CLI automatically, and prints nothing when offline.
+* Set `KOBITON_UPDATE_CHECK=0` to turn off the check, for example on Standalone hosts that should not contact `public.kobiton.download`. The check is off in CI unless `KOBITON_UPDATE_CHECK=1` is set.
+
+For details, see xref:kobiton-cli:set-up-cli.adoc#_update_notices[Update notices for the Kobiton CLI] and xref:debugging:virtualusb-cli-commands.adoc#_update_notices[Update notices for virtualUSB].
+
+=== Saved credentials profiles
+
+Kobiton CLI and virtualUSB CLI (`vusb`) can sign in with the credentials profile that `/automate:setup` from the Kobiton AI plugin saves in `~/.kobiton/.credentials`. After a profile is saved, environment variables and credential flags are not required.
+
+* When `KOBITON_USER` and `KOBITON_API_KEY` are both set, they are still used first, so existing scripts and CI pipelines work as before.
+* Set `KOBITON_PROFILE=<profile-name>` to use a profile other than `default`.
+* `vusb login` without `--apikey` signs in with the saved profile and asks for credentials only when none are found.
+* A missing credentials file, profile, or profile value produces a one-line error. The API key is never printed.
+
+For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_login[vusb login].
 
 // Source: KOB-57105 from PR #1089
 // https://github.com/kobiton/docs/pull/1089
@@ -259,20 +229,6 @@ In a web context with an open page, these commands behave as before.
 
 // REVIEWER NOTE (KOB-56719): The ticket lists an open review point that, on iOS after the Safari page has closed, Get Window Handle, Switch To Frame with a null ID, and Switch To Parent Frame change from a silent success to an error. Confirm whether this shipped and, if so, add it to this entry.
 
-// Source: KOB-56620 from PR #1086
-// https://github.com/kobiton/docs/pull/1086
-
-== Update notices in the Kobiton CLI and virtualUSB CLI
-
-Kobiton CLI and virtualUSB CLI (`vusb`) now tell you when a newer build is published.
-
-* At most once a day, an outdated CLI prints one line naming the newer build and how to get it. The Kobiton CLI shows its install command, and virtualUSB shows its installer download link.
-* The notice is written to standard error (stderr), so command output is unchanged.
-* The check runs in the background, does not update the CLI automatically, and prints nothing when offline.
-* Set `KOBITON_UPDATE_CHECK=0` to turn off the check, for example on Standalone hosts that should not contact `public.kobiton.download`. The check is off in CI unless `KOBITON_UPDATE_CHECK=1` is set.
-
-For details, see xref:kobiton-cli:set-up-cli.adoc#_update_notices[Update notices for the Kobiton CLI] and xref:debugging:virtualusb-cli-commands.adoc#_update_notices[Update notices for virtualUSB].
-
 // Source: KOB-56285 from PR #1084
 // https://github.com/kobiton/docs/pull/1084
 
@@ -301,20 +257,6 @@ deviceConnect memory use now stays flat on hosts that run hundreds of manual and
 * An XPath search in an Appium automation session on an iOS device now ends with `no such element` or an error when the app does not return its UI tree in time. Previously, the search could stop responding until the test client timed out.
 * Added support for the `customSnapshotTimeout` and `snapshotMaxDepth` settings in Appium automation sessions on iOS devices. Previously, these values had no effect. For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_customSnapshotTimeout[`customSnapshotTimeout`] and xref:automation-testing:capabilities/available-capabilities.adoc#_snapshotMaxDepth[`snapshotMaxDepth`].
 * Commands that fail with an invalid argument error now return HTTP status `400` instead of `500`.
-
-// Source: KOB-56934 from PR #1065
-// https://github.com/kobiton/docs/pull/1065
-
-=== Kobiton CLI and virtualUSB sign in with a saved credentials profile
-
-Kobiton CLI and virtualUSB CLI (`vusb`) can sign in with the credentials profile that `/automate:setup` from the Kobiton AI plugin saves in `~/.kobiton/.credentials`. After a profile is saved, environment variables and credential flags are not required.
-
-* When `KOBITON_USER` and `KOBITON_API_KEY` are both set, they are still used first, so existing scripts and CI pipelines work as before.
-* Set `KOBITON_PROFILE=<profile-name>` to use a profile other than `default`.
-* `vusb login` without `--apikey` signs in with the saved profile and asks for credentials only when none are found.
-* A missing credentials file, profile, or profile value produces a one-line error. The API key is never printed.
-
-For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_login[vusb login].
 
 // Source: KOB-54263 from PR #1064
 // https://github.com/kobiton/docs/pull/1064
