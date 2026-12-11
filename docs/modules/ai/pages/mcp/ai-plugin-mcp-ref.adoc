@@ -9,6 +9,14 @@ This reference covers `automate` plugin version 1.13.0. For newer changes, see t
 
 The plugin exposes 41 MCP tools across 5 domains.
 
+=== File links
+
+Some MCP tools return signed links to files such as app uploads, session videos and logs, crash logs, screenshots, and app icons. Anyone who has a signed link can use it without signing in, so treat these links like credentials and don't keep them in saved transcripts, logs, or evidence.
+
+Signed links returned by MCP tools are valid for 15 minutes. To get a fresh link, call the tool again. `getSession` returns no file links. Use `getSessionArtifacts` for session links.
+
+Links in Kobiton Portal and the REST API keep their existing lifetimes.
+
 === Devices
 
 [cols="1,3",options="header"]
@@ -74,10 +82,11 @@ For the `virtualUsb` filter on `listDevices`, the admin-only `listHostingMachine
 |List test sessions, filtered by state, device, platform, and date range. Returns only session ID, state, device information, duration, and timestamps for each session, plus the paging fields `current_page`, `current_size`, and `total_items`.
 
 |`getSession`
-|Get session details, including commands, capabilities, and metadata. Returns a `scan_status` block that reports whether each validation scan has finished.
+|Get session details and metadata. Returns a `scan_status` block that reports whether each validation scan has finished. Returns no file links. Use `getSessionArtifacts` for session links.
+// REVIEWER NOTE (KOB-56824): Source evidence states getSession does not return commands, desired capabilities, or test results, so they are removed from this description. Confirm the final tool description.
 
 |`getSessionArtifacts`
-|Get download URLs for a session's video, logs, screenshots, and reports.
+|Get download links for a session's video, logs, screenshots, and reports. Links are valid for 15 minutes. See <<_file_links>>.
 
 |`getUserInputEvents`
 |Get the touch and swipe gestures made in device-only view during a session.
@@ -89,13 +98,13 @@ For the `virtualUsb` filter on `listDevices`, the admin-only `listHostingMachine
 |Start a native automation session with XCUITest, UIAutomator, or GameDriver. Upload the app and the test runner to Kobiton Store first, then pass their `kobiton-store:` identifiers. This books a device and starts a billable session.
 
 |`listAccessibilityValidations`
-|List a session's accessibility findings. Filter by finding type with `type`, which accepts `TOUCH_TARGET_SIZE`, `COLOR_CONTRAST`, and `CONTENT_LABELING`.
+|List a session's accessibility findings. Filter by finding type with `type`, which accepts `TOUCH_TARGET_SIZE`, `COLOR_CONTRAST`, and `CONTENT_LABELING`. Screenshot links are valid for 15 minutes.
 
 |`getAccessibilityValidationsSummary`
 |Get a session's accessibility counts by finding type and issue name, with the number of steps scanned, the time of the latest finding, and a `scan_complete` flag. The summary carries no findings.
 
 |`listCrashValidations`
-|List a session's crash findings. Returns a `pending_count` of crash logs that are still being processed.
+|List a session's crash findings. Returns a `pending_count` of crash logs that are still being processed. Crash log and screenshot links are valid for 15 minutes.
 
 |`listResponseTimeValidations`
 |List a session's response time findings.
@@ -162,7 +171,7 @@ For test runs, `getTestRun` returns `accessibility_scanning_status`, `crash_scan
 |List uploaded app builds in your organization.
 
 |`uploadAppToStore`
-|Upload an app to Kobiton Store. Uploaded apps are permanent and visible in Kobiton Portal.
+|Upload an app to Kobiton Store. Uploaded apps are permanent and visible in Kobiton Portal. Returns an upload link that is valid for 15 minutes. An unsupported file extension, or a user whose role can't upload apps, returns an error instead of a link.
 
 |`confirmAppUpload`
 |Confirm an uploaded file so Kobiton creates the app record. Parsing runs asynchronously, so the record is not immediately complete.
@@ -206,7 +215,7 @@ Reuse the `team_id` returned on a listed item when you compose suites and runs. 
 |List test cases, filtered by team, keyword, or platform.
 
 |`getTestCase`
-|Get test case details, including its steps.
+|Get test case details, including its steps. With `includeAppData`, app icon links are valid for 15 minutes.
 
 |`updateTestCase`
 |Update a test case's name, description, or steps.
@@ -230,7 +239,7 @@ Reuse the `team_id` returned on a listed item when you compose suites and runs. 
 |List test suites, filtered by team or keyword.
 
 |`getTestSuite`
-|Get test suite details, including member test cases.
+|Get test suite details, including member test cases. With `includeAppData`, app icon links are valid for 15 minutes.
 
 |`createTestSuite`
 |Create a test suite from existing test cases. Every test case added belongs to the suite's team. Organization admins may omit `teamId` to create the suite at the organization level. Organization members pass a team they belong to.
