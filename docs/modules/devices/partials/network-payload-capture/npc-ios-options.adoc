@@ -20,17 +20,13 @@ This option is recommended for organizations that want an automated solution to 
 
 === Option 2: Manually import and trust the certificate
 
+// Source: KOB-27486
+
 * This option is recommended for organizations that don’t want to supervise devices or that already supervise devices using multiple supervision identities. To use this option, the following requirements must be met:
 
 * Manually import the proxy server’s SSL certificate to the device and trust it.
 
-* Install and configure additional software on the Mac mini host:
-
-** Apple Configurator and its Automation Tools.
-
-** A trusted SSH connection to `localhost`.
-
-** Update the `dc.ini` file to use option 2.
+* Update the `dc.ini` file on the Mac mini host to use option 2. No additional software is required on the Mac mini host.
 
 === Comparison: Option 1 vs. Option 2
 
@@ -54,7 +50,7 @@ This option is recommended for organizations that want an automated solution to 
 
 | Mac mini requirements
 | `organization.crt` and `organization.der` in `/usr/local/deviceconnect`
-| Apple Configurator, Automation Tools, SSH to localhost, `dc.ini` update
+| `dc.ini` update
 
 | Device enrollment
 | Supervision required via either Automated Device Enrollment (automated) or Apple Configurator (manual)

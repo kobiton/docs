@@ -1,0 +1,12 @@
+// Source: KOB-27486
+
+== Fewer host setup steps for iOS network payload capture
+
+Option 2 (manually import and trust the certificate) for iOS network payload capture now requires only a `dc.ini` update on the Mac mini host. A trusted SSH connection to `localhost`, Apple Configurator, and its Automation Tools are no longer needed on the host.
+
+* Hosts that already have an SSH key set up for the *deviceconnect* user keep working with that setup in place.
+* With Option 1 (supervised devices), a network payload capture session on an iOS device that isn't supervised ends with a session error stating that the device is not supervised.
+
+// REVIEWER NOTE (KOB-27486): Confirm the exact wording of the "device is not supervised" session error as shown to users, and the deviceConnect version that includes this change.
+
+See xref:devices:local-devices/network-payload-capture/configure-the-host-machine.adoc[].
