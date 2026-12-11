@@ -10,30 +10,34 @@ Cloud release notes are typically published weekly and summarize changes since t
 
 == Network Payload Capture enhancements
 
-Network Payload Capture introduces new options for capturing network traffic, simplified profile management, and updated HAR exports.
-
-=== Network capture options and profiles
-
-Two options appear alongside saved profiles when launching a session:
-
-* *All requests:* Capture traffic without creating a saved profile or specifying domains.
-* *Custom:* Specify domains or capture patterns for an individual session without saving a profile.
-
-Saved profiles remain available for repeatable capture. The updated *Network Capture Profiles* interface consolidates filtering controls into a single *Capture Filter* field, which accepts domains, wildcards, and URL paths.
-
-=== HAR exports
-
-Downloaded HAR files include the session ID in the filename, use HAR 1.2 format, and record the capture filters in the log comment. A session that requested capture produces a HAR even when no traffic was recorded.
+Network Payload Capture introduces new capture options, updated profile management, and changes to HAR exports.
 
 === Deployment and availability
 
-Network Payload Capture runs as a service independent of deviceConnect. A single instance can serve multiple deviceConnect hosts. The feature is available on dedicated Private and Hybrid devices, and is not available on shared Public Cloud devices.
+Network Payload Capture runs independently of deviceConnect and can be installed on the same host or a separate server. A single Network Payload Capture instance can serve multiple deviceConnect hosts.
 
-Existing saved profiles that list exact domains continue to work on older deviceConnect hosts. The *All requests* option and wildcard and URL-path filters require deviceConnect 2612.10 or later. Contact Kobiton for the appropriate deviceConnect build and setup guidance.
+Network Payload Capture is available on dedicated Android and iOS devices in Private and Hybrid deployments. It is not available on shared Public Cloud devices.
 
-=== Known limitations
+Hybrid customers can continue using existing saved profiles with exact-domain filters on older deviceConnect hosts. The new *All requests* option and wildcard or URL-path filters require `deviceConnect 2612.10` or later. Contact Kobiton for the appropriate deviceConnect build and setup guidance.
 
 Network Payload Capture is not supported in sessions launched through Kobiton CLI.
+
+=== Network capture options and profiles
+
+When launching a manual session in Kobiton Portal, two capture options are available alongside saved Network Capture Profiles:
+
+* *All requests:* Capture traffic across all domains without creating a saved profile.
+* *Custom:* Specify domains or capture patterns for the session without saving a profile.
+
+Saved profiles remain available for repeatable manual and automated capture.
+
+The updated *Network Capture Profiles* interface replaces the previous configuration controls with a single *Capture Filter* field that supports domains, wildcards, and URL paths.
+
+=== HAR exports improvements
+
+Downloaded HAR files include the session ID in their filenames, use HAR 1.2 format, and record the session's capture filters.
+
+When capture is requested but no traffic is recorded, an empty HAR file is generated with a "no traffic captured" note.
 
 // Source: KOB-57070
 // https://kobiton.atlassian.net/browse/KOB-57070
