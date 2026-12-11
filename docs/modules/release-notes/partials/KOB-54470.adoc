@@ -1,0 +1,10 @@
+// Source: KOB-54470
+
+== Network capture downloads are named after the session
+
+Network payload capture HAR files now download with the session ID in the file name instead of `all.har`. Files downloaded from different sessions keep distinct names, so they no longer pile up as `all (1).har`, `all (2).har`, and so on.
+
+* The file with both request and response payloads is named `<session-id>.har`, where `<session-id>` is the session ID.
+* The file with request payloads only is named `<session-id>-requests-only.har`.
+* The full session log download contains `<session-id>.har` instead of `all.har`.
+* Downloads for sessions that ran before this change keep their original file names and still work.
