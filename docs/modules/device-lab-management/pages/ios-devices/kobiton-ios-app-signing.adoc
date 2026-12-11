@@ -1,14 +1,15 @@
 = iOS app signing with deviceShare
 :navtitle: iOS app signing
 
-deviceShare signs iOS apps at install time so you can upload a build once and run it across your device fleet.
+// Source: KOB-53008
+Each iOS app has a re-sign mode that controls whether deviceShare re-signs it at install time. With *Auto*, an app keeps its original signature and entitlements when its provisioning profile covers the session device, and is re-signed only when it doesn't.
 
 [#_overview]
 == Overview
 
-When you upload an iOS app to Kobiton App Repository, deviceShare re-signs the binary at install time. Each install uses your organization's signing certificate and provisioning profile, which your lab team has already imported into deviceShare for the devices in your fleet.
+Apps uploaded to Kobiton App Repository install either with their original signature or re-signed by deviceShare with your organization's signing certificate and provisioning profile. Your lab team imports that certificate and profile into deviceShare for the devices in your fleet.
 
-deviceShare does not modify your original upload in App Repository. Re-signing happens on each install.
+The re-sign decision is made at install time against the session device. deviceShare does not modify your original upload in App Repository.
 
 [#_prerequisites]
 == Prerequisites
@@ -20,16 +21,56 @@ Re-signing with deviceShare requires:
 
 Both tasks are handled by your device lab team. For the admin setup, see xref:deviceShare/install-update-deviceshare.adoc[,window=read-later] and xref:ios-devices/import-ios-signing-certificates-and-provisioning-profiles.adoc#_import_developer_certificates_and_provisioning_profiles_to_deviceshare[Import certificates and profiles,window=read-later].
 
+[#_re_sign_modes]
+== Re-sign modes
+
+[cols="1,3"]
+|===
+|Mode |Install behavior
+
+|*Auto*
+|Installs the app with its original signature when its provisioning profile covers the session device. Re-signs the app when the profile doesn't include the device, has expired, or can't be read, or when an app extension's profile doesn't include the device.
+
+|*Always re-sign*
+|Re-signs every version of the app on every install.
+
+|*Never re-sign*
+|Installs the app with its original signature. If the profile doesn't include the session device or has expired, the app can't be installed.
+
+|*Org default*
+|Follows the org default mode set in xref:organization:other-settings.adoc#_kobiton_re_signing_process[Other settings,window=read-later]. Apps use *Org default* until a mode is set on the app.
+|===
+
+A profile covers the session device when it is an Enterprise profile, or an Ad Hoc profile that includes the device.
+
+The mode set on an app applies to every version of the app with the same bundle ID, including versions uploaded later. Changing the org default changes the next install of every app on *Org default*. Apps with their own mode don't change.
+
+[#_auto_mode]
+=== Auto mode
+
+With *Auto*, the session device is checked against the version's provisioning profile at every install. A device added to your lab after the app was uploaded is checked the same way, so no re-upload is needed.
+
+If an install with the original signature fails, the app is re-signed and installed again once. Installs in XCUITest sessions are not retried. The signing result shows *Re-signed by Kobiton: original signature install failed*, and the session log records why the first install failed.
+
+[#_never_re_sign_mode]
+=== Never re-sign mode
+
+With *Never re-sign*, an app whose profile doesn't include the session device, or whose profile has expired, can't be installed. In *Install Apps*, *Install* is unavailable and the version shows the reason, for example *Can't install · profile doesn't include this device*.
+
+If a version's profile can't be read, the app is installed with its original signature. If that install fails, the reason is shown.
+
+// REVIEWER NOTE (KOB-53008): Confirm the final Install Apps status text. The ticket uses a middle dot separator ("Can't install · profile doesn't include this device") in the acceptance flows and a hyphen ("Can't install - App Store profile") in a later comment.
+
 [#_how_re_signing_works]
 == How re-signing works
 
-Build and upload your app once using an iOS Development certificate or an Ad-hoc Distribution certificate. When you start a session on a hosted device, deviceShare:
+When an app is re-signed, deviceShare:
 
 . Retrieves your uploaded binary from App Repository.
 . Re-signs it with your organization's development certificate and provisioning profile, which already cover the hosted device UDIDs.
 . Installs the re-signed app on the selected device.
 
-You do not need to add fleet device UDIDs to your Apple Developer account, list them on your build, or re-upload the app for different devices. deviceShare handles signing and installation for every device the session targets.
+You do not need to add fleet device UDIDs to your Apple Developer account, list them on your build, or re-upload the app for different devices.
 
 [#_entitlements_stripped_by_re_signing]
 == Entitlements stripped by re-signing
@@ -59,14 +100,81 @@ Re-signing replaces the app's original signing identity. deviceShare does not ca
 // Source: KOB-53678
 Push Notifications pass through re-signing when the provisioning profile imported into deviceShare includes the `aps-environment` entitlement. Without `aps-environment` on that profile, Push Notifications are stripped as well.
 
-If your app depends on any stripped entitlement, keep your own signing identity instead. See xref:#_keep_your_own_signing_identity[].
+The same entitlements are stripped in every re-sign mode. If your app depends on a stripped entitlement, keep your own signing identity instead. See xref:#_keep_your_own_signing_identity[].
+
+[#_set_the_re_sign_mode_for_an_app]
+== Set the re-sign mode for an app
+
+. In Kobiton Portal, select *Apps*.
+. On the card of the iOS app, select the shield icon.
+. Choose *Org default*, *Auto*, *Always re-sign*, or *Never re-sign*.
+
+Hover over the shield icon to see the app's mode and where it comes from, for example *Re-signing: Always (org default)* or *Re-signing: Auto (set on this app)*.
+
+Org Admins, the user who first uploaded the app, and users with permission to view all applications can change an app's re-sign mode. Other users can see the mode on the shield icon but can't change it.
+
+[#_set_the_org_default_mode]
+== Set the org default mode
+
+Org Admins and users with permission to modify organization settings can change the org default. Open xref:organization:other-settings.adoc#_kobiton_re_signing_process[Other settings,window=read-later], and in *Default re-sign mode for iOS apps*, choose *Auto*, *Always re-sign*, or *Never re-sign*.
+
+Organizations that existed before re-sign modes keep their previous behavior until the org default is changed:
+
+* If iOS re-signing was turned on, the org default is *Always re-sign*.
+* If iOS re-signing was turned off, the org default is *Never re-sign*.
+
+New organizations use *Auto*.
+
+Apps installed with *Upload File* or *Install From URL* in *Install Apps* always use the org default, even when the bundle ID matches an app in App Repository. To use an app-specific mode, upload the app to App Repository and set its mode there.
+
+[#_signing_details]
+== Signing details and install results
+
+[#_signing_facts]
+=== Signing facts in App Repository
+
+Expand an iOS version in *Apps* to see its *Signing* section:
+
+* *Profile type*, for example Ad Hoc or Enterprise. *Unknown* means the profile can't be read.
+* *Devices covered*, compared with the devices in your lab.
+* *Profile expires*
+* *Entitlements*
+* *Extensions*, when the app has extensions, including how many don't cover all devices.
+
+Versions uploaded before signing analysis was available have no signing facts until their first install under *Auto* or *Never re-sign*. The facts are saved at that install and shown afterward.
+
+[#_install_apps_status]
+=== Status in Install Apps
+
+In a manual session, *Install Apps* shows the re-sign mode of each iOS app after its version text, for example *Auto re-sign (org default)*. For *Auto* and *Never re-sign*, each version shows what will happen on the session device:
+
+* *Installs as-is*, with the reason, for example *Enterprise profile* or *this device is in the Ad Hoc profile*.
+* *Will re-sign*, with the reason, for example *profile doesn't include this device* or *profile expired*.
+* *Can't install*, with the reason. *Install* is unavailable.
+* *Checked when you install*, for a version uploaded before signing analysis was available.
+
+Versions of an app set to *Always re-sign* show no per-version status.
+
+[#_install_result]
+=== Install result
+
+When an install finishes, the success message adds a line with the signing result, for example *Re-signed by Kobiton: profile doesn't include this device* or *Original signature: Enterprise profile*.
+
+In session details, *Apps Installed* shows a *Signing* column for iOS sessions, including automation sessions. The column shows `Re-signed` or `Not re-signed`, and the tooltip shows the reason. When an install fails, the tooltip on *Fail* shows the reason.
+
+[#_automation_sessions]
+=== Automation sessions
+
+Automation sessions that install an app from App Repository, for example with `kobiton-store:<app-version-id>`, use the app's re-sign mode. There is no per-session override.
+
+If a session installs a version whose signing differs from the copy already on the device, the install fails. Uninstall the installed copy first. For example, a script that installs a re-signed version and then a version with its original signature of the same bundle ID must uninstall the first before installing the second.
+
+// REVIEWER NOTE (KOB-53008): Confirm the error a user sees when the signature of the version being installed differs from the copy on the device.
 
 [#_keep_your_own_signing_identity]
 == Keep your own signing identity
 
-If your app depends on a stripped entitlement, turn off Kobiton re-signing before you upload. Only Org Admins can change this setting. In Kobiton Portal, open xref:organization:other-settings.adoc#_kobiton_re_signing_process[Other settings,window=read-later] and disable *App signing using Kobiton Certificate (iOS)* under *Kobiton Re-signing Process*.
-
-With re-signing off, your app installs exactly as you uploaded it. You are then responsible for signing the app so it installs on the hosted devices. You have two options.
+If your app depends on a stripped entitlement, such as Apple Pay, set its re-sign mode to *Auto* or *Never re-sign* and sign the app so its profile covers the hosted devices. The app then installs with its original signature and keeps its entitlements. You have two options.
 
 [#_option_a_development_or_ad_hoc]
 === Option A: Development or Ad-hoc Distribution certificate
@@ -95,7 +203,7 @@ Once the device trusts your certificate, future builds signed with the same cert
 [#_faq_does_deviceshare_resign]
 === Does deviceShare re-sign the apps I upload?
 
-Yes, by default. deviceShare re-signs the application IPA with your organization's development certificate at install time while *App signing using Kobiton Certificate (iOS)* is enabled. If you turn re-signing off, your IPA installs on the hosted device without any changes to its signature.
+It depends on the app's re-sign mode. With *Auto*, apps are re-signed only when their profile doesn't cover the session device. With *Always re-sign*, every install is re-signed. With *Never re-sign*, apps are never re-signed. See xref:#_re_sign_modes[].
 
 [#_faq_what_gets_modified]
 === What does deviceShare modify when re-signing?
@@ -105,7 +213,12 @@ Re-signing replaces the app's signing identity and provisioning profile, and str
 [#_faq_install_as_uploaded]
 === Can my IPA install exactly as I uploaded it?
 
-Yes. Disable *App signing using Kobiton Certificate (iOS)* in xref:organization:other-settings.adoc[Other settings,window=read-later]. With re-signing off, your app installs exactly as you uploaded it, with no changes to signatures, provisioning profiles, entitlements, or bundle contents. You are then responsible for signing the app so it installs on the hosted devices. See xref:#_keep_your_own_signing_identity[].
+Yes. Set the app's re-sign mode to *Never re-sign*, or to *Auto* when its profile covers the hosted devices. The app installs with no changes to signatures, provisioning profiles, entitlements, or bundle contents. See xref:#_keep_your_own_signing_identity[].
+
+[#_faq_was_my_app_re_signed]
+=== How do I know whether my app was re-signed?
+
+Check the status in *Install Apps* before installing, the success message when the install finishes, or the *Signing* column in session details afterward. See xref:#_signing_details[].
 
 [#_related_guides]
 == Related guides
@@ -114,4 +227,6 @@ Yes. Disable *App signing using Kobiton Certificate (iOS)* in xref:organization:
 * xref:deviceShare/install-update-deviceshare.adoc[,window=read-later]
 * xref:ios-devices/import-ios-signing-certificates-and-provisioning-profiles.adoc[,window=read-later]
 * xref:ios-devices/generate-an-ios-signing-certificate-and-provisioning-profile.adoc[,window=read-later]
+* xref:apps:manage-apps.adoc[,window=read-later]
+* xref:manual-testing:install-an-app.adoc[,window=read-later]
 * xref:manual-testing:local-devices/use-apple-pay-in-manual-session.adoc[,window=read-later]

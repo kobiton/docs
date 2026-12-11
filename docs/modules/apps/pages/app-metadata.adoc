@@ -67,7 +67,6 @@ Kobiton does not include source branch or commit information as app metadata. To
 == Signing
 
 // Source: KOB-55843
-// REVIEWER NOTE (KOB-55843): Source evidence conflicts on whether the Signing section is visible to all organizations now or only after the iOS re-sign modes feature is enabled. Confirm availability before publishing.
 
 For iOS apps, the version details include a *Signing* section that shows what the app's provisioning profile covers. Android apps do not show this section.
 
@@ -78,6 +77,9 @@ The *Signing* section includes:
 * *Profile expires*: The date the provisioning profile expires. An expired profile is shown in red, such as `Expired Sep 20, 2026`.
 * *Entitlements*: The entitlements in the provisioning profile. When a profile has more than three entitlements, the first three are shown followed by the number of remaining entitlements, such as `+2 more`.
 
-Versions uploaded before signing analysis was available show `Not analyzed yet`.
+// Source: KOB-55950
+Versions uploaded before signing analysis was available show `Not analyzed yet` until their first install under *Auto* or *Never re-sign*. That install reads the provisioning profile once and saves the result, so the version does not need to be re-uploaded. Opening the version details does not start this analysis.
+
+// REVIEWER NOTE (KOB-55950): Confirm that the *Signing* section shows the saved result after that first install, and what it shows when the provisioning profile cannot be read.
 
 For details on how provisioning profiles and entitlements affect installs, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
