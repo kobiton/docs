@@ -1,0 +1,14 @@
+// Source: KOB-54630
+
+== HarmonyOS app upload
+
+HarmonyOS apps can now be uploaded to the app repository as `.hap` files.
+
+* Upload a `.hap` file, or a `.zip` file that contains one, with the Kobiton API or the Kobiton CLI. The app is stored as a HarmonyOS app.
+* The app name, version, and icon are read from the `.hap` file.
+* A `.hap` file cannot be uploaded as a new version of an Android or iOS app, and an Android or iOS app file cannot be uploaded as a new version of a HarmonyOS app.
+* When a `.hap` file cannot be parsed, the parsing status returns a message that describes the problem with the file.
+
+// REVIEWER NOTE (KOB-54630): The Jira Release Notes field also lists Portal upload. Portal upload of .hap files is delivered separately. Confirm it ships in the same release before adding Portal to this entry.
+
+For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].

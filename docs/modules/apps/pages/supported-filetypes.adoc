@@ -37,3 +37,27 @@ A standard package containing your app and related resources.
 === `.aab`
 
 An Android App Bundle (AAB) containing your app and related resources that defers `.apk` generation and signing to Google.
+
+// Source: KOB-54630
+
+== HarmonyOS
+
+Upload HarmonyOS apps with the xref:apps:upload-an-app/using-the-kobiton-api.adoc[Kobiton API] or the xref:kobiton-cli:cli-commands.adoc#_app_upload[`kobiton app upload`] command.
+
+// REVIEWER NOTE (KOB-54630): Uploading a .hap from Portal is delivered separately and is not part of this change. Confirm whether Portal upload ships in the same release before publishing; if it does, remove the API and CLI qualifier above.
+
+=== `.hap`
+
+A HarmonyOS app package containing your app and related resources.
+
+=== `.zip`
+
+A standard `.zip` file that contains one `.hap` file.
+
+=== App name, version, and icon
+
+The app name, version, and icon come from the `.hap` file. If the app name cannot be read, the bundle name is used instead. If the icon cannot be read or is not a PNG image, the default icon is used.
+
+=== New versions
+
+A `.hap` file cannot be uploaded as a new version of an Android or iOS app. An `.apk`, `.aab`, `.ipa`, or `.app` file cannot be uploaded as a new version of a HarmonyOS app.
