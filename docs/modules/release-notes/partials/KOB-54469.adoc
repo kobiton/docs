@@ -1,0 +1,9 @@
+// Source: KOB-54469
+
+== Improved HAR files for network payload capture
+
+HAR files downloaded from Session Overview for sessions with network payload capture declare HAR specification version 1.2.
+
+The `comment` field of each downloaded HAR file lists the session ID and the domains captured during the session, for example `session 549501; domains: example.com, httpbin.org`. Domains appear exactly as entered in the capture configuration, including wildcard and path patterns. When a session captures all requests, the domain list is `*`. When a session uses more than one capture configuration, the list includes each domain once.
+
+HAR files created before this release are not changed.
