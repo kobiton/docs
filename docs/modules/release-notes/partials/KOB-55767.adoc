@@ -1,0 +1,20 @@
+// Source: KOB-55767
+
+== Network Payload Capture in manual iOS sessions
+
+- Fixed an issue where a manual session on an iOS or iPadOS device with Network Payload Capture enabled stayed on `Re-connecting…` when capture setup took longer than about 50 seconds. The session now stays connected and becomes usable after capture setup finishes.
+- Fixed an issue where the device stayed busy for about 10 minutes after you exited one of these sessions. The device is now released when the session ends, including when you exit during capture setup.
+
+// REVIEWER NOTE (KOB-55767):
+// The Jira evidence does not say what the user sees if capture setup exceeds the new setup time
+// limit. The ticket's expected result asks that the user be told why the session could not start,
+// but the fix fields do not confirm that message. Confirm before adding a statement about it.
+//
+// REVIEWER NOTE (KOB-55767):
+// Verification shows that a session exited during capture setup records no video and no device
+// log, only network payload data. Confirm whether this belongs in this entry or in the Network
+// Payload Capture limitations.
+//
+// REVIEWER NOTE (KOB-55767):
+// No fix version is set in Jira. Confirm the release date, the page this entry belongs on, and
+// whether the fix applies to Cloud, Standalone, or both.
