@@ -1,0 +1,21 @@
+// Source: KOB-55784
+
+== iOS signing engines in deviceConnect
+
+deviceConnect can now re-sign the Kobiton apps it installs on iOS devices with one of three signing engines. The engine is set with `IOSSigningEngine.Engine` in `dc.ini` and takes effect after deviceConnect restarts.
+
+* *AppleNative* signs with Apple `codesign`, using certificates in the macOS System keychain and provisioning profiles from Xcode or uploaded in deviceConnect Console. AppleNative remains the default, and its behavior is unchanged.
+* *Rcodesign* signs with the bundled `rcodesign` tool and needs no macOS keychain, `codesign`, or Xcode. Certificates and provisioning profiles are kept in one `provisioning.zip` file that can be copied between deviceConnect hosts. Manage them in *iOS Provisioning Status* in deviceConnect Console or with `dc-services cmd provisioning`. The `import` subcommand copies the current keychain certificates and installed profiles into the archive and skips expired items.
+* *DeviceShare* sends the app to one or more deviceShare signing services, which sign it with their own certificates and profiles. Each signing service requires a token, and TLS when it listens on any address other than loopback. When several addresses are listed and the deviceShare in use can't be reached, signing switches to another one.
+
+*iOS Provisioning Status* in deviceConnect Console shows the text and controls of the selected engine. Certificates and profiles can be uploaded and deleted there with AppleNative and Rcodesign. With DeviceShare, they are listed but managed in deviceShare.
+
+To return to AppleNative, remove `IOSSigningEngine.Engine` from `dc.ini` or set it to `AppleNative`, then restart deviceConnect. The other engines don't change the keychain or installed profiles, so nothing needs to be restored.
+
+Re-signing of apps installed from Kobiton Portal is not affected.
+
+The deviceConnect packages for macOS and Linux now include `rcodesign`. iOS devices on Linux deviceConnect hosts are not supported.
+
+// REVIEWER NOTE (KOB-55784): Confirm the deviceShare release that includes the signing service used by the DeviceShare engine. The ticket states that this engine requires a deviceShare built from the feature branch, and that apps with extensions need a deviceShare that supports app extension signing.
+// REVIEWER NOTE (KOB-55784): A related DeviceShare engine issue (KOB-57210) is awaiting a priority decision. With DeviceShare selected, a device can stay in Error when deviceShare's signing certificate has a private key that codesign can't use. Decide whether to list it as a known issue.
+// REVIEWER NOTE (KOB-55784): The setup steps for each engine (dc.ini and deviceshare_config.toml settings, time limits, certificate pinning) belong on the admin docs surface and are not drafted here. Add a link once that page exists.
