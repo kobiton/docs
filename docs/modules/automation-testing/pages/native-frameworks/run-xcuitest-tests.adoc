@@ -20,7 +20,7 @@ To test your own app, skip this section and use your app's UI test target.
 . Enter `KobitonSample` for *Product Name*, select *SwiftUI* for *Interface*, and select *XCTest* for *Testing System*.
 . Select *Next*, choose a location, then select *Create*.
 
-The project contains the `KobitonSample` app target and the `KobitonSampleUITests` UI test target.
+The project includes the `KobitonSample` app target and the `KobitonSampleUITests` UI test target.
 
 Replace the contents of `KobitonSample/ContentView.swift` with a button and a label:
 
@@ -88,7 +88,7 @@ The build creates these files in `build/Build/Products/Debug-iphoneos/`:
 
 The app and the test runner are re-signed for the test device the same way as other iOS apps. See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
 
-// REVIEWER NOTE (KOB-49183): Only an unsigned build (CODE_SIGNING_ALLOWED=NO) has been tested, with the org default re-sign mode set to Always. Confirm the signing guidance to give here after the re-sign mode docs (#1055, #1070, #1069) merge.
+// REVIEWER NOTE (KOB-49183): Only an unsigned build (CODE_SIGNING_ALLOWED=NO) of a project without the unit test target has been tested, with the org default re-sign mode set to Always. Confirm the signing guidance to give here after the re-sign mode docs (#1055, #1070, #1069) merge.
 
 == Package the app and test runner
 
@@ -145,9 +145,13 @@ Upload each `.ipa` file as an app. See xref:apps:upload-an-app/using-the-kobiton
 
 Sessions from both frameworks are reported as `XCUITEST`. The examples in this guide use `XCUITEST`. For details on the built-in runner, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
+// REVIEWER NOTE (KOB-49183): No XCUITEST run has passed in testing yet (all ended with DC-500). The sample passed with KOBITON-XCUITEST (production session 9165872). Confirm the framework to use in the examples.
+
 == Run the tests
 
-Identify each test as `<test-target>/<test-method>`, such as `KobitonSampleUITests/testTapButtonShowsMessage`.
+The examples in this section run the sample test, `KobitonSampleUITests/testTapButtonShowsMessage`.
+
+// REVIEWER NOTE (KOB-49183): In every test so far, the test class had the same name as the UI test target. Confirm the general test ID format, `<test-target>/<test-method>` or `<test-target>/<test-class>/<test-method>`.
 
 === Run with Kobiton CLI
 
