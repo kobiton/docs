@@ -1,0 +1,11 @@
+// Source: KOB-51549
+
+== Encrypted connection for Network Payload Capture
+
+The connection between deviceConnect and the Network Payload Capture (NPC) service is now encrypted with TLS. Captured payload data no longer crosses the network unencrypted when NPC runs on a different host from deviceConnect.
+
+* TLS is on by default, whether NPC runs on the deviceConnect host or on a separate host.
+* Each NPC host generates its own certificate during installation. No manual certificate setup is required.
+* If the certificate on an NPC host is missing or can't be read, the NPC service doesn't start and network payload capture isn't available from that host. Reinstall NPC on the host to generate a new certificate.
+
+// REVIEWER NOTE (KOB-51549): Confirm the minimum deviceConnect version that connects to NPC over TLS, and add an xref to the NPC installation instructions for the reinstall step once those instructions are published.
