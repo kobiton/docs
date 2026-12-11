@@ -6,7 +6,7 @@ Learn how to connect a Kobiton device to your private network so you can access 
 [#_before_you_start]
 == Before you start
 
-You'll need to contact your Internet Service Provider (ISP) and request a public static IP address. We'll use this IP address to configure your private network to allow Kobiton devices.
+To use option 1 or option 2, you need a public static IP address from your Internet Service Provider (ISP). This IP address is used to configure your private network to allow Kobiton devices.
 
 [NOTE]
 If you're unable to request a public static IP address, you can try tunneling into your local machine using third-party software like link:https://ngrok.com[ngrok]
@@ -17,7 +17,7 @@ or link:https://localtunnel.github.io/www[Localtunnel]. _Tunnel into your local 
 [#_create_a_firewall_rerouting_rule]
 === Option 1: Create a firewall rerouting rule
 
-You can a connect Kobiton device to your private network by creating a firewall rule that reroutes your xref:devices:device-ip-addresses.adoc[device IP address] to your xref:_before_you_start[public static IP address].
+You can connect a Kobiton device to your private network by creating a firewall rule that reroutes your xref:devices:device-ip-addresses.adoc[device IP address] to your xref:_before_you_start[public static IP address].
 
 For example, if you're using `iptables` to manage your firewall rules, open `/etc/iptables/rules.v4` in a text editor and create the following rule:
 
@@ -38,3 +38,11 @@ For example, you would sign in to your domain provider, open your DNS settings, 
 * *IP Address:* Enter your xref:_before_you_start[public static IP address]
 
 Now any Kobiton device can connect to your private network through your new subdomain.
+
+// Source: KOB-57076
+[#_set_up_a_site_to_site_vpn]
+=== Option 3: Set up a site-to-site VPN
+
+Kobiton can set up a site-to-site VPN between the Kobiton data center and your private network. This option is available to enterprise customers. Your network team and Kobiton set up the connection together.
+
+To discuss this option, contact link:https://support.kobiton.com/hc/en-us/requests/new[Kobiton Support].
