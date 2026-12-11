@@ -37,3 +37,29 @@ A standard package containing your app and related resources.
 === `.aab`
 
 An Android App Bundle (AAB) containing your app and related resources that defers `.apk` generation and signing to Google.
+
+== HarmonyOS
+
+// Source: KOB-55624
+
+// REVIEWER NOTE (KOB-55624): This section builds on the HarmonyOS `.hap` content drafted for KOB-54630, which is not on main yet. Combine both drafts into one HarmonyOS section. The KOB-54630 draft states that a `.app` file cannot be uploaded as a new version of a HarmonyOS app; this change makes that statement incorrect for HarmonyOS app packs.
+
+Upload HarmonyOS app packs with the xref:apps:upload-an-app/using-the-kobiton-api.adoc[Kobiton API].
+
+// REVIEWER NOTE (KOB-55624): Selecting a `.app` file as a new version of a HarmonyOS app in Portal is delivered separately. Confirm Portal support ships in the same release before adding Portal to this section.
+
+=== `.app`
+
+A HarmonyOS app pack that contains one or more `.hap` files. Upload the app pack as a `.app` file, or as a `.zip` file that contains the `.app` file.
+
+An uploaded app pack is stored as a HarmonyOS app. The app name, version, and icon come from the entry module of the app pack.
+
+A `.app` file that is an iOS app bundle is still stored as an iOS app.
+
+=== New versions of a HarmonyOS app
+
+A HarmonyOS app pack can be uploaded as a new version of a HarmonyOS app with the same bundle name. App pack versions and `.hap` versions can belong to the same app.
+
+A `.app` file cannot be uploaded as a new version of an Android app. When a HarmonyOS app pack is added to an iOS app, or an iOS `.app` file is added to a HarmonyOS app, the upload fails and the app is unchanged.
+
+When an app pack cannot be read, the upload fails with a message that describes the problem with the file.
