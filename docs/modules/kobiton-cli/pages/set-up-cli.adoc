@@ -13,6 +13,52 @@
 ** Linux - x64
 ** Windows - x64
 
+== Install the CLI with an install script
+
+The install scripts download the Kobiton CLI for your platform, verify the SHA-256 checksum, and configure `kobiton` in your `PATH`. Installation stops if checksum verification fails.
+
+To install the package downloaded from Kobiton Portal, see <<_setup_and_authentication>>.
+
+[tabs]
+====
+macOS or Linux::
++
+--
+In a terminal, run the install command:
+
+[source,bash]
+----
+curl -fsSL https://public.kobiton.download/kobiton-cli/latest/install.sh | sh
+----
+
+The script installs `kobiton` into `~/.local/bin` and adds that folder to the `PATH` in your shell's startup file.
+--
+
+Windows::
++
+--
+In PowerShell or Command Prompt, run the install command:
+
+[source,powershell]
+----
+powershell -ExecutionPolicy ByPass -c "irm https://public.kobiton.download/kobiton-cli/latest/install.ps1 | iex"
+----
+
+The script installs `kobiton.exe` into `%USERPROFILE%\.local\bin` and adds that folder to your user `Path`.
+--
+====
+
+Open a new terminal window and confirm that `kobiton` runs from any directory:
+
+[source,shell]
+----
+kobiton --version
+----
+
+To update the CLI, run the install command again.
+
+Next, set the authentication environment variables in <<_setup_and_authentication>>. Skip the steps that extract the package and open its folder.
+
 == Setup and authentication
 
 [tabs]
@@ -97,7 +143,9 @@ set KOBITON_API_KEY=be99***0-c*df-4224-aed6-907****92d0
 --
 ====
 
-After the CLI has been set up for the appropriate platform, run the following command from the same location as the `kobiton` file to verify the variables and confirm the CLI is working:
+After installing Kobiton CLI, run the following command to verify the installation.
+
+If you installed Kobiton CLI manually, run the command from the directory containing the `kobiton` executable and include `./`. If you used an install script, omit `./`.
 
 [tabs]
 
