@@ -13,3 +13,6 @@
 * A custom configuration profile is needed to enable the HTTP Proxy on iOS devices. Therefore, NPC does not work if there is another HTTP Proxy configuration profile installed on the device.
 
 * If iOS devices hosted on a Mac mini are supervised by multiple supervision identities (organizations), only one supervision identity—the one imported into the Mac mini host—will work with NPC.
+
+* *All requests*, wildcard (`*`) filters, and path filters require a deviceConnect host that runs the updated network payload capture service. On a host that runs an earlier version, sessions that use these options capture no traffic and no message is shown. The downloaded HAR file contains no captured requests. Filters that list exact domains, such as `kobiton.com`, capture traffic on any host.
+// REVIEWER NOTE (KOB-35436): Product accepted this as a known limitation for customers who manage their own deviceConnect hosts and upgrade after the cloud release. Confirm that it should appear in customer docs, and add the minimum deviceConnect version when known.

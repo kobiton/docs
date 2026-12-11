@@ -56,6 +56,13 @@ DeviceNetworkCapture.ExternalDebugLog=false
 
 Replace `[deviceConnect IP address]` with the local IP address of the Mac mini host.
 
+To run NPC on a dedicated Mac or Linux host instead of the deviceConnect host, see xref:devices:local-devices/network-payload-capture/set-up-a-separate-npc-host.adoc[].
+
+// REVIEWER NOTE (KOB-38922): NPC is now packaged as a standalone service rather than running inside deviceConnect, and local NPC uses the same package. Confirm whether this page needs an NPC package installation step for local NPC, and whether the Rosetta step still applies.
+
+[IMPORTANT]
+The mobile devices must be able to reach this address. Do not use a loopback address such as `127.0.0.1` or `localhost`, even when NPC runs on the same Mac mini as deviceConnect. If `NetworkCaptureProxyHost` is set to a loopback address, network payload capture does not start.
+
 [NOTE]
 If the Mac mini is connected to more than one network at the same time (for example, both Ethernet and Wi-Fi), make sure `[deviceconnect IP address]` is the IP address obtained from the interface that is connected to the same network as the mobile devices.
 
@@ -111,87 +118,12 @@ Locate the line `IOSDeviceController.WifiCaptureProxyAutomation=ui`.
 
 xref:device-lab-management:deviceConnect/restart-deviceconnect-services.adoc[Restart deviceConnect services,window=read-later] to apply the changes.
 
-=== Option 2: Establish a trusted SSH connection and install Automation Tools
+=== Option 2: Update the dc.ini configuration
 
-Access the Mac mini host.
+// Source: KOB-27486
+// REVIEWER NOTE (KOB-27486): Confirm the minimum deviceConnect version that no longer requires the SSH key and Apple Configurator Automation Tools on the host. Hosts running an earlier version may still need those steps, and the version in Before you start may need to be updated.
 
-[#_check_for_an_existing_ssh_key]
-==== Check for an existing SSH key
-
-In the terminal, ensure the `.ssh` directory exists, then list its contents.
-
-[source,shell]
-----
-mkdir -p ~/.ssh
-cd ~/.ssh && ls -a
-----
-
-If the file `id_rsa` is present, proceed to xref:_modify_the_ssh_key[modifying the SSH key]. If not, continue to generate a new key.
-
-[#_generate_a_new_ssh_key]
-==== Generate a new SSH key
-
-In the `.ssh` directory, enter the following command:
-
-[source,shell]
-----
-ssh-keygen -t rsa
-----
-
-Leave the passphrase empty and press *Enter* when prompted.
-
-[source,shell]
-----
-> Enter passphrase (empty for no passphrase): [Leave empty]
-> Enter same passphrase again: [Leave empty]
-----
-
-[#_modify_the_ssh_key]
-==== Modify the SSH key
-
-Copy the contents of the `id_rsa.pub` file into the `authorized_keys` file:
-
-[source,shell]
-----
-cat id_rsa.pub >> ./authorized_keys
-----
-
-[NOTE]
-If `authorized_keys` does not exist, the command creates it automatically.
-
-Log in using the SSH key. If prompted to trust the connection, type *yes* and press *Enter*.
-
-[source,shell]
-----
-ssh 127.0.0.1
-----
-
-After successfully logging in, exit the session and restart the Mac mini host:
-
-[source,shell]
-----
-exit && sudo shutdown -r now
-----
-
-==== Install Automation Tools from Apple Configurator
-
-After the restart, access the Mac mini host.
-
-Open the *App Store*, search for *Apple Configurator*, and install it. An Apple ID is required.
-
-image:apple-configurator-mac-app-store.png[width=800,alt="Apple Configurator in the Mac App Store"]
-
-Open Apple Configurator. From the menu bar, select *Apple Configurator > Install Automation Tools*.
-
-image:apple-configurator-menu-install-automation-tools.png[width=400,alt="The Install Automation Tools option under the Apple Configurator menu bar"]
-
-When prompted, select *Install* and provide the administrator password.
-
-image:apple-configurator-install-automation-tools-popup.png[width=300,alt="The Install Automation Tools confirmation pop-up"]
-
-After installation, close Apple Configurator. It does not need to remain open for network payload capture.
-
-==== Add dc.ini configuration
+Option 2 requires only a `dc.ini` change on the Mac mini host. A trusted SSH connection to `localhost`, Apple Configurator, and its Automation Tools are not required. An existing SSH key setup for the *deviceconnect* user can stay in place.
 
 Open the `dc.ini` file from `/usr/local/deviceconnect/` using a text editor. Create a backup before making changes.
 

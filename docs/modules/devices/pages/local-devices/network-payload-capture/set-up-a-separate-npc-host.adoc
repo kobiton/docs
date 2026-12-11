@@ -1,0 +1,112 @@
+= Set up a separate host for network payload capture
+:navtitle: Set up a separate NPC host
+
+// Source: KOB-38922
+
+Network payload capture (NPC) can run on a dedicated host instead of the deviceConnect host. With a separate NPC host, the capture proxy and its certificate authority (CA) private key stay on the NPC host. The deviceConnect host runs no capture proxy and stores only the CA certificate.
+
+[#_supported_hosts]
+== Supported NPC hosts
+
+* Mac with Apple Silicon
+* Linux host running Ubuntu 24.04 on x86_64
+
+Windows is not supported as an NPC host.
+
+The NPC host doesn't need to match the CPU architecture of the deviceConnect host. For example, a deviceConnect host with an Intel processor can use an NPC host with Apple Silicon.
+
+// REVIEWER NOTE (KOB-38922): Ubuntu 24.04 on x86_64 is the only Linux configuration verified. Confirm the supported Linux distributions and versions, and whether running the NPC host in a virtual machine is supported. A virtual machine was not verified.
+
+[#_network_requirements]
+== Network requirements
+
+[cols="2,1,2"]
+|===
+|Connection |Port |Purpose
+
+|Devices to the NPC host
+|`8080`
+|HTTP and HTTPS proxy traffic
+
+|deviceConnect host to the NPC host
+|`8225`
+|Control and reporting
+|===
+
+Devices and the deviceConnect host often reach the NPC host from different networks, and firewall rules can treat each connection differently. Allow both connections. deviceConnect can connect to the NPC host on port `8225` while devices still can't reach port `8080`, so confirm each connection separately.
+
+The connection between deviceConnect and the NPC host uses TLS by default. No TLS setup is required after installation.
+
+[#_requirements]
+== Requirements
+
+* A host from the xref:_supported_hosts[supported NPC hosts] list that doesn't run deviceConnect
+* The NPC package for the operating system of the NPC host
+* Network access that meets the xref:_network_requirements[network requirements]
+* Access to the deviceConnect host as the `deviceconnect` user
+
+// REVIEWER NOTE (KOB-38922): Add where customers download the NPC package for macOS and Linux, and the minimum deviceConnect version that supports a separate NPC host.
+
+[#_install_npc]
+== Install NPC on the host
+
+. Copy `<npc-package-file>` to the NPC host.
++
+Replace `<npc-package-file>` with the file name of the NPC package you downloaded.
+
+. Install the package.
++
+// REVIEWER NOTE (KOB-38922): Add the install command or installer steps for the macOS package and the Linux package.
++
+On Linux, the package installs the `network-payload-capture` service, which runs as a non-root user.
+
+. Confirm that the NPC host listens on ports `8080` and `8225`:
++
+[source,shell]
+----
+lsof -iTCP:8080 -sTCP:LISTEN
+lsof -iTCP:8225 -sTCP:LISTEN
+----
++
+Each command returns a listening process. If a command returns nothing, NPC isn't running on that port.
+
+[#_configure_deviceconnect]
+== Point deviceConnect to the NPC host
+
+. On the deviceConnect host, open `/usr/local/deviceconnect/dc.ini` in a text editor. Create a backup before making changes.
+
+. Under the `[set]` tag, add or update the following settings:
++
+[source,plaintext]
+----
+# Payload Capture
+DeviceNetworkCapture.NetworkCaptureProxyHost=<npc-host-ip>
+DeviceNetworkCapture.NetworkCaptureProxyIsLocal=false
+DeviceNetworkCapture.NetworkCaptureProxyControlPort=8225
+DeviceNetworkCapture.NetworkCaptureProxyHttpListenPort=8080
+----
++
+Replace `<npc-host-ip>` with the IP address of the NPC host.
+
+. Save the file, then xref:device-lab-management:deviceConnect/restart-deviceconnect-services.adoc[restart deviceConnect services].
+
+If deviceConnect already runs NPC locally, update the same settings to move capture to the NPC host. Reinstalling deviceConnect isn't required.
+
+// REVIEWER NOTE (KOB-38922): Confirm which existing NPC settings in dc.ini to remove when moving from local NPC to a separate NPC host.
+
+[#_verify]
+== Verify the setup
+
+. Start a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session with network payload capture] on a device hosted by the deviceConnect host.
+. Open a few web pages on the device.
+. End the session and xref:session-explorer:analytics/review-network-payload-data.adoc[review the network payload data] in Session Explorer.
+
+Captured requests appear with their headers and bodies.
+
+[#_considerations]
+== Considerations
+
+* An NPC host serves one deviceConnect version at a time. During a staged deviceConnect upgrade, use a separate NPC host for each deviceConnect version until all hosts run the same version.
+* Device setup doesn't change when NPC runs on a separate host. Complete the xref:devices:local-devices/network-payload-capture/configure-an-android-device.adoc[Android device] and xref:devices:local-devices/network-payload-capture/configure-an-ios-device.adoc[iOS device] setup as usual. For iOS devices, complete the xref:devices:local-devices/network-payload-capture/configure-the-host-machine.adoc#decide_ios_option[iOS option] setup on the deviceConnect host.
+
+// REVIEWER NOTE (KOB-38922): Confirm whether one NPC host can serve multiple deviceConnect hosts that run the same version, and confirm the version-matching rule. Source evidence describes both one NPC host per deviceConnect generation and NPC and deviceConnect running mismatched versions.
