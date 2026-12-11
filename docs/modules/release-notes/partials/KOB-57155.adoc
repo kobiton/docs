@@ -1,0 +1,9 @@
+// Source: KOB-57155
+
+== HarmonyOS app signing information at upload
+
+When a HarmonyOS app (`.hap`) is uploaded to the app repository, its signing profile is read and the signing information is stored with the app version. This includes the profile type (debug or release), the devices the profile covers, when the profile and certificate expire, and the permissions the profile grants. The permissions the app requests and its extension abilities are also stored with the app version.
+
+Unsigned `.hap` files, and `.hap` files whose signing information cannot be read, still upload.
+
+// REVIEWER NOTE (KOB-57155): This change stores HarmonyOS signing information but does not add a place in Kobiton to view it. Confirm where customers can see this information in this release before publishing, or hold this entry until the display ships.
