@@ -1,0 +1,23 @@
+// Source: KOB-35436
+
+== Network payload capture: all-traffic capture and a new capture setup
+
+Network payload capture (NPC) no longer requires a saved filter before a session can capture traffic. Select *All requests* to capture all network traffic in a session, or choose a saved Network Capture Profile or *Custom* filters to capture specific domains.
+
+The capture setup on deviceConnect hosts also changes. Existing NPC hosts need the new setup before they can use the updated capture options.
+
+* Capture filters accept exact domains, wildcards (`*`), and paths.
+* A HAR file is produced for every session that requested capture. HAR files use the HAR 1.2 format, list the session's capture filters in the log comment, and are named after the session.
+* The capture service runs on a Mac with Apple Silicon or an Ubuntu Linux host, either on its own host or on the same Mac as deviceConnect. One capture host can serve several deviceConnect hosts, and the connection between deviceConnect and the capture host uses TLS. Intel-based Macs aren't supported as capture hosts.
+* Each device must trust the capture certificate before a capture session can start. On supervised iOS devices, deviceConnect installs the certificate. On other iOS devices and on Android devices, install and trust the certificate manually before the first capture session.
+* iOS devices set up for the earlier version of network payload capture can still have its proxy configuration profile installed, which blocks the device's internet access. Remove that profile from the device before using the new setup.
+
+*Availability*
+
+*All requests*, wildcard filters, and path filters require deviceConnect hosts that run the updated capture service. On a host that runs an earlier version, these options capture no traffic and no message is shown. Filters that list exact domains, such as `kobiton.com`, capture traffic on any host.
+
+See xref:devices:local-devices/network-payload-capture/index.adoc[].
+
+// REVIEWER NOTE (KOB-35436): This is the umbrella entry for the NPC rework. Draft partials for child tickets (KOB-38922, KOB-27486, KOB-51400, KOB-54300, KOB-54302, KOB-54303, KOB-56275, KOB-56757, KOB-54744, KOB-54473, KOB-49886) describe parts of the same change. Combine them when assembling the release page so each change is announced once.
+// REVIEWER NOTE (KOB-35436): The Jira release-note field describes all traffic as the default. The verified evidence shows *All requests* as a selectable option, not confirmed as the preselected default. Confirm before publishing.
+// REVIEWER NOTE (KOB-35436): Confirm the minimum deviceConnect version that includes the updated capture service, and where customers who manage their own deviceConnect hosts get it.
