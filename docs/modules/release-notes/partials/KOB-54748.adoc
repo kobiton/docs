@@ -1,0 +1,14 @@
+// Source: KOB-54748
+
+== Network Payload Capture setup completes on iPhones running iOS 26.5 and iOS 27
+
+On iPhones set up for Network Payload Capture with a manually imported and trusted certificate (Option 2), capture setup now completes on iOS 26.5 and iOS 27. Previously, setup on these iOS versions could fail, and the session ran without capturing network payload data.
+
+* Requests made on the device during the session are captured.
+* When the session ends, the Wi-Fi proxy on the iPhone is turned off, including when the device is released while capture setup is still running.
+
+For setup steps, see xref:devices:local-devices/network-payload-capture/configure-an-ios-device.adoc[].
+
+// REVIEWER NOTE: Scope is iPhones only. iPad capture setup is tracked separately and is not in this ticket's verified scope.
+// REVIEWER NOTE: Ships with a fix from a related ticket that is also in Wait For Deployment. Confirm both are in the same release before publishing.
+// REVIEWER NOTE: Ticket evidence mentions a new optional dc.ini setting for first-time certificate install through Settings (default off). Not documented here. Confirm with the SME whether it is customer-facing.
