@@ -1,0 +1,14 @@
+// Source: KOB-55624
+
+== HarmonyOS app packs in the app repository
+
+HarmonyOS app packs (`.app` files) can now be uploaded to the app repository, in addition to single `.hap` files.
+
+* Upload a `.app` app pack, or a `.zip` file that contains one, with the Kobiton API. The app is stored as a HarmonyOS app with the name, icon, and version of its entry module.
+* Upload a `.app` app pack as a new version of a HarmonyOS app, alongside its `.hap` versions.
+* When an app pack cannot be read, or is added to an app of another platform, the upload fails with a message that describes the problem with the file.
+* iOS `.app` uploads work as before.
+
+// REVIEWER NOTE (KOB-55624): The Jira Release Notes field does not name an upload channel. Portal file pickers for HarmonyOS apps are delivered separately. Confirm Portal support ships in the same release before adding Portal to this entry.
+
+For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
