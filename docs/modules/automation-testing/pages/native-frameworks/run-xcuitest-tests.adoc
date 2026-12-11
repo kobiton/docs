@@ -1,0 +1,239 @@
+// Source: KOB-49183
+= Run XCUITest tests
+:navtitle: Run XCUITest tests
+
+Run XCUITest UI tests on real iOS devices. Build the app under test and its test runner in Xcode, upload both to the app repository, then start the test session with Kobiton CLI or API v2.
+
+== Requirements
+
+* A Mac with Xcode.
+* For the CLI steps: Kobiton CLI, set up and signed in. See xref:kobiton-cli:set-up-cli.adoc[].
+* For the API v2 steps: your username and API key. See xref:profile:manage-your-api-credentials.adoc[].
+
+[#create-a-sample-project]
+== Create a sample project
+
+To test your own app, skip this section and use your app's UI test target.
+
+. In Xcode, select *File > New > Project*.
+. Select *iOS*, select *App*, then select *Next*.
+. Enter `KobitonSample` for *Product Name*, select *SwiftUI* for *Interface*, and select *XCTest* for *Testing System*.
+. Select *Next*, choose a location, then select *Create*.
+
+The project includes the `KobitonSample` app target and the `KobitonSampleUITests` UI test target.
+
+Replace the contents of `KobitonSample/ContentView.swift` with a button and a label:
+
+[source,swift]
+----
+import SwiftUI
+
+struct ContentView: View {
+    @State private var message = "Not tapped"
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text(message)
+                .accessibilityIdentifier("messageLabel")
+            Button("Tap me") {
+                message = "Hello, Kobiton!"
+            }
+            .accessibilityIdentifier("tapButton")
+        }
+        .padding()
+    }
+}
+----
+
+Replace the contents of `KobitonSampleUITests/KobitonSampleUITests.swift` with a test that taps the button and checks the label:
+
+[source,swift]
+----
+import XCTest
+
+final class KobitonSampleUITests: XCTestCase {
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+    }
+
+    func testTapButtonShowsMessage() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        app.buttons["tapButton"].tap()
+
+        XCTAssertEqual(app.staticTexts["messageLabel"].label, "Hello, Kobiton!")
+    }
+}
+----
+
+== Build the app and test runner
+
+In the project folder, build both targets for iOS devices:
+
+[source,shell]
+----
+xcodebuild build-for-testing \
+  -project KobitonSample.xcodeproj \
+  -scheme KobitonSample \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath build
+----
+
+The build creates these files in `build/Build/Products/Debug-iphoneos/`:
+
+* `KobitonSample.app`: the app under test.
+* `KobitonSampleUITests-Runner.app`: the test runner. The compiled tests are in its `PlugIns/KobitonSampleUITests.xctest` folder.
+
+The app and the test runner are re-signed for the test device the same way as other iOS apps. See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
+
+// REVIEWER NOTE (KOB-49183): Only an unsigned build (CODE_SIGNING_ALLOWED=NO) of a project without the unit test target has been tested, with the org default re-sign mode set to Always. Confirm the signing guidance to give here after the re-sign mode docs (#1055, #1070, #1069) merge.
+
+== Package the app and test runner
+
+Package the app and the test runner as separate `.ipa` files. An `.ipa` file is a ZIP archive with the `.app` folder inside a `Payload` folder.
+
+[source,shell]
+----
+cd build/Build/Products/Debug-iphoneos
+mkdir -p app/Payload runner/Payload
+cp -R KobitonSample.app app/Payload/
+cp -R KobitonSampleUITests-Runner.app runner/Payload/
+(cd app && zip -qr ../KobitonSample.ipa Payload)
+(cd runner && zip -qr ../KobitonSampleUITests-Runner.ipa Payload)
+----
+
+== Upload the app and test runner
+
+Upload both `.ipa` files to the app repository. A test session refers to each upload by its version ID, in the format `kobiton-store:v<version-id>`.
+
+=== Upload with Kobiton CLI
+
+[source,shell]
+----
+kobiton app upload KobitonSample.ipa
+kobiton app upload KobitonSampleUITests-Runner.ipa
+----
+
+Each command prints the App ID and Version ID of the upload:
+
+----
+Application uploaded.  Parsing status OK.
+App ID: <app-id>
+Version ID: <version-id>
+----
+
+=== Upload with API v2
+
+Upload each `.ipa` file as an app. See xref:apps:upload-an-app/using-the-kobiton-api.adoc[]. Use the version ID that the request returns.
+
+== Choose a test framework
+
+[cols="1,1,3",options="header"]
+|===
+| API v2 `test_framework` | CLI `<FRAMEWORK>` | How the tests run
+
+| `XCUITEST`
+| `xcuitest`
+| The device host runs the tests with `xcodebuild`.
+
+| `KOBITON-XCUITEST`
+| `kobiton-xcuitest`
+| deviceConnect runs the tests with its built-in XCUITest runner instead of `xcodebuild`. Not supported on simulators or on iOS 17.0 through 17.3.
+|===
+
+Sessions from both frameworks are reported as `XCUITEST`. The examples in this guide use `XCUITEST`. For details on the built-in runner, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
+
+// REVIEWER NOTE (KOB-49183): No XCUITEST run has passed in testing yet (all ended with DC-500). The sample passed with KOBITON-XCUITEST. Confirm the framework to use in the examples.
+
+== Run the tests
+
+The examples in this section run the sample test, `KobitonSampleUITests/testTapButtonShowsMessage`.
+
+// REVIEWER NOTE (KOB-49183): In every test so far, the test class had the same name as the UI test target. Confirm the general test ID format, `<test-target>/<test-method>` or `<test-target>/<test-class>/<test-method>`.
+
+=== Run with Kobiton CLI
+
+[source,shell]
+----
+kobiton test run \
+  --app kobiton-store:v<app-version-id> \
+  --runner kobiton-store:v<runner-version-id> \
+  -d "iPhone 14 Pro" -v "18.5" \
+  -t KobitonSampleUITests/testTapButtonShowsMessage \
+  --follow \
+  xcuitest
+----
+
+* Replace `<app-version-id>` and `<runner-version-id>` with the version IDs from the upload.
+* Select the device with `-d <device-name>` or `-u <udid>`. `-d` and `-v` support `*` wildcards.
+* Repeat `-t` for each test to run, or use `--plan <url>` to run an `.xctestplan` file.
+* `--follow` shows the session status until the session ends, then prints the test results.
+* `-o` sets the session timeout in seconds. The default is `1800`.
+
+For all options, see xref:kobiton-cli:cli-commands.adoc[].
+
+=== Run with API v2
+
+Send a `POST` request to `/v2/sessions/native`:
+
+[source,shell]
+----
+curl -u <username>:<api-key> \
+  -X POST https://api.kobiton.com/v2/sessions/native \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "session_name": "KobitonSample UI tests",
+    "device_name": "iPhone 14 Pro",
+    "platform_version": "18.5",
+    "device_group": "KOBITON",
+    "app": "kobiton-store:v<app-version-id>",
+    "test_runner": "kobiton-store:v<runner-version-id>",
+    "test_framework": "XCUITEST",
+    "session_timeout": 15,
+    "tests": ["KobitonSampleUITests/testTapButtonShowsMessage"]
+  }'
+----
+
+The response contains the session ID:
+
+[source,json]
+----
+{"id": <session-id>}
+----
+
+* `app`, `test_runner`, `test_framework`, and either `udid` or `device_name` are required.
+* `device_group` is `KOBITON` for public devices or `ORGANIZATION` for private devices.
+* `session_timeout` is in minutes.
+* To run an `.xctestplan` file, set `test_plan` instead of `tests`. If both are set, only the tests in `test_plan` run.
+* If no matching device is available, the request returns HTTP `400` with `No devices available that satisfy your filter criteria`.
+
+For all parameters, see the link:https://api.kobiton.com/v2/docs/#tag/NativeFrameworkAPI/operation/NativeFrameworkAPI_InitiateNativeSession[API v2 reference].
+
+== View the results
+
+With `--follow`, Kobiton CLI prints the result of each test when the session ends.
+
+With API v2, send a `GET` request to `/v2/sessions/<session-id>`:
+
+[source,shell]
+----
+curl -u <username>:<api-key> https://api.kobiton.com/v2/sessions/<session-id>
+----
+
+[cols="1,3",options="header"]
+|===
+| Field | Description
+
+| `state` | `COMPLETE` when the session finishes, or `TERMINATED` when it ends early.
+| `end_message` | The reason a session ended early, such as an `xcodebuild` error.
+| `test_report_url` | Download URL for the test report ZIP file.
+|===
+
+The test report ZIP file contains:
+
+* `junit-report.xml`: results in JUnit XML format.
+* `report.txt`: a summary with one `PASSED` or `FAILED` line per test, followed by the test's activity log.
+
+To download the test report in Kobiton Portal, open the session's *Session Overview* page and select *Test Report*.
