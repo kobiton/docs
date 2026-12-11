@@ -1,0 +1,9 @@
+// Source: KOB-56836
+
+== Network payload capture settings kept after reinstall or upgrade
+
+Reinstalling or upgrading the network payload capture package on a macOS host keeps the host's edited `config.yaml`, including `insecureGrpc`, port, and `ignore_hosts` settings. Previously, a reinstall or upgrade replaced `config.yaml` with the default settings.
+
+The macOS and Linux packages include the default configuration as `config.yaml.default`. If `config.yaml` is missing, installing the package creates it from `config.yaml.default`. An existing `config.yaml` is not changed on upgrade, so new default values appear only in `config.yaml.default`.
+
+// REVIEWER NOTE (KOB-56836): Confirm this note targets the audience that installs the network payload capture package and edits config.yaml. The published host setup page configures network payload capture through dc.ini only and does not mention this package or config.yaml.
