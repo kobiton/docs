@@ -193,6 +193,35 @@ Exit the current shell instance, and launch a new one to apply the changes.
 
 ====
 
+// Source: KOB-56620
+== Update notices
+
+When a newer Kobiton CLI version is available, the CLI displays an update notice once per day. The notice names the newer build and the command to install it.
+
+The notice is written to standard error (stderr), so command output and exit codes are unchanged. The check runs in the background, does not update the CLI automatically, and prints nothing when the machine is offline.
+
+// REVIEWER NOTE (KOB-56620): The ticket's deployment notes say the first command of the day can take up to 1.5 seconds longer on hosts without internet access, while the release notes say the check never slows a command. Confirm the behavior before stating whether commands are delayed.
+
+// REVIEWER NOTE (KOB-56620): The notice tells users to run an install command (`install.sh` on macOS and Linux, `install.ps1` on Windows). This page describes installing from the downloaded package only. Confirm whether the install command should be documented here before publication.
+
+=== Turn off update notices
+
+Set the `KOBITON_UPDATE_CHECK` environment variable to `0`.
+
+On macOS or Linux:
+
+[source,bash]
+export KOBITON_UPDATE_CHECK=0
+
+On Windows, in PowerShell:
+
+[source]
+$env:KOBITON_UPDATE_CHECK = "0"
+
+For example, turn off the check on Standalone hosts that should not contact `public.kobiton.download`.
+
+The check is off when the `CI` environment variable is set. To turn the check on in CI, set `KOBITON_UPDATE_CHECK` to `1`.
+
 == Next steps
 
 xref:use-the-cli.adoc[Start using] Kobiton CLI.
