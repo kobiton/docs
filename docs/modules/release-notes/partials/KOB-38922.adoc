@@ -1,0 +1,13 @@
+// Source: KOB-38922
+
+== Network payload capture on a separate host
+
+Network payload capture can run on a dedicated Mac or Linux host instead of the deviceConnect host. The capture proxy and its CA private key stay on the NPC host, and the deviceConnect host no longer runs a capture proxy.
+
+* Install NPC on a Mac with Apple Silicon or on an Ubuntu Linux host.
+* Point deviceConnect to the NPC host by updating `dc.ini`. Reinstalling deviceConnect isn't required.
+* The connection between deviceConnect and the NPC host uses TLS by default.
+
+See xref:devices:local-devices/network-payload-capture/set-up-a-separate-npc-host.adoc[].
+
+// REVIEWER NOTE (KOB-38922): Confirm availability before publishing, including the minimum deviceConnect version and where customers download the NPC package.
