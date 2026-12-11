@@ -1,0 +1,16 @@
+// Source: KOB-56549
+
+== HAR 1.2 compliance for network payload capture files
+
+HAR files downloaded from network payload capture sessions now conform to the HAR 1.2 specification. The files open in Chrome DevTools, Firefox, and Charles, and in strict HAR importers that previously rejected or misread them.
+
+If you process these files with your own tools, note the following format changes:
+
+* URL-encoded request bodies are recorded in `postData.text`. The `postData.params` field is no longer included.
+* Request bodies that are not text are recorded in `request._content` instead of `postData`.
+* Requests that fail without a response, such as refused, reset, or timed-out connections, now appear as entries with a status of `0` and an error description in `response._error`. HTTPS connections that fail before a request is sent are not recorded.
+* Failed requests are not counted in network response times.
+
+These changes apply to HAR files from new sessions only. Files from earlier sessions are not changed.
+
+// REVIEWER NOTE (KOB-56549): Confirm the deviceConnect version or deployment that delivers these changes. Sessions on earlier deviceConnect hosts receive a valid file wrapper but keep their previous entry format.
