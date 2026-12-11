@@ -68,8 +68,10 @@ For the `virtualUsb` filter on `listDevices`, the admin-only `listHostingMachine
 |===
 |Tool |Description
 
+// Source: KOB-55510
+// REVIEWER NOTE (KOB-55510): The ticket lists the trimmed session fields as ID, name, state, type, device, and timestamps. Confirm the field list in this row, including duration, against the released tool before publishing.
 |`listSessions`
-|List test sessions, filtered by state, device, platform, and date range. Returns session ID, state, device information, duration, and timestamps.
+|List test sessions, filtered by state, device, platform, and date range. Returns only session ID, state, device information, duration, and timestamps for each session, plus the paging fields `current_page`, `current_size`, and `total_items`.
 
 |`getSession`
 |Get session details, including commands, capabilities, and metadata. Returns a `scan_status` block that reports whether each validation scan has finished.
