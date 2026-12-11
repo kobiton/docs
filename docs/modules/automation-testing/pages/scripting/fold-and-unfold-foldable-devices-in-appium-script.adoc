@@ -1,0 +1,115 @@
+= Fold and unfold foldable devices in Appium scripts
+:navtitle: Fold and unfold foldable devices in Appium scripts
+
+// Source: KOB-56838 (Jira status Wait For Deployment; QA sign-off comment, 11 Dec 2026)
+// REVIEWER NOTE (Robot Ranch, KOB-56838): Confirm the minimum deviceConnect version for these commands before publishing.
+
+Fold and unfold iPhone Duo devices and Android foldable devices from a Xium automation session, without selecting *Fold device* or *Unfold device* in a manual session.
+
+== Supported commands
+
+[options="header"]
+|=======================
+|Command | Request | Returns | Devices
+| `mobile: getSimulatedHingeAngle` | Execute method, no arguments | The current hinge angle in degrees | iPhone Duo, physical and simulator
+| `mobile: setSimulatedHingeAngle` | Execute method with `angle` | `null` | iPhone Duo, physical and simulator
+| `setDevicePosture` | `POST /session/:sessionId/deviceposture` with `posture` | `null` | iPhone Duo and Android foldable devices
+| `clearDevicePosture` | `DELETE /session/:sessionId/deviceposture` | `null` | iPhone Duo and Android foldable devices
+|=======================
+
+The commands follow the Appium definitions:
+
+* https://github.com/appium/appium-xcuitest-driver/blob/master/docs/reference/execute-methods.md#mobile-getsimulatedhingeangle[mobile: getSimulatedHingeAngle] and https://github.com/appium/appium-xcuitest-driver/blob/master/docs/reference/execute-methods.md#mobile-setsimulatedhingeangle[mobile: setSimulatedHingeAngle] in the Appium XCUITest driver reference.
+* https://appium.io/docs/en/latest/reference/api/others/#device-posture-protocol[Device Posture Protocol] in the Appium reference, which implements the https://www.w3.org/TR/device-posture/#automation[WebDriver extension of the W3C Device Posture API].
+
+The commands are available in Xium automation sessions. In Basic Appium 2 sessions, the commands are passed to the Appium server unchanged, and the Appium server returns its own response.
+
+== Parameters
+
+[options="header"]
+|=======================
+|Command | Name | Required | Description
+| `mobile: setSimulatedHingeAngle` | `angle` | Yes | The hinge angle in degrees, from `0` (closed) to `180` (fully open). Fractions are accepted, such as `90.5`.
+| `setDevicePosture` | `posture` | Yes | `continuous` (unfolded) or `folded`. Values are case-sensitive.
+|=======================
+
+A missing or invalid value returns HTTP `400` with `error` set to `invalid argument` and the reason in `message`. The device does not change. For example:
+
+[source,json]
+----
+{"error":"invalid argument","message":"'angle' must be a number of degrees from 0 to 180."}
+----
+
+== Fold and unfold the device
+
+.Example (JavaScript)
+[source,javascript]
+----
+// Read the current hinge angle (iPhone Duo)
+const angle = await driver.executeScript("mobile: getSimulatedHingeAngle", []);
+
+// Close the hinge, then open it fully (iPhone Duo)
+await driver.executeScript("mobile: setSimulatedHingeAngle", [{ angle: 0 }]);
+await driver.executeScript("mobile: setSimulatedHingeAngle", [{ angle: 180 }]);
+----
+
+.Example (HTTP)
+[source,text]
+----
+POST /session/<session-id>/deviceposture
+{"posture": "folded"}
+
+POST /session/<session-id>/deviceposture
+{"posture": "continuous"}
+
+DELETE /session/<session-id>/deviceposture
+----
+
+Replace `<session-id>` with the ID of the Xium session.
+
+After a hinge or posture change, wait for the expected layout before finding elements:
+
+* `setDevicePosture` returns after the device switches to the new screen, which can take up to 8 seconds.
+* `mobile: setSimulatedHingeAngle` returns immediately. Wait for the window size to change before the next step.
+
+The commands do not change device orientation or Appium settings.
+
+== Command behavior
+
+=== Hinge angle
+
+`mobile: getSimulatedHingeAngle` reads the hinge sensor and does not change the hinge angle. If no valid reading arrives within 5 seconds, the command returns an error.
+
+* *Physical iPhone Duo*: The command returns the angle of the physical hinge, not the angle sent by `mobile: setSimulatedHingeAngle` or a posture command. The screen still folds and unfolds as requested.
+* *iPhone Duo simulator*: The command returns the simulated angle. Angles between `0` and `180` can read about 2 degrees lower than the angle set, for example `42.69` after setting `45`. The angles `0` and `180` read exactly.
+
+On a physical iPhone Duo, angles of `45` and `90.5` show the cover screen, and an angle of `135` shows the inner screen.
+
+// REVIEWER NOTE (Robot Ranch, KOB-56838): The panel-by-angle values above are QA observations on one physical iPhone Duo. Confirm whether to publish them or to describe the threshold instead.
+
+=== Posture
+
+`setDevicePosture` overrides the posture reported by the device hardware:
+
+* *iPhone Duo*: `folded` shows the cover screen, and `continuous` shows the inner screen.
+* *Android foldable devices*: `folded` switches to the outer screen, and `continuous` switches to the inner screen.
+
+`clearDevicePosture` returns posture control to the device hardware:
+
+* *Physical iPhone Duo and Android foldable devices*: The device returns to the posture of its physical hinge.
+* *iPhone Duo simulator*: The posture stays where it is.
+* *Devices that cannot fold*: The command returns `null`, so a script can call it during teardown on any device.
+
+=== Unsupported devices
+
+* On Android foldable devices, the hinge angle commands return an error that states an iOS foldable device is required. The posture does not change.
+* On devices that cannot fold, the hinge angle commands and `setDevicePosture` return an error with `unknown command` and a message that states a foldable device is required. The device stays as it was.
+
+== Limitations
+
+* In a mixed session, the fold control in the manual session does not follow a fold made by a script. After the script ends, the first selection of the control does not unfold the device. For mixed sessions, see xref:automation-testing:start-a-mixed-session.adoc[].
+* A new session on an iPhone Duo simulator always starts folded.
+* If a script leaves the device folded, select *Unfold device* in a manual session to unfold it. For other fold state behavior between sessions, see xref:manual-testing:foldable-devices.adoc[].
+
+// REVIEWER NOTE (Robot Ranch, KOB-56838): Source evidence conflicts on the physical iPhone Duo. The QA sign-off reports that a new session on a physical Duo starts in its physical posture, while the QA summary comment reports that a posture left by a session is kept into the next session (tracked in a separate open ticket). The physical Duo behavior is not stated here until confirmed.
+// REVIEWER NOTE (Robot Ranch, KOB-56838): Ticket evidence covers the Galaxy Z Fold. Other Android foldable models were not tested on this build.
