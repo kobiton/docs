@@ -1,0 +1,7 @@
+// Source: KOB-56640
+
+=== iPhone Duo
+
+* Fixed an issue where an Appium element lookup on an iPhone Duo returned "no such element" for an element on the screen when the lookup ran right after the device was folded or unfolded. Scripts no longer need a wait or retry after each fold or unfold to find a visible element.
+
+// REVIEWER NOTE (KOB-56640): The Jira release-note text says native element searches now wait up to 15 seconds instead of 5 seconds on every device, so a lookup of an absent element takes longer to fail. QA measured absent-element lookups on single-screen iPhones failing in about 0.4 to 1.1 seconds after the fix. Confirm with engineering whether customers can see a longer failure time, and on which devices, before adding it here.
