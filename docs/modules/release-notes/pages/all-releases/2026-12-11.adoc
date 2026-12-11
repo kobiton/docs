@@ -15,6 +15,8 @@ Cloud release notes are typically published weekly and summarize changes since t
 
 Re-sign modes let organizations control whether individual iOS apps retain their original signatures or are re-signed during installation. This helps preserve app-specific entitlements, such as those required for Apple Pay.
 
+The *Default re-sign mode for iOS apps* setting in *Other Settings* replaces the *App signing using Kobiton Certificate (iOS)* checkbox. Existing organizations retain their current signing behavior.
+
 For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[iOS app signing].
 
 // REVIEWER NOTE (KOB-55949): For the REST install API, a failed install now returns HTTP 500 with the final error message and a new `errorType` key after the retry finishes. Confirm whether this belongs in this entry or in the API docs.
@@ -68,21 +70,6 @@ For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#_file_links[File links].
 
 // REVIEWER NOTE (KOB-55510): The ticket does not name the fields of the consistent list response structure. Confirm them before publishing, and check that the validation list paging fields (`items`, `page`, `total_pages`, `total_items`) in the MCP tools reference still match.
 
-== Review section — entries not yet Released
-
-// Source: KOB-56290 from PR #1099
-// https://github.com/kobiton/docs/pull/1099
-// Source: KOB-56291 from PR #1098
-// https://github.com/kobiton/docs/pull/1098
-// Source: KOB-56288 from PR #1094
-// https://github.com/kobiton/docs/pull/1094
-
-== Webhook improvements
-
-Webhooks support session crash notifications, team-based device scope, and signed requests for verifying webhook authenticity.
-
-For details, see xref:integrations:create-and-manage-webhooks.adoc[Create and manage webhooks].
-
 // Source: KOB-56006 from PR #1093
 // https://github.com/kobiton/docs/pull/1093
 
@@ -96,8 +83,6 @@ If recovery fails, the device reports an error and goes offline instead of showi
 // https://github.com/kobiton/docs/pull/1073
 // Source: KOB-56620 from PR #1086
 // https://github.com/kobiton/docs/pull/1086
-// Source: KOB-56934 from PR #1065
-// https://github.com/kobiton/docs/pull/1065
 
 == Kobiton CLI and virtualUSB improvements
 
@@ -114,32 +99,6 @@ Kobiton CLI and virtualUSB CLI (`vusb`) now tell you when a newer build is publi
 * Set `KOBITON_UPDATE_CHECK=0` to turn off the check.
 
 For details, see xref:kobiton-cli:set-up-cli.adoc#_update_notices[Update notices for the Kobiton CLI] and xref:debugging:virtualusb-cli-commands.adoc#_update_notices[Update notices for virtualUSB].
-
-=== Saved credentials profiles
-
-Kobiton CLI and virtualUSB CLI (`vusb`) can sign in with the credentials profile that `/automate:setup` from the Kobiton AI plugin saves in `~/.kobiton/.credentials`. After a profile is saved, environment variables and credential flags are not required.
-
-For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_login[vusb login].
-
-// Source: KOB-57105 from PR #1089
-// https://github.com/kobiton/docs/pull/1089
-
-== Improved error messages for session search limits
-
-Session search API requests for results beyond the 500,000-result limit return HTTP `400`, with guidance to narrow the search using date ranges or filters.
-
-This applies to the following endpoints:
-
-* `GET /v1/sessions/es`
-* `POST /v2/sessions/es/_search`
-* `POST /v2/sessions/es/search`
-
-// Source: KOB-54695 from PR #1088
-// https://github.com/kobiton/docs/pull/1088
-
-== Improved session reliability
-
-Sessions on healthy devices no longer end with `DEVICE-500` ("Unsync detected") under heavy load or at session start.
 
 // Source: KOB-56719 from PR #1087
 // https://github.com/kobiton/docs/pull/1087
@@ -181,13 +140,6 @@ deviceConnect maintains consistent memory usage across hundreds of manual and au
 Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) now works in sessions that set `kobiton:runtime` to `appium`, `appium2`, or `appium3`.
 
 // REVIEWER NOTE (KOB-54263): The fix requires a new deviceConnect build that bundles the Appium images plugin. Confirm the deviceConnect version Standalone customers need before publishing this entry.
-
-// Source: KOB-55479 from PR #1058
-// https://github.com/kobiton/docs/pull/1058
-
-== More accurate Lightning Mode Diagnostics results
-
-- When Lightning mode connects quickly over a direct network path, the *Lightning Mode Diagnostics* panel now reports the STUN and TURN checks as inconclusive, with a note that a connection path already worked. A server error still fails the check.
 
 == Component versions
 
