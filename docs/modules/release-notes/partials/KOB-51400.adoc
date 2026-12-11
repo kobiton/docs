@@ -1,0 +1,11 @@
+// Source: KOB-51400
+
+== Devices stay online in network payload capture sessions on Apple Silicon hosts
+
+Devices hosted on an Apple Silicon Mac running macOS 26 now keep their internet connection in sessions that use network payload capture (NPC), and network traffic is captured for the session. Previously, the device lost internet access when the session started, which prevented testing.
+
+* Applies to iOS and Android devices.
+* Applies to both iOS setup options for NPC.
+
+// REVIEWER NOTE (KOB-51400): Confirm the deviceConnect release that includes this fix. The fix was verified on a pre-release build, so the release label is not yet known.
+// REVIEWER NOTE (KOB-51400): The host setup page (devices:local-devices/network-payload-capture/configure-the-host-machine.adoc) still tells Apple Silicon hosts to install Rosetta. Confirm whether that step is still needed once this release is installed, and whether host setup changes with the new NPC package.
