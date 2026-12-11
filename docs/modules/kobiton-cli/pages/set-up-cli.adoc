@@ -174,6 +174,65 @@ If the device list is returned without any error, then the CLI is set up and rea
 
 If there is any error, follow the xref:use-the-cli.adoc#_troubleshooting[troubleshooting guide,window=read-later] to resolve the issue.
 
+// Source: KOB-56934
+[#_use_a_saved_credentials_profile]
+== Use a saved credentials profile
+
+If `/automate:setup` from the xref:ai:mcp/ai-plugin-mcp-ref.adoc#setup-credentials[Kobiton AI plugin,window=read-later] has saved a credentials profile, the CLI signs in with that profile. Environment variables and credential flags are not required.
+
+The profile is read from the following file:
+
+* macOS and Linux: `~/.kobiton/.credentials`
+* Windows: `%USERPROFILE%\.kobiton\.credentials`
+
+The CLI reads this file but does not change it. The API key does not appear in command output, error messages, or logs.
+
+=== Credential order
+
+The CLI uses the first credentials it finds, in this order:
+
+. `KOBITON_USER` and `KOBITON_API_KEY`, when both are set. Existing scripts and CI pipelines that set both variables work as before.
+. The saved profile. If only one of the two variables is set, that variable is ignored and the profile is used.
+
+The Portal URL is taken from the first of the following that is available:
+
+. The `--portal` option.
+. The `KOBITON_PORTAL` environment variable.
+. The portal saved in the profile.
+
+=== Select a profile
+
+The CLI uses the profile named `default`. To use a different saved profile, set `KOBITON_PROFILE` to the profile name.
+
+[tabs]
+====
+
+macOS or Linux::
++
+--
+[source,bash]
+export KOBITON_PROFILE=<profile-name>
+--
+
+Windows - PowerShell::
++
+--
+[source]
+$env:KOBITON_PROFILE = "<profile-name>"
+--
+
+Windows - Command Prompt::
++
+--
+[source,bash]
+set KOBITON_PROFILE=<profile-name>
+--
+====
+
+Replace `<profile-name>` with the name of the saved profile.
+
+If the credentials file is missing, the profile is not found, or the profile is missing a value, the command prints a one-line error and exits with code `1`.
+
 == Add environment variables to shell initialization script (optional)
 
 [tabs]

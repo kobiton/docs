@@ -89,6 +89,27 @@ For the `--apibaseurl` value, see xref:set-up-virtualusb.adoc#_launch_vusb_and_l
 [NOTE]
 Using flags will expose your credentials in the terminal. *Do not use this method while sharing your screen or around others*.
 
+// Source: KOB-56934
+=== Sign in with saved credentials
+
+When `--apikey` is not passed, `vusb login` signs in without asking for credentials if either of the following is available:
+
+* The `KOBITON_USER` and `KOBITON_API_KEY` environment variables, both set.
+* A credentials profile saved by `/automate:setup` from the xref:ai:mcp/ai-plugin-mcp-ref.adoc#setup-credentials[Kobiton AI plugin,window=read-later], in `~/.kobiton/.credentials` on macOS and Linux or `%USERPROFILE%\.kobiton\.credentials` on Windows.
+
+`vusb login` uses the profile named `default`. To use a different saved profile, set `KOBITON_PROFILE` to the profile name before you run `vusb login`.
+
+Flags that you pass take precedence:
+
+* `vusb login --username <username> --apikey <api-key>` signs in with the values you pass.
+* `vusb login --username <username>` signs in with that username and the API key from the saved profile.
+
+When `--apibaseurl` is not passed, the API base URL is taken from `KOBITON_PORTAL`, then from the portal saved in the profile, and then from the URL used at the last sign-in.
+
+If no saved credentials are found, `vusb login` asks for your credentials when it runs in an interactive terminal. Otherwise, it prints a one-line error and exits with code `1`.
+
+The API key does not appear in command output, error messages, or logs.
+
 
 == `logout`
 
