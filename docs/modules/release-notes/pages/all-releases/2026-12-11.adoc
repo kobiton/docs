@@ -13,19 +13,11 @@ Cloud release notes are typically published weekly and summarize changes since t
 
 == Re-sign modes for iOS apps
 
-iOS app re-signing is now controlled by re-sign modes. Each iOS app has its own mode, so an app that depends on its own entitlements, such as Apple Pay, can keep its original signature while other apps are still re-signed.
-
-* *Auto*: The app installs with its original signature when its provisioning profile covers the session device, and is re-signed when it doesn't. If the device rejects the original signature, the app is re-signed and installed once more.
-* *Always re-sign*: The app is re-signed on every install.
-* *Never re-sign*: The app keeps its original signature. The install is blocked when the profile doesn't cover the session device.
-
-Set an app's mode from the shield icon on its card in *Apps*, or leave it on *Org default*. Org Admins, the user who first uploaded the app, and users with permission to view all applications can change an app's mode.
-
-*Default re-sign mode for iOS apps* in *Other Settings* replaces the *App signing using Kobiton Certificate (iOS)* checkbox. Org Admins and users with permission to modify organization settings can change it. Existing organizations keep their current behavior: re-signing on becomes *Always re-sign*, and re-signing off becomes *Never re-sign*. New organizations use *Auto*.
-
-*Install Apps* shows how each iOS app version will be signed before you install it. After the install, the install message and the *Signing* column of *Apps Installed* in session details show how the app was signed. Kobiton API v2 session responses include the signing outcome of each installed app.
+Re-sign modes let organizations control whether individual iOS apps retain their original signatures or are re-signed during installation. This helps preserve app-specific entitlements, such as those required for Apple Pay.
 
 For details, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[iOS app signing].
+
+// REVIEWER NOTE (KOB-55949): For the REST install API, a failed install now returns HTTP 500 with the final error message and a new `errorType` key after the retry finishes. Confirm whether this belongs in this entry or in the API docs.
 
 // Source: KOB-55754 from PR #1092
 // https://github.com/kobiton/docs/pull/1092
