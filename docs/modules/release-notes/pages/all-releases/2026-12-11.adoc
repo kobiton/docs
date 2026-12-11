@@ -17,26 +17,30 @@ Android 18 Beta 1 devices are supported for manual and automated testing.
 
 Passcode management and device cleanup are not supported on Android 18 Beta 1. Espresso tests require Espresso 3.7.0 or later.
 
-== Network Payload Capture
+== Network Payload Capture enhancements
 
-Network Payload Capture (NPC) introduces new options for capturing network traffic and managing capture profiles in Kobiton Portal.
+This release updates Network Payload Capture with new capture options, a consolidated profile interface, and changes to HAR exports.
 
-=== Independent deployment
+=== Network capture options and profiles
 
-NPC runs as a separate component from deviceConnect. It can be installed on the same host or a separate server, and one NPC instance can support multiple deviceConnect hosts.
+Two options appear alongside saved profiles when launching a session:
 
-=== Network capture in Portal
+* *All requests:* Capture traffic without creating a saved profile or specifying domains.
+* *Custom:* Specify domains or capture patterns for an individual session without saving a profile.
 
-The updated *Network Capture* interface simplifies profile management and provides two additional capture options:
+Saved profiles remain available for repeatable capture. The updated *Network Capture Profiles* interface consolidates filtering controls into a single *Capture Filter* field, which accepts domains, wildcards, and URL paths.
 
-* *All requests:* Capture network traffic without creating a saved profile.
-* *Custom:* Specify domains to capture when launching a session, without saving a profile.
+=== HAR exports
 
-Network Payload Capture is available for Private devices, including devices in Hybrid deployments. It is not supported on shared Public Cloud devices.
+Downloaded HAR files include the session ID in the filename, use HAR 1.2 format, and record the capture filters in the log comment. A session that requested capture produces a HAR even when no traffic was recorded.
 
-=== deviceConnect requirements
+=== Deployment and availability
 
-Hybrid customers can continue using existing network capture profiles without upgrading deviceConnect. The new *All requests* and *Custom* capture options require the deviceConnect version listed in *Component versions*.
+Network Payload Capture runs as a service independent of deviceConnect. A single instance can serve multiple deviceConnect hosts. The feature is available on dedicated Private and Hybrid devices, and is not available on shared Public Cloud devices.
+
+Existing saved profiles that list exact domains continue to work on older deviceConnect hosts. The *All requests* option and wildcard and URL-path filters require deviceConnect 2612.10 or later. Contact Kobiton for the appropriate deviceConnect build and setup guidance.
+
+=== Known limitations
 
 Network Payload Capture is not supported in sessions launched through Kobiton CLI.
 
@@ -167,5 +171,5 @@ Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy
 
 == Component versions
 
-* Portal 2612.11
-* deviceConnect 2612.11
+* Portal 2612.10
+* deviceConnect 2612.10
