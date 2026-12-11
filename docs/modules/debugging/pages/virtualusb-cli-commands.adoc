@@ -13,43 +13,18 @@ You'll need to complete the following:
 
 * Ask an organization admin to xref:device-lab-management:deviceConnect/enable-virtualusb-for-host-machines.adoc[enable virtualUSB on the device's host machine,window=read-later] (private or local devices only).
 
-== Locate virtualUSB CLI
+== Open a terminal
 
-Navigate to the installation directory of virtualUSB.
+Open a terminal *with administrative privileges* on Windows, or a terminal on macOS or Linux.
 
-Open a terminal *with administrative privileges* on Windows, or a terminal on macOS and enter the following command:
+The virtualUSB installer adds `vusb` to your `PATH`, so `vusb` runs from any directory. To confirm, run:
 
-[tabs]
-====
-
-MacOS::
-+
---
-[source,bash]
-cd /Applications/virtualUSB.app/Contents/macOS
---
-
-Windows::
-+
---
 [source,shell]
-cd "C:\Program Files\virtualUSB"
+----
+vusb --version
+----
 
---
-
-Linux::
-+
---
-Skip this step. The installer adds `vusb` to the system `PATH`, so `vusb` runs from any directory.
---
-
-====
-
-[NOTE]
-* On macOS and Windows, *all subsequent commands* assume that the current location is the virtualUSB CLI folder.
-
-* Replace `vusb` with `./vusb` for MacOS for the subsequent commands.
-
+If the terminal reports that `vusb` isn't found, see xref:debugging:add-virtualusb-to-your-path.adoc[].
 
 == `help`
 

@@ -1,39 +1,62 @@
-= Add virtualUSB to your PATH
-:navtitle: Add virtualUSB to your PATH
+= Run virtualUSB commands from any directory
+:navtitle: Run virtualUSB commands from any directory
+
+The virtualUSB installer adds the `vusb` command to your `PATH`, so you can run xref:debugging:virtualusb-cli-commands.adoc[virtualUSB commands] from any directory. You don't need to change your `PATH` yourself.
+
+== What the installer does
+
+[tabs]
+======
+macOS::
++
+--
+The installer adds a link at `/usr/local/bin/vusb` to the `vusb` command inside `/Applications/virtualUSB.app`. macOS includes `/usr/local/bin` in the default `PATH`.
+--
+
+Windows::
++
+--
+The installer adds its install folder, `C:\Program Files\virtualUSB` by default, to the system `PATH`. Terminal windows that were already open keep their old `PATH`, so open a new one after you install.
 
 [WARNING]
-Adding virtualUSB CLI commands to your `$PATH` is no longer recommended until further notice.
+Install virtualUSB to the default folder. The installer adds the install folder to the `PATH` of every user on the computer, and other users might be able to change the files in a folder outside `C:\Program Files`.
+--
 
-// Learn how to add virtualUSB to your PATH so you can run xref:debugging:virtualusb-cli-commands.adoc[virtualUSB commands] in the terminal to debug your devices.
-//
-// == Add virtualUSB to your PATH
-//
-// In the terminal, enter the following command to add virtualUSB to your system PATH:
-//
-// [tabs]
-// ======
-// macOS::
-// +
-// --
-// [source,shell]
-// ----
-// echo 'export PATH=/Applications/virtualUSB.app/Contents/Resources:$PATH' >> ~/.zshrc
-// ----
-// --
-//
-// Windows::
-// +
-// --
-// [source,shell]
-// ----
-// setx PATH "%PATH%;C:\${pathToProgramFiles}\Program Files\virtualUSB"
-// ----
-// --
-// ======
-//
-// Then, verify your changes:
-//
-// [source,shell]
-// ----
-// vusb --version
-// ----
+Linux::
++
+--
+The `kobiton-vusb` package adds a link at `/usr/local/bin/vusb`.
+--
+======
+
+== Check that vusb is on your PATH
+
+Open a new terminal window and run:
+
+[source,shell]
+----
+vusb --version
+----
+
+If the terminal reports that `vusb` isn't found, xref:debugging:set-up-virtualusb.adoc[install the latest virtualUSB]. Earlier versions of the macOS and Windows installers don't add `vusb` to your `PATH`. Until you update, run `vusb` by its full path:
+
+[tabs]
+======
+macOS::
++
+--
+[source,shell]
+----
+/Applications/virtualUSB.app/Contents/MacOS/vusb --version
+----
+--
+
+Windows::
++
+--
+[source,shell]
+----
+"C:\Program Files\virtualUSB\vusb.exe" --version
+----
+--
+======
