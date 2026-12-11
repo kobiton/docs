@@ -1,0 +1,66 @@
+= Test on iOS Simulators
+:navtitle: Test on iOS Simulators
+
+// Source: KOB-55343
+
+iOS Simulators are virtual iPhone and iPad devices that run on your organization's deviceConnect Mac host. Simulators are used through virtual device slots, so you can test iOS apps without adding physical devices.
+
+== Availability
+
+iOS Simulators are available to Enterprise customers.
+
+// REVIEWER NOTE (KOB-55343): Source states "Enterprise at launch." Confirm the final availability wording and which deployment types (Cloud, Hybrid, Standalone) support iOS Simulators.
+
+== Set up iOS Simulators
+
+Your admin turns on simulator support for a deviceConnect host and boots a simulator. When a simulator is ready, it appears as *Online* under *Virtual Devices* in Kobiton Portal.
+
+If no iOS Simulators appear under *Virtual Devices*, contact your admin.
+
+// REVIEWER NOTE (KOB-55343): The steps to turn on simulator support for a deviceConnect host and boot a simulator are not in the source evidence. Host configuration belongs in the admin docs. Add a link to the admin procedure when it is available, and confirm the *Virtual Devices* label in the final UI.
+
+== Simulator builds
+
+iOS Simulators run simulator builds only. A simulator build is a `.app` bundle. The device build (`.ipa`) that you install on physical iOS devices does not run on a simulator.
+
+=== Create a simulator build
+
+Create a simulator build of your app in Xcode.
+
+// REVIEWER NOTE (KOB-55343): Placeholder. The source evidence requires steps for producing a simulator build from Xcode but does not provide them. Add the confirmed procedure, including where to find the `.app` output and whether it must be compressed to a `.zip` archive before upload.
+
+== Upload a simulator build
+
+Upload the `.app` to your app repository the same way as other apps. For steps, see xref:apps:manage-apps.adoc#_upload_an_app[Upload an app].
+
+In the app repository, `.app` apps show the Apple logo, the same as `.ipa` apps.
+
+== Start a manual session on an iOS Simulator
+
+. Start a session on an iOS Simulator. For steps, see xref:manual-testing:start-a-virtual-session.adoc[].
+. In the session, select *Install Apps*.
+. Choose your simulator build from the app repository, then install it.
+
+On an iOS Simulator, the app repository list in *Install Apps* shows only `.app` apps. On physical iOS devices, `.app` apps are hidden from that list.
+
+// REVIEWER NOTE (KOB-55343): The existing iOS build types section in install-an-app.adoc states that physical iOS devices accept `.app` files built for physical devices through *Upload File* and *Install From URL*. Confirm that hiding `.app` apps on physical iOS devices applies only to the app repository list, and that the two statements are consistent.
+
+== Run Appium tests on iOS Simulators
+
+Use XCUITest capabilities to target an iOS Simulator in an Appium test. When the `app` capability points to an app in the app repository, each iOS device receives a build of its own type. For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_app_ios_build_types[iOS build types].
+
+// REVIEWER NOTE (KOB-55343): Placeholder. The source evidence requires sample XCUITest capabilities for targeting a simulator but does not provide them. Add a confirmed capability example.
+
+== Limitations
+
+The following are not supported on iOS Simulators:
+
+* Live video streaming
+* Web and webview testing, including Safari
+* Device hardware information
+* Profiles
+* Wi-Fi capture
+* Pairing
+* Screen rotation
+
+// REVIEWER NOTE (KOB-55343): Confirm that this list matches what ships before publishing, and replace or add screenshots that reflect the final UI.
