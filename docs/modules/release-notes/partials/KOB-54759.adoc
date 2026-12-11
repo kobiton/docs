@@ -1,0 +1,7 @@
+// Source: KOB-54759
+
+== Network payload capture with a loopback proxy host
+
+When `DeviceNetworkCapture.NetworkCaptureProxyHost` in `dc.ini` is set to a loopback address such as `127.0.0.1` or `localhost`, network payload capture does not start and the device keeps its internet connection. Previously, the session started and capture appeared to succeed, but the device lost internet access until the session ended.
+
+Set `NetworkCaptureProxyHost` to an IP address of the deviceConnect host that the devices can reach. For details, see xref:devices:local-devices/network-payload-capture/configure-the-host-machine.adoc[Configure the Mac mini host for network payload capture].
