@@ -17,6 +17,25 @@ image:manual-testing:install-apps-closeup.png[width=750, alt="A close-up of the 
 [NOTE]
 Depending on your xref:devices:local-devices/cleanup-policy/manage-device-cleanup-policies.adoc[cleanup policy], your app may automatically uninstall after the session.
 
+// Source: KOB-55626
+[#_harmonyos_apps]
+== HarmonyOS apps
+
+On HarmonyOS devices, *Install Apps* accepts `.hap` files only. Install a `.hap` from your app repository, with *Upload File*, or with *Install From URL*.
+
+* An app without a main ability installs successfully but doesn't open after the install.
+* App instrumentation isn't available on devices running HarmonyOS 5 or later.
+
+// REVIEWER NOTE (KOB-55626): Confirm the message shown when the device refuses a .hap that isn't signed for it, and whether customers need guidance on signing a .hap for a specific device.
+
+[#_harmonyos_app_repository_version]
+=== App repository version
+
+An installed HarmonyOS app shows the app repository version it was installed from. The app is matched by its bundle name and version name:
+
+* If more than one version in your app repository has the same version name, the newest version is shown.
+* If no version in your app repository has that version name, no app repository version is shown.
+
 // Source: KOB-55544
 [#_ios_build_types]
 == iOS build types
