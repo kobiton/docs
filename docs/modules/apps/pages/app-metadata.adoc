@@ -46,6 +46,20 @@ The earliest operating system (OS) version compatible with your app, such as `iO
 
 The unique identifier Google uses to identify your app, such as `com.android.kobiton.appname`.For iOS, see xref:_bundle_id[].
 
+[#_harmonyos_details]
+== HarmonyOS app details
+
+// Source: KOB-55625
+
+HarmonyOS apps show the following details:
+
+* Bundle name, such as `com.kobiton.appname`.
+* Version.
+* Minimum API level.
+* Supported device types, such as Phone, Tablet, or PC/2in1.
+
+// REVIEWER NOTE (KOB-55625): Confirm the exact field labels shown for the HarmonyOS bundle name, version, minimum API level, and device types, and add them in bold.
+
 == Supported CPU architectures
 
 The different mobile CPUs compatible with your app, such as `arm 64` or `x86`.
@@ -68,9 +82,9 @@ Kobiton does not include source branch or commit information as app metadata. To
 
 // Source: KOB-55843
 
-For iOS apps, the version details include a *Signing* section that shows what the app's provisioning profile covers. Android apps do not show this section.
+For iOS and HarmonyOS apps, the version details include a *Signing* section that shows what the app's signing profile covers. Android apps do not show this section. For HarmonyOS apps, see xref:_harmonyos_signing[].
 
-The *Signing* section includes:
+For iOS apps, the *Signing* section includes:
 
 * *Profile type*: The type of provisioning profile the app is signed with, such as Ad Hoc, Development, or Enterprise.
 * *Devices covered*: For Ad Hoc and Development profiles, how many of your lab's iOS devices are included in the profile, such as `7 of 24 in your lab`. For Enterprise profiles, this shows `All devices`.
@@ -83,3 +97,24 @@ Versions uploaded before signing analysis was available show `Not analyzed yet` 
 // REVIEWER NOTE (KOB-55950): Confirm that the *Signing* section shows the saved result after that first install, and what it shows when the provisioning profile cannot be read.
 
 For details on how provisioning profiles and entitlements affect installs, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
+
+[#_harmonyos_signing]
+=== HarmonyOS signing
+
+// Source: KOB-55625
+
+For HarmonyOS apps, the *Signing* section includes:
+
+* *Profile type*: `Debug` or `Release`.
+* *Devices covered*: For Debug profiles, how many of your lab's HarmonyOS devices are included in the profile, such as `7 of 24 in your lab`.
+* *Profile expires*: The date the signing profile expires. An expired profile is shown in red.
+* *Entitlements*: The permissions the signing profile grants. When the profile grants more than three permissions, the first three are shown followed by the number of remaining permissions, such as `+2 more`.
+* *Extensions*: The name and type of each extension ability in the app, such as `form` or `vpn`. This row is shown only when the app has extension abilities.
+
+For an unsigned HarmonyOS app, the *Signing* section shows `This app is not signed`.
+
+HarmonyOS app cards do not show a re-sign pill, and iOS re-sign settings do not apply to HarmonyOS apps.
+
+// REVIEWER NOTE (KOB-55625): Confirm what *Devices covered* shows for a Release profile. The source ticket leaves this text undecided.
+
+// REVIEWER NOTE (KOB-55625): The *Devices covered* count depends on a related device change (KOB-57184). Confirm that change ships in the same release before publishing the count.
