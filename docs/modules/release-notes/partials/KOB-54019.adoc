@@ -1,0 +1,8 @@
+// Source: KOB-54019
+== Devices no longer stay "in use" after a session ends
+
+A device no longer stays blocked with a "device is currently in use by another user" message after the previous session ends without a clean disconnect. Previously, the device could show as *Online* and available in Kobiton Portal, but launching a session failed. Restarting deviceConnect services did not release the device.
+
+The device is released about two minutes after the previous session ends, and a new session can then be launched. This applies to manual sessions, Kobiton CLI sessions, Appium automation sessions, and virtualUSB connections. Devices in active sessions remain protected, and the same user can still rejoin their own session.
+
+// REVIEWER NOTE (KOB-54019): The ticket confirms deployment to US Production (Cloud) and states that Cloud and Standalone run the same code. Confirm which Standalone release includes this fix before publishing in Standalone release notes.
