@@ -21,7 +21,7 @@ Select *Add New Profile*.
 
 Enter a *Profile Name* and an optional description.
 
-The profile name can contain only letters, numbers, hyphens (-), and underscores (_), with no spaces. Each profile name must be unique, and the name is saved in lowercase.
+The profile name can contain only letters, numbers, hyphens (-), and underscores (_), with no spaces. Profile names must be unique within your organization and are matched case-insensitively, so `HTTPS-Requests` and `https-requests` count as the same name. Names are saved in lowercase.
 
 image:devices:network-payload-create-configuration-name.png[width="1000",alt="Input name and description for new configuration"]
 
@@ -42,6 +42,8 @@ In *Capture Filter*, enter the hosts and patterns to capture. Separate multiple 
 |===
 
 Hosts keep the letter case you enter. An entry that is already in the list isn't added again. The comparison is case-sensitive, so `Kobiton.com` and `kobiton.com` are separate entries.
+
+Entries are accepted without validation. A malformed entry like `https://example.com` or `example.com:443` is saved but captures nothing. Verify capture with a short session before relying on a new profile.
 
 You don't select content types. The profile captures the traffic that matches its capture filter.
 
