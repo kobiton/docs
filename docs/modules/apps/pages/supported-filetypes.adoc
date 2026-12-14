@@ -37,3 +37,27 @@ A standard package containing your app and related resources.
 === `.aab`
 
 An Android App Bundle (AAB) containing your app and related resources that defers `.apk` generation and signing to Google.
+
+== HarmonyOS
+
+// Source: KOB-54970
+
+Upload HarmonyOS apps with the xref:kobiton-cli:cli-commands.adoc#_app_upload[`kobiton app upload`] command in Kobiton CLI. The bundle ID, version, app name, and icon are read from the package.
+
+If the file is not a valid HarmonyOS package, the upload completes but parsing fails with the status `FAILURE_PARSING`.
+
+// REVIEWER NOTE (KOB-54970): Source evidence covers upload through Kobiton CLI only. Confirm whether HarmonyOS packages can also be uploaded from the Apps page in Kobiton Portal, and whether HarmonyOS app support is publicly available, before publishing.
+
+// REVIEWER NOTE (KOB-54970): The File size section above lists Android and iOS apps only. Confirm whether the 4GB limit also applies to HarmonyOS packages.
+
+=== `.hap`
+
+A HarmonyOS app package containing your app and related resources.
+
+// REVIEWER NOTE (KOB-54970): Testing used signed `.hap` files. Confirm whether unsigned `.hap` files are accepted.
+
+=== `.app`
+
+A HarmonyOS app pack. This is a different format from the iOS `.app` bundle.
+
+// REVIEWER NOTE (KOB-54970): Testing covered a single-module app pack. Confirm whether multi-module app packs are supported.
