@@ -1,53 +1,43 @@
 = Configure an Android device for network payload capture
 :navtitle: Configure an Android device
 
-Learn how to configure an Android device for network payload capture (NPC).
-
-[NOTE]
-You'll need to configure each Android device you want to use for network payload capture.
+Configure each Android device that uses network payload capture (NPC).
 
 [#_before_you_start]
-== Before you begin
+== Requirements
 
-You'll need to:
-
-* Confirm your system administrator has configured your host machine for network payload capture.
-* Open the network payload capture certificate xref:attachment$kobiton-network-payload-capture-certificate-1.3.crt[download link] from the Android device's browser and save it onto the device.
+* A system administrator has configured the host machine for network payload capture.
+* The network payload capture certificate is saved on the Android device. Open the xref:attachment$kobiton-network-payload-capture-certificate-1.3.crt[certificate download link] from the device browser and save the file to the device.
 
 [NOTE]
 ====
-You can also save the certificate to the Mac mini host machine, then use https://www.android.com/filetransfer/[Android File Transfer] to https://support.google.com/android/answer/9064445?hl=en#zippy=%2Cmac-computer[transfer files] from MacOS to Android devices. Devices need to be plugged directly into the Mac mini for Android File Transfer to recognize them. Ensure the USB settings are *not* set to _no file transfer_.
+If the device browser cannot reach the certificate download link, save the certificate to the Mac mini host and transfer it with https://www.android.com/filetransfer/[Android File Transfer]. Connect the device directly to the Mac mini with a USB cable and set the USB mode to allow file transfer.
 ====
 
-== Install certificate
-Network traffic from the device is captured through a proxy server installed on the Mac mini host machine. For HTTPS connection, the device must be set up to trust a CA certificate issued by the proxy server.
+== Install the certificate
+
+Network traffic from the device is captured through a proxy server on the Mac mini host. Each device must trust a CA certificate issued by the proxy server to capture HTTPS traffic.
 
 === Android 9 and 10
 
-On the Android device, open a file explorer app, then navigate to the certificate file and open it.
+Open a file explorer app on the device. Navigate to the certificate file and open it.
 
-For organizations with device passcode enabled, input the device passcode, then enter a name for the certificate and select *OK*. The certificate is then installed.
-
-For organizations without device passcode, enter a name for the certificate and select *OK*.
-
-You'll be asked to create a passcode for the device.
-
-Follow the on-screen instructions to set up a PIN or password. The certificate is installed when the passcode setup completed.
+* If the device has a passcode, enter the passcode, enter a name for the certificate, then select *OK*. The certificate installs.
+* If the device has no passcode, enter a name for the certificate and select *OK*. The device prompts for a new passcode. Follow the on-screen instructions to set a PIN or password. The certificate installs after passcode setup completes.
 
 [IMPORTANT]
 ====
-If your organization does not use any passcode mode, remove the passcode on the device.
+If the organization does not use passcodes, remove the passcode from the device after the certificate installs.
 ====
 
 === Android 11 or later
 
-On the Android device, open *Settings*, *Biometrics and security*, *Other security settings*. Select *Install from the device storage*, then *CA certificate*.
+Open *Settings > Biometrics and security > Other security settings* on the device. Select *Install from the device storage*, then *CA certificate*.
 
-Choose *Install anyway*, then select the certificate. Select *Done* to install.
+Select *Install anyway*, select the certificate, then select *Done* to install.
 
 The device is now ready for network payload capture.
 
-
 == Next steps
 
-xref:local-devices/network-payload-capture/create-a-configuration.adoc[], launch a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation] session with NPC enabled, then xref:session-explorer:analytics/review-network-payload-data.adoc[review the network payload data].
+xref:local-devices/network-payload-capture/create-a-configuration.adoc[]. Launch a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation] session with NPC enabled, then xref:session-explorer:analytics/review-network-payload-data.adoc[review network payload data].

@@ -1,57 +1,49 @@
-At the start of a network payload capture (NPC)–enabled session, the system sets a custom HTTP proxy on the device. This proxy is not cleared if:
+At the start of a network payload capture (NPC)–enabled session, the system sets a custom HTTP proxy on the device. The proxy is not cleared at session end if:
 
-* the _No Cleanup_ policy is the default organization or team Cleanup Policy,
-* or the Mac mini host has Cleanup disabled in the `dc.ini` configuration file (`HealthService.EnableCleanup=false`).
+* The default organization or team Cleanup Policy is _No Cleanup_.
+* Cleanup is turned off on the Mac mini host.
 
-If the NPC proxy is configured incorrectly or the proxy is turned off, the device will lose internet connectivity. NPC proxy configurations also block updates from Apple and Google servers and prevent provisioning profile verification from Apple servers due to certificate pinning.
+A device with an incorrectly configured NPC proxy or a proxy that is turned off loses internet connectivity. NPC proxy configurations also block updates from Apple and Google servers and prevent provisioning profile verification from Apple servers because of certificate pinning.
 
-Methods to clear custom proxy settings and restore connectivity:
+Two methods clear custom proxy settings and restore connectivity.
 
-* Use a Cleanup Policy:
+== Use a Cleanup Policy
 
-** Ensure that in the `dc.ini` file of the Mac mini host, `HealthService.EnableCleanup` is `true`. xref:device-lab-management:deviceConnect/restart-deviceconnect-services.adoc[Restart deviceConnect services] to apply changes.
-
-** Set any custom Cleanup Policy or the Thorough Cleanup Policy as the default for the organization and/or team.
-
-** Launch an NPC-enabled session on the device.
-
-** Exit the session without retaining the device.
-
-** The Cleanup step clears the custom proxy and restores internet connectivity.
-
-+
+Set a custom Cleanup Policy or the Thorough Cleanup Policy as the default for the organization or team. Launch an NPC-enabled session on the affected device, then exit the session without retaining the device. The Cleanup step clears the custom proxy and restores internet connectivity.
 
 [IMPORTANT]
-The custom proxy is cleared at the end of an NPC-enabled session, but not at the end of a normal session.
+The custom proxy is cleared at the end of an NPC-enabled session only. A normal session does not clear the proxy.
 
-* Clear proxy settings manually:
+If the proxy is not cleared, the Mac mini host has Cleanup turned off. Contact the system administrator to turn Cleanup on.
 
-** For Android devices:
+== Clear proxy settings manually
 
-*** Launch a manual session.
+* For Android devices:
 
-*** On the controls toolbar, select *adb shell*.
+** Launch a manual session.
 
-*** Run the following command: `settings put global http_proxy :0`
+** On the controls toolbar, select *adb shell*.
 
-** For iOS devices configured with Option 1:
+** Run the following command: `settings put global http_proxy :0`
 
-*** Launch a manual session.
+* For iOS devices configured with Option 1:
 
-*** Open the *Settings* app, then select *General*.
+** Launch a manual session.
 
-*** Select *VPN & Device Management*.
+** Open the *Settings* app, then select *General*.
 
-*** Open the *Kobiton Certificate* under *Configuration Profiles*.
+** Select *VPN & Device Management*.
 
-*** Select *Remove Profile*.
+** Open *Kobiton Certificate* under *Configuration Profiles*.
 
-** For iOS devices configured with Option 2:
+** Select *Remove Profile*.
 
-*** Launch a manual session.
+* For iOS devices configured with Option 2:
 
-*** Open the *Settings* app, then select *Wi-Fi*.
+** Launch a manual session.
 
-*** Select the *information icon* next to the connected network.
+** Open the *Settings* app, then select *Wi-Fi*.
 
-*** Under *HTTP Proxy*, select *Configure Proxy*, then choose *Off*.
+** Select the *information icon* next to the connected network.
+
+** Under *HTTP Proxy*, select *Configure Proxy*, then select *Off*.

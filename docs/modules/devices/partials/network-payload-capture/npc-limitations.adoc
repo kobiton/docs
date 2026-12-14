@@ -1,17 +1,17 @@
 
-* Network payload capture is not supported on Espresso and XCUITest automation sessions.
+* Network payload capture is not supported on Espresso or XCUITest automation sessions.
 
 // Source: KOB-55728
-* Network payload capture is not supported on iOS Simulators. In *Devices*, the network payload capture configuration options are not shown for iOS Simulators, and an iOS Simulator launched from *Devices* never has network payload capture turned on.
+* Network payload capture is not supported on iOS Simulators. The configuration options do not appear for iOS Simulators in *Devices*, and iOS Simulators launched from *Devices* never have network payload capture turned on.
 
-* NPC does not support capturing network traffic on domains that use a self-signed SSL certificate.
+* NPC does not capture network traffic on domains that use a self-signed SSL certificate.
 
-* Certificate pinning prevents network payload capture. To capture payload for a native application, turn off certificate pinning in your app.
+* Certificate pinning prevents network payload capture. To capture payload for a native application, turn off certificate pinning in the application.
 
-* On iOS, Apple domains (including the App Store) stay reachable in an NPC session, so apps can still be verified with Apple before installation. However, NPC can't capture payload on Apple domains because Apple enforces certificate pinning on iOS. Reaching Apple domains in an NPC session requires deviceConnect 4.25.0 or later.
+* On iOS, Apple domains (including the App Store) remain reachable in an NPC session, which allows apps to be verified with Apple before installation. NPC does not capture payload on Apple domains because iOS enforces certificate pinning. Reaching Apple domains in an NPC session requires deviceConnect 4.25.0 or later.
 
-* A custom configuration profile is needed to enable the HTTP Proxy on iOS devices. Therefore, NPC does not work if there is another HTTP Proxy configuration profile installed on the device.
+* NPC installs an HTTP Proxy configuration profile on iOS devices. iOS supports one HTTP Proxy configuration profile per device, so NPC does not work on a device that has another HTTP Proxy configuration profile installed.
 
-* If iOS devices hosted on a Mac mini are supervised by multiple supervision identities (organizations), only one supervision identity, the one imported into the Mac mini host, will work with NPC.
+* If iOS devices on a Mac mini are supervised by multiple supervision identities (organizations), only the supervision identity imported into the Mac mini host works with NPC.
 
-* *All requests*, wildcard (`*`) filters, and path filters require deviceConnect 2612.11 or later on the host. On earlier versions, sessions that use these options capture no traffic and no message is shown. The downloaded HAR file contains no captured requests. Filters that list exact domains, such as `kobiton.com`, capture traffic on any host.
+* *All requests*, wildcard (`*`) filters, and path filters require deviceConnect 2612.11 or later on the host. On earlier versions, sessions that use these options capture no traffic and display no message. The downloaded HAR file contains no captured requests. Filters that list exact domains, such as `kobiton.com`, capture traffic on any host.

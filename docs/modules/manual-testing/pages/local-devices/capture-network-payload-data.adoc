@@ -1,23 +1,23 @@
 = Capture network payload data during a manual session
 :navtitle: Capture network payload data
 
-Learn how to capture network payload data during a manual session so you can xref:session-explorer:analytics/review-network-payload-data.adoc[review network payload data] in Session Explorer.
+Capture network payload data during a manual session to xref:session-explorer:analytics/review-network-payload-data.adoc[review it later] in Session Explorer.
 
-== Before you begin
+== Requirements
 
-You'll need to xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[set up network payload capture].
+Complete xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[network payload capture setup] before starting a session.
 
 == Enable network payload capture
 
-You can start a manual session with network payload capture from the device modal or from the Device List chevron. Both entry points open the same *Network Capture* selection: *All requests `*`* pinned at the top, your saved profiles in the middle, and *Custom* pinned at the bottom for ad-hoc domains.
+Start a manual session with network payload capture from the device modal or from the Device List chevron. Both entry points open the *Network Capture* dropdown with three options: *All requests `*`*, any saved profiles, and *Custom* for entering domains that apply only to the current session.
 
 === From the device modal
 
 In *Devices*, xref:devices:search-for-a-device.adoc[search for a device], then select the device to open the device modal.
 
-In the *Details* tab, switch *Capture Network Traffic* on.
+In the *Details* tab, turn on *Capture Network Traffic*.
 
-From the dropdown, pick *All requests `*`*, a saved profile, or *Custom* to type one or more domains for this session only. Separate multiple Custom domains with commas or spaces.
+From the dropdown, select *All requests `*`*, a saved profile, or *Custom* to enter one or more domains for this session only. Separate multiple Custom domains with commas or spaces.
 
 Select *Launch Device*.
 
@@ -27,10 +27,10 @@ In *Devices*, xref:devices:search-for-a-device.adoc[search for a device], then s
 
 Select *Launch with network capture*. The *Network Capture* dialog opens the same selection as the device modal.
 
-Pick an option and select *Launch Device*.
+Select an option, then select *Launch Device*.
 
 [NOTE]
-If you select *Custom* but don't enter any domains, *Launch Device* is not available until you add at least one entry.
+When *Custom* is selected with no domains entered, *Launch Device* remains unavailable until at least one entry is added.
 
 == Network payload capture setup errors
 
@@ -47,5 +47,3 @@ include::devices:partial$network-payload-capture/clear-proxy.adoc[]
 == Limitations
 
 include::devices:partial$network-payload-capture/npc-limitations.adoc[]
-
-

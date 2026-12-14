@@ -3,22 +3,20 @@
 
 // Source: KOB-54301
 
-A network capture profile sets which traffic is captured during a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation session].
+A network capture profile defines which traffic is captured during a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation session].
 
 == Create a profile
 
-In Kobiton, select your profile, then choose *Settings*.
+Open *Settings* from the account menu in Kobiton Portal.
 
 // Source: KOB-54300
 Select *Network Capture*. The *Network Capture Profiles* page lists existing profiles.
 
 // TODO (M2-1003): placeholder — refreshed screenshot of the Network Capture tab and the Network Capture Profiles list page
 
-Select *Add New Profile*.
+Select *Create New Profile*.
 
-Enter a *Profile Name* and an optional description.
-
-The profile name can contain only letters, numbers, hyphens (-), and underscores (_), with no spaces. Profile names must be unique within your organization and are matched case-insensitively, so `HTTPS-Requests` and `https-requests` count as the same name. Names are saved in lowercase.
+Enter a *Profile Name* and an optional description. The profile name can contain only letters, numbers, hyphens (-), and underscores (_), with no spaces. Profile names must be unique within the organization and are matched case-insensitively. `HTTPS-Requests` and `https-requests` count as the same name. Profile names save in lowercase.
 
 In *Capture Filter*, enter the hosts and patterns to capture. Separate multiple entries with commas or spaces.
 
@@ -36,18 +34,18 @@ In *Capture Filter*, enter the hosts and patterns to capture. Separate multiple 
 |`api.kobiton.com/v2/*`
 |===
 
-Hosts keep the letter case you enter. An entry that is already in the list isn't added again. The comparison is case-sensitive, so `Kobiton.com` and `kobiton.com` are separate entries.
+Hosts retain the case entered. An entry already in the list is not added again. The comparison is case-sensitive, so `Kobiton.com` and `kobiton.com` are separate entries.
 
-Entries are accepted without validation. A malformed entry like `https://example.com` or `example.com:443` is saved but captures nothing. Verify capture with a short session before relying on a new profile.
+Entries save without validation. A malformed entry such as `https://example.com` or `example.com:443` saves but captures nothing. Verify capture with a short session before using a new profile in a test run.
 
-You don't select content types. The profile captures the traffic that matches its capture filter.
+Content type selection is not available. The profile captures traffic that matches the capture filter.
 
-When you're finished, select *Save*.
+Select *Save*.
 
 == Edit a profile
 
-Open the profile from *Settings* to change its *Capture Filter*. Editing a profile created before content-type selection was removed doesn't change the content types it captures.
+Open the profile from *Settings* to change its *Capture Filter*. Profiles created before content-type selection was removed retain their original content types. Editing an existing profile does not change which content types it captures.
 
 == Next steps
 
-Use the profile for network payload capture during xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual testing] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation testing].
+Use the profile for network payload capture during a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation session].

@@ -1,30 +1,24 @@
 = Configure an iOS device for network payload capture
 :navtitle: Configure an iOS device
 
-Learn how to configure an iOS device for network payload capture (NPC).
+Configure each iOS device that uses network payload capture (NPC).
 
-== Before you begin
+== Requirements
 
-You'll need to:
-
-* Decide which xref:decide_ios_option[option] to use for setting up the iOS devices.
-
-* Make sure that the current deviceConnect version on the Mac mini hosting the device is at least *4.19.5*. xref:device-lab-management:deviceConnect/remote-update-deviceconnect.adoc[Update deviceConnect] if the version is lower.
-
-* Confirm your system administrator has configured your Mac mini host for network payload capture.
-
-* Make sure no other HTTP Proxy configuration profile is installed on the device. iOS allows only one active HTTP Proxy profile, so NPC can't install its proxy while another is present. Open *Settings > General > VPN & Device Management*. If a previous *Kobiton Certificate*, *Kobiton Certification Authority*, or other HTTP Proxy profile appears, select it and choose *Remove Profile*.
+* deviceConnect 4.19.5 or later on the Mac mini host that hosts the device. xref:device-lab-management:deviceConnect/remote-update-deviceconnect.adoc[Update deviceConnect] if the version is lower.
+* A system administrator has configured the Mac mini host for network payload capture.
+* No other HTTP Proxy configuration profile is installed on the device. iOS supports one HTTP Proxy configuration profile at a time. To check, open *Settings > General > VPN & Device Management* on the device. If a *Kobiton Certificate*, *Kobiton Certification Authority*, or other HTTP Proxy configuration profile appears, select it and select *Remove Profile*.
 
 [#decide_ios_option]
 include::partial$network-payload-capture/npc-ios-options.adoc[]
 
-Prepare the device based on the selected option.
+Prepare the device for the selected option.
 
 == Option 1: Device supervision
 
 === Install Apple Configurator on a Mac machine
 
-Use a Mac machine that is not running Kobiton software.
+Use a Mac that does not run Kobiton software.
 
 Open the *App Store*, search for *Apple Configurator*, and install it.
 
@@ -34,13 +28,13 @@ An Apple ID is required to download and install Apple Configurator.
 [#_create_an_organization_then_export_the_supervision_identity]
 === Create or import a supervision identity
 
-Check if there is already a supervision identity available on the Mac mini host.
+Check whether a supervision identity exists on the Mac mini host.
 
 * On the Mac mini host, open *Finder*.
 * Press *Shift + Command + G*, enter `/usr/local/deviceconnect`, then press *Enter*.
-* If the files `organization.crt` and `organization.der` are present, the supervision identity already exists.
+* If `organization.crt` and `organization.der` are present, the supervision identity exists.
 
-Return to the Mac that is not running Kobiton software and proceed according to the presence of a supervision identity.
+Return to the Mac that does not run Kobiton software. Follow the tab that matches the identity state.
 
 [tabs]
 ====
@@ -55,15 +49,15 @@ Open *Apple Configurator*.
 
 From the menu bar, select *Apple Configurator > Settings*.
 
-Select the *Organizations* tab. If there already is an organization listed, move on to xref:#supervise_device[supervising the device].
+Select the *Organizations* tab. If an organization is listed, continue to xref:#supervise_device[supervising the device].
 
-If an organization is not listed, locate the `.organization` file saved when the supervision identity was created and transfer it to the non-Kobiton Mac.
+If no organization is listed, locate the `.organization` file saved when the supervision identity was created and transfer it to the non-Kobiton Mac.
 
 In Apple Configurator's Settings, select the *3-dot icon > Import Organization*.
 
-Select the `.organization` file and choose Import.
+Select the `.organization` file, then select Import.
 
-Enter the password used to encrypt the file and select *Submit*.
+Enter the password used to encrypt the file, then select *Submit*.
 
 The imported organization appears in the list.
 
@@ -79,17 +73,17 @@ From the menu bar, select *Apple Configurator > Settings*.
 
 In *Settings*, select the *Organizations* tab. Select the *plus (+)* icon to add a new organization.
 
-Select *Next*. Sign in with an Apple Business Manager or Apple School Manager account. If such an account is not available, select *Skip*. The following steps assume that *Skip* is selected.
+Select *Next*. Sign in with an Apple Business Manager or Apple School Manager account, or select *Skip* to proceed without one. The following steps assume *Skip*.
 
 Enter the organization information, then select *Next*.
 
 Select *Generate a new supervision identity*, then select *Done*.
 
-In the pop-up, enter the administrator password and select *Update Settings*.
+In the pop-up, enter the administrator password, then select *Update Settings*.
 
-The new organization now appears in the list.
+The new organization appears in the list.
 
-From this organization, 2 sets of file are created. One set is for backup, and one set must be transferred to the Mac mini host.
+The organization produces two file sets: a backup set and a set to transfer to the Mac mini host.
 
 * Export the `.organization` file.
 
@@ -97,11 +91,11 @@ From this organization, 2 sets of file are created. One set is for backup, and o
 
 ** Enter a strong password to encrypt the file and record the password in a secure location.
 
-** Choose a name and location to save the file, then select *Save*.
+** Choose a name and location for the file, then select *Save*.
 
-** Store the exported `.organization` file securely. This file is not required on the Mac mini host but can be imported later to supervise the device if needed.
+** Store the exported `.organization` file securely. The Mac mini host does not require this file, but it can be imported later to supervise additional devices.
 
-* Export the supervision identity (`.crt` and `.der` files)
+* Export the supervision identity (`.crt` and `.der` files).
 
 ** Highlight the same organization, then select the *three-dot icon > Export Supervision Identity*.
 
@@ -109,24 +103,24 @@ From this organization, 2 sets of file are created. One set is for backup, and o
 +
 // TODO (M2-1003): placeholder — screenshot of the Export Supervision Identity pop-up with Format set to Unencrypted DER (this format choice is a common failure point)
 
-*** Select a location to save the files.
+*** Select a location for the files.
 
 *** For *Format*, select *Unencrypted DER*.
 
 *** Select *Save*, then select *Export*.
 
-** At the selected location, two files are created with the extensions `.crt` and `.der`. Rename them to `organization.crt` and `organization.der`.
+** Two files are created at the selected location with extensions `.crt` and `.der`. Rename them to `organization.crt` and `organization.der`.
 +
 [IMPORTANT]
-For newer versions of Apple Configurator, the exported files may be `.crt` and `.cer`. In that case, rename the `.cer` file to `organization.der`.
+Newer versions of Apple Configurator may export files with extensions `.crt` and `.cer`. Rename the `.cer` file to `organization.der`.
 
-** Transfer the two files (`organization.crt` and `organization.der`) to the Mac mini host where Kobiton software is running.
+** Transfer `organization.crt` and `organization.der` to the Mac mini host that runs Kobiton software.
 
 ** On the Mac mini host, open *Finder*.
 
-** Press `Shift + Command + G`, enter `/usr/local/deviceconnect`, and press *Enter*.
+** Press `Shift + Command + G`, enter `/usr/local/deviceconnect`, then press *Enter*.
 
-** Copy the `organization.crt` and `organization.der` files into this folder.
+** Copy `organization.crt` and `organization.der` into the `deviceconnect` directory.
 
 ** Confirm that Finder shows both files in the `deviceconnect` directory.
 +
@@ -143,11 +137,11 @@ For newer versions of Apple Configurator, the exported files may be `.crt` and `
 [WARNING]
 ====
 
-* The device will be unplugged from the Mac mini host during this process.
+* The device is unplugged from the Mac mini host during this procedure.
 
-* All device data will be erased. Back up data if needed before continuing.
+* All device data is erased. Back up data before continuing.
 
-* Ensure all iOS devices in a Mac mini host are supervised by a single supervision identity.
+* All iOS devices on a Mac mini host must be supervised by a single supervision identity.
 
 
 ====
@@ -162,7 +156,7 @@ Open *Apple Configurator*.
 
 On the main screen, check the *Supervised* and *Unsupervised* tabs.
 
-* If the device appears under *Supervised*.
+* If the device appears under *Supervised*:
 
 ** Right-click the device and select *Get Info*.
 
@@ -170,25 +164,25 @@ On the main screen, check the *Supervised* and *Unsupervised* tabs.
 
 ** If the supervising organization is different, confirm with the team that the device can be erased and re-supervised. If approved, https://support.apple.com/en-vn/guide/apple-configurator-mac/cad8cb745a89/2.17/mac/14.0[erase the device,window=read-later] and follow the steps for unsupervised devices.
 
-* If the device appears under *Unsupervised*.
+* If the device appears under *Unsupervised*:
 
 ** Right-click the device and select *Prepare*.
 
-** Select *Manual Configuration*, enable *Supervise devices*, and choose *Next*. Ensure *Allow devices to pair with other computers* is checked.
+** Select *Manual Configuration*, select *Supervise devices*, select *Allow devices to pair with other computers*, then select *Next*.
 
-** Select *Do not enroll in MDM*, then choose *Next*.
+** Select *Do not enroll in MDM*, then select *Next*.
 
-** Select the correct organization, then choose *Next*.
+** Select the correct organization, then select *Next*.
 
-** For Setup Assistant, select *Don't show any of these steps*, then choose *Prepare*.
+** For Setup Assistant, select *Don't show any of these steps*, then select *Prepare*.
 
 ** If a pop-up appears stating _Configurator could not perform the requested action_, select *Erase*.
 
 ** After the factory reset, complete on-screen prompts until the Home screen appears.
 
-** Verify that the device now appears under the *Supervised* tab. Use *Get Info* again to confirm the supervising organization.
+** Confirm that the device appears under the *Supervised* tab. Use *Get Info* again to confirm the supervising organization.
 
-Reconnect the supervised device to the Mac mini host. Follow the xref:device-lab-management:ios-devices/prepare-ios-device.adoc[prepare,window=read-later] and xref:device-lab-management:ios-devices/add-ios-device.adoc[connect,window=read-later] guides for connection steps.
+Reconnect the supervised device to the Mac mini host. Follow the xref:device-lab-management:ios-devices/prepare-ios-device.adoc[prepare,window=read-later] and xref:device-lab-management:ios-devices/add-ios-device.adoc[connect,window=read-later] guides.
 
 The device is now ready for network payload capture.
 
@@ -196,17 +190,15 @@ The device is now ready for network payload capture.
 
 === Download and install proxy certificate
 
-On the iOS device, launch a manual session from Kobiton.
+Launch a manual session on the iOS device from Kobiton Portal.
 
-Ensure the device has internet access.
+Connect the device to the internet.
 
-In Safari, open the certificate xref:attachment$kobiton-network-payload-capture-certificate-1.3.crt[download link]. Select *Allow*, then *Close* on the confirmation pop-ups.
+In Safari, open the xref:attachment$kobiton-network-payload-capture-certificate-1.3.crt[certificate download link]. Select *Allow*, then select *Close* on the confirmation pop-ups.
 
 [NOTE]
 ====
-
-Alternatively, use link:++https://support.apple.com/en-vn/guide/mac-help/mh35868/mac[AirDrop,window=read-later] from any macOS machine (including the Mac mini host) to send the certificate to the device.
-
+To transfer the certificate from a macOS machine (including the Mac mini host) instead, use https://support.apple.com/en-vn/guide/mac-help/mh35868/mac[AirDrop,window=read-later].
 ====
 
 On the device, open *Settings > General*.
@@ -223,7 +215,7 @@ Select *About*.
 
 Select *Certificate Trust Settings*.
 
-Enable trust for *Kobiton Certification Authority*.
+Turn on *Kobiton Certification Authority*.
 
 Select *Continue* in the confirmation pop-up.
 
@@ -231,4 +223,4 @@ The device is now ready for network payload capture.
 
 == Next steps
 
-xref:local-devices/network-payload-capture/create-a-configuration.adoc[], launch a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation] session with NPC enabled, then xref:session-explorer:analytics/review-network-payload-data.adoc[review the network payload data].
+xref:local-devices/network-payload-capture/create-a-configuration.adoc[]. Launch a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation] session with NPC enabled, then xref:session-explorer:analytics/review-network-payload-data.adoc[review network payload data].
