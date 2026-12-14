@@ -95,7 +95,7 @@ Using flags will expose your credentials in the terminal. *Do not use this metho
 When `--apikey` is not passed, `vusb login` signs in without asking for credentials if either of the following is available:
 
 * The `KOBITON_USER` and `KOBITON_API_KEY` environment variables, both set.
-* A credentials profile saved by `/automate:setup` from the xref:ai:mcp/ai-plugin-mcp-ref.adoc#setup-credentials[Kobiton AI plugin,window=read-later], in `~/.kobiton/.credentials` on macOS and Linux or `%USERPROFILE%\.kobiton\.credentials` on Windows.
+* A credentials profile saved in `~/.kobiton/.credentials` on macOS and Linux or `%USERPROFILE%\.kobiton\.credentials` on Windows. The file must be a TOML file. See xref:kobiton-cli:set-up-cli.adoc#_credentials_file_format[Credentials file format].
 
 `vusb login` uses the profile named `default`. To use a different saved profile, set `KOBITON_PROFILE` to the profile name before you run `vusb login`.
 
@@ -106,7 +106,9 @@ Flags that you pass take precedence:
 
 When `--apibaseurl` is not passed, the API base URL is taken from `KOBITON_PORTAL`, then from the portal saved in the profile, and then from the URL used at the last sign-in.
 
-If no saved credentials are found, `vusb login` asks for your credentials when it runs in an interactive terminal. Otherwise, it prints a one-line error and exits with code `1`.
+If no saved credentials are found, or the credentials file is not a valid TOML file, `vusb login` prints a one-line message and asks for your username and API key when it runs in an interactive terminal. Otherwise, it prints a one-line error and exits with code `1`.
+
+A credentials file saved by an earlier version of `/automate:setup` from the xref:ai:mcp/ai-plugin-mcp-ref.adoc#setup-credentials[Kobiton AI plugin,window=read-later] stores values without quotes and is not a valid TOML file. On a machine with that file, `vusb login` prints `<path> is not a valid TOML file: see line 2.` and then asks for your username and API key.
 
 The API key does not appear in command output, error messages, or logs.
 
