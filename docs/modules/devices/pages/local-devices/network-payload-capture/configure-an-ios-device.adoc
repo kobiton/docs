@@ -11,7 +11,9 @@ You'll need to:
 
 * Make sure that the current deviceConnect version on the Mac mini hosting the device is at least *4.19.5*. xref:device-lab-management:deviceConnect/remote-update-deviceconnect.adoc[Update deviceConnect] if the version is lower.
 
-* Confirm your system administrator xref:devices:local-devices/network-payload-capture/configure-the-host-machine.adoc[configured your local Kobiton server].
+* Confirm your system administrator has configured your Mac mini host for network payload capture.
+
+* Make sure no other HTTP Proxy configuration profile is installed on the device. iOS allows only one active HTTP Proxy profile, so NPC can't install its proxy while another is present. Open *Settings > General > VPN & Device Management*. If a previous *Kobiton Certificate*, *Kobiton Certification Authority*, or other HTTP Proxy profile appears, select it and choose *Remove Profile*.
 
 [#decide_ios_option]
 include::partial$network-payload-capture/npc-ios-options.adoc[]
