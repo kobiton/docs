@@ -67,6 +67,14 @@ Audio injection requires a configured Bluetooth host paired with the device. Aud
 
 Media audio that uses the Advanced Audio Distribution Profile (A2DP), such as music and video playback, cannot be injected through this feature and is not captured as output audio.
 
+=== App audio source
+
+Kobiton uses a different injection path on each platform.
+
+On iOS, Kobiton injects audio through AVAudioSession. Applications that use standard iOS speech or recording APIs receive the injected audio with no application-side changes.
+
+On Android, Kobiton delivers injected audio through a Bluetooth audio channel.
+
 == Get started
 
 For manual sessions, see xref:manual-testing:inject-audio.adoc[Inject audio during a manual session].
