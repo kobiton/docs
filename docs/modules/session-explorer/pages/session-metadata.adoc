@@ -77,13 +77,21 @@ The following metadata is related to information about the app(s) installed duri
 |If instrumentation was enabled, shows the status, such as `Success`.  For more information about instrumentation, see xref:manual-testing:test-your-app-camera.adoc[].
 
 |Installation Status
-|Shows the app installation status, such as `Success`.
+|Shows the app installation status, such as `Success` or `Fail`. For iOS sessions, a tooltip next to `Fail` shows the reason the installation failed.
 
 |Name
 |The official name of the app, such as `Instagram` or `Gmail`.
 
 |Package
 |The bundle identifier, such as `com.burbn.instagram`.
+
+// Source: KOB-55846
+|Signing
+|iOS sessions only. Shows whether the app was re-signed before installation: `Re-signed` or `Not re-signed`. Hover over the value to see the reason, such as `Device not in profile`. If the app was installed with a re-sign mode other than *Auto*, the tooltip also shows what *Auto* would have done, such as `Auto would have: Not re-signed`.
+
+If the installation was blocked, *Signing* shows `Not re-signed`, the tooltip shows why the installation was blocked, and *Installation Status* shows `Fail`.
+
+Apps with no signing information, such as apps installed in sessions that ran before this column was available, show a dash and no tooltip. Android sessions do not include this column. For how each re-sign mode works, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_re_sign_modes[Re-sign modes,window=read-later].
 
 |Size
 |The size of the app in MBs or GBs, such as `500 MBs`.

@@ -1,0 +1,97 @@
+// Source: KOB-55528
+= Cleanup policy overview
+:navtitle: Cleanup policy overview
+
+A cleanup policy runs on a Private & Local device after each session ends. It removes test data, such as installed apps, signed-in accounts, and browser history, and restores device settings. The next session then starts from a known state instead of inheriting changes from the previous one.
+
+Each policy is a set of cleanup options for Android devices and iOS devices, plus an optional list of apps to keep. Two predefined policies are available: *Thorough*, which runs every cleanup option, and *No Cleanup*, which skips cleanup. For the options in each policy, see xref:local-devices/cleanup-policy/cleanup-configurations.adoc[Cleanup configurations]. To create and assign policies, see xref:local-devices/cleanup-policy/manage-device-cleanup-policies.adoc[Manage device cleanup policies].
+
+== Organization default policy
+
+Every organization has a default cleanup policy. If no default is assigned, the predefined *Thorough* policy is used.
+
+The organization default runs:
+
+* At the end of sessions that have no assigned team, or whose team has no assigned policy.
+* After a device restarts or reconnects to Kobiton Portal.
+* After a device is released from retain or virtualUSB.
+
+== Team policies
+
+A team is a group of members and devices within your organization. Teams are managed in xref:organization:teams/manage-teams.adoc[Org Management], and each session belongs to at most one team.
+
+A team can have its own cleanup policy. At the end of a session that belongs to the team, the team's policy runs instead of the organization default.
+
+=== Which team a session belongs to
+
+* Manual sessions belong to the team selected in Portal. To select a team, select the organization or team initial near the bottom of the left navigation bar, then select the team. If the organization is selected instead of a team, the session has no assigned team.
+* Automation sessions that set the xref:automation-testing:capabilities/available-capabilities.adoc#_kobitongroupid[`kobiton:groupId`] capability belong to that team.
+* Other automation sessions belong to your xref:profile:manage-your-profile.adoc#_choose_a_default_team[default team] if the device is in it. If the device is not in your default team but is in another team you are a member of, the session belongs to that team. Otherwise, the session belongs to your default team.
+
+If another session is still active on the device when a session ends, no cleanup runs. Cleanup runs when the last active session on the device ends.
+
+=== Devices in multiple teams
+
+Each session runs only its own team's policy. Policies are not combined when a device belongs to more than one team.
+
+The device's state after a session depends on which team ran the last session. To keep cleanup results consistent on shared devices, assign the same cleanup policy to every team that uses those devices.
+
+== Apps that remain after cleanup
+
+When a policy removes installed apps, apps that users installed are removed, including apps installed before the session. Apps that the device needs to run or to be managed are kept:
+
+* System apps installed by the device manufacturer.
+* Apps that deviceConnect uses to control the device.
+* On Android devices, these mobile device management (MDM) agents, which enroll and manage the device for an organization:
+** ManageEngine (`com.manageengine.mdm.android`, `com.manageengine.mdm.samsung`, `com.manageengine.mdm.samsung.knox`, `com.manageengine.admp`)
+** Hexnode (`com.hexnode.hexnodemdm`)
+** Miradore (`com.miradore.client.v2`)
+** Scalefusion (`io.shoonya.shoonyadpc`)
+** Android Device Policy (`com.google.android.apps.work.clouddpc`)
+
+Apps that you choose to keep are also kept:
+
+* xref:devices:install-an-app.adoc[Preinstalled apps] added from the device overview.
+* Exempted apps. An exempted app is an app whose package name (Android) or bundle ID (iOS) is listed in the policy's exemption field.
+
+On Android devices, exempted apps also keep their app data when *App's data will be cleared* is turned on.
+
+On Android devices, apps are removed from every user profile, including the work profile. A work profile is a separate area on the device that holds work apps and data, usually created when the device is enrolled in an MDM service.
+
+Exemptions belong to a policy, not to a device. Because the organization default runs after a device restarts, reconnects, or is released from retain or virtualUSB, an app that is exempted only in a team policy is removed at those times. To keep an app installed at all times, exempt it in the organization default as well as in each team policy that uses the device.
+
+== Choosing a cleanup policy
+
+Choose the setup that matches how your devices are used.
+
+=== Keeping an MDM app installed
+
+. Create a custom policy that exempts the MDM app. For example, the Microsoft Intune Company Portal app is not kept by default and needs an exemption.
+. Turn off *Signed in accounts will be removed* so the account that enrolls the device remains signed in.
+. Assign the policy as the organization default and to every team that uses the devices.
+
+To skip cleanup entirely on MDM-enrolled devices, assign the predefined *No Cleanup* policy instead.
+
+=== Keeping a VPN app installed
+
+. Create a custom policy that exempts the VPN app.
+. Turn off *Signed in accounts will be removed* if the VPN app requires a signed-in account.
+. Assign the policy as the organization default and to every team that uses the devices.
+
+Cleanup does not change VPN settings directly.
+
+=== Keeping a test app installed between automation runs
+
+. Create a custom policy that exempts the test app. Use a wildcard, such as `com.myCompany.*`, to exempt every build with the same prefix.
+. Assign the policy to the team that runs the automation, and set the `kobiton:groupId` capability to that team's ID.
+. Exempt the same app in the organization default so the app remains after a device restarts or reconnects.
+
+Alternatively, xref:devices:install-an-app.adoc[preinstall the app] from the device overview. Preinstalled apps are not removed and do not need an exemption.
+
+=== Removing all test data after every session
+
+Assign the predefined *Thorough* policy as the organization default. Do not assign a different policy to teams that share devices.
+
+=== Skipping cleanup between sessions
+
+Assign the predefined *No Cleanup* policy as the organization default and to every team that uses the devices. Apps, accounts, and settings remain as the previous session left them.
