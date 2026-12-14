@@ -9,21 +9,16 @@ A network capture profile sets which traffic is captured during a xref:manual-te
 
 In Kobiton, select your profile, then choose *Settings*.
 
-image:profile:choose-settings-context.png[width=1000,alt="A context to choose Settings"]
-
 // Source: KOB-54300
 Select *Network Capture*. The *Network Capture Profiles* page lists existing profiles.
 
-// REVIEWER NOTE (KOB-54300): This screenshot shows the previous Configurations tab label. Replace it with a capture of the Network Capture tab and the Network Capture Profiles page.
-image:devices:network-payload-configurations.png[width="1000",alt="Select Network Capture"]
+// TODO (M2-1003): placeholder — refreshed screenshot of the Network Capture tab and the Network Capture Profiles list page
 
 Select *Add New Profile*.
 
 Enter a *Profile Name* and an optional description.
 
 The profile name can contain only letters, numbers, hyphens (-), and underscores (_), with no spaces. Profile names must be unique within your organization and are matched case-insensitively, so `HTTPS-Requests` and `https-requests` count as the same name. Names are saved in lowercase.
-
-image:devices:network-payload-create-configuration-name.png[width="1000",alt="Input name and description for new configuration"]
 
 In *Capture Filter*, enter the hosts and patterns to capture. Separate multiple entries with commas or spaces.
 
@@ -46,8 +41,6 @@ Hosts keep the letter case you enter. An entry that is already in the list isn't
 Entries are accepted without validation. A malformed entry like `https://example.com` or `example.com:443` is saved but captures nothing. Verify capture with a short session before relying on a new profile.
 
 You don't select content types. The profile captures the traffic that matches its capture filter.
-
-// REVIEWER NOTE (KOB-54301): The previous screenshot showed the removed content-type (MIME type) selection. Add a current screenshot of the Capture Filter field.
 
 // REVIEWER NOTE (KOB-54301): Source evidence states that wildcard and path entries capture no content on hosts that run the previous network capture version. Confirm whether a minimum deviceConnect version applies, and add it as a requirement if so.
 
