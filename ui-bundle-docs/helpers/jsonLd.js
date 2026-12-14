@@ -12,10 +12,17 @@ const ENTITY_MAP = {
   '&apos;': "'",
 }
 const ENTITY_RX = /&(amp|lt|gt|quot|#39|apos);/g
+const NUM_ENTITY_RX = /&#(\d+);/g
+const HEX_ENTITY_RX = /&#x([0-9a-f]+);/gi
 
 function plainText (value) {
   if (value == null) return ''
-  return String(value).replace(TAG_RX, '').replace(ENTITY_RX, (m) => ENTITY_MAP[m] || m).trim()
+  return String(value)
+    .replace(TAG_RX, '')
+    .replace(ENTITY_RX, (m) => ENTITY_MAP[m] || m)
+    .replace(NUM_ENTITY_RX, (_, d) => String.fromCodePoint(+d))
+    .replace(HEX_ENTITY_RX, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .trim()
 }
 
 function ensureAbsolute (origin, url) {
@@ -33,10 +40,14 @@ module.exports = (page, site) => {
   const canonical = String(page.canonicalUrl)
   const graph = []
 
-  // TechArticle: emit only for pages that have a navigation parent in Antora's
+  // TechArticle: emit for pages that have a navigation parent in Antora's
   // breadcrumb tree. Landing and section-index pages carry a single-item
-  // breadcrumbs array; content articles carry two or more entries.
-  if (Array.isArray(page.breadcrumbs) && page.breadcrumbs.length > 1) {
+  // breadcrumbs array; content articles carry two or more entries. Pages that
+  // are intentionally omitted from nav.adoc but still warrant TechArticle can
+  // opt in with :page-force-tech-article:.
+  const forceTechArticle = page.attributes && page.attributes['force-tech-article'] != null
+  const hasNavParent = Array.isArray(page.breadcrumbs) && page.breadcrumbs.length > 1
+  if (hasNavParent || forceTechArticle) {
     const article = {
       '@type': 'TechArticle',
       headline: plainText(page.title),
