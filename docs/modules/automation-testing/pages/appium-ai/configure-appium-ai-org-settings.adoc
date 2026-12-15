@@ -25,7 +25,7 @@ Turn on *Enable Appium AI* to show the configuration fields. To turn off Appium 
 
 In that state, natural language locators in your organization's sessions fail with the error `LLM client is disabled for this organization`. Session capabilities can't turn Appium AI back on. Other session commands continue to work.
 
-If Appium AI is off on the host running the session, natural language locators fail with the error `LLM client is disabled on this host`.
+If Appium AI is off on the host running the session, natural language locators fail with the error `LLM client is disabled on this host`. Organization settings and session capabilities can't turn it on.
 
 If your organization has never saved Appium AI settings, sessions use the host defaults configured by your lab administrator.
 
@@ -122,7 +122,7 @@ Appium AI resolves each setting separately, using the first value it finds in th
 ====
 This order has two exceptions:
 
-* *Enable Appium AI* doesn't follow this order. Appium AI runs only when neither your organization settings nor the host defaults turn it off, and a session capability can't turn it back on. See <<_turn_appium_ai_on_or_off_for_your_organization>>.
+* *Enable Appium AI* doesn't follow this order. Appium AI runs only when the host has it enabled and your organization hasn't turned it off. A session capability can't turn Appium AI on. See <<_turn_appium_ai_on_or_off_for_your_organization>>.
 * *Timeout Seconds* and *Retry Interval Seconds* have no session capability. Appium AI uses your organization settings, then the host defaults, then the Kobiton default.
 ====
 
