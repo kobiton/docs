@@ -1,0 +1,12 @@
+// Source: KOB-57058
+
+== Fewer pre-approved actions in Kobiton for Claude Code
+
+The skills and commands in Kobiton for Claude Code now pre-approve only a small set of specific actions.
+
+* Package managers, build tools, interpreters, shells, file edits, and hand-offs to other skills are no longer pre-approved.
+* Claude Code asks for your permission before any other action runs, such as a Kobiton CLI or virtualUSB command.
+* Every skill and command still completes its workflow.
+
+// REVIEWER NOTE (KOB-57058): Test evidence shows permission prompts appear in the default (manual) permission mode and not in auto mode. Confirm whether to state this distinction.
+// REVIEWER NOTE (KOB-57058): This change ships in the same plugin release as KOB-56626, after KOB-56620 and KOB-56621. Publish with that plugin release.
