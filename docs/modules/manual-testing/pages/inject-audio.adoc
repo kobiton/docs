@@ -3,17 +3,21 @@
 
 == Overview
 
-Audio injection allows audio files to be delivered to devices during manual testing sessions, enabling testing scenarios that involve recorded or real-time audio input.
+Audio injection delivers a prepared audio file into a device's microphone input during a manual session. Live audio from your microphone is not routed to the device.
+
+For use cases, session audio files, and full requirements, see xref:manual-testing:audio-testing.adoc[Audio injection overview].
 
 == Prerequisites
 
 Before using audio injection in a manual session, ensure the following requirements are met:
 
-* A *private device* that supports Bluetooth audio
+* A *private device* in a Standalone or Hybrid deployment that is enabled for audio injection and paired with a configured Bluetooth host. Audio injection is not available on public Cloud devices.
+
+* For Android devices, Android 13 or newer.
 
 * A valid audio file that meets the supported format and size requirements
 
-Audio injection is available only on devices with Bluetooth audio support.
+To enable audio injection and configure the Bluetooth host, contact your Kobiton administrator.
 
 === Supported audio format
 
@@ -62,7 +66,9 @@ To view session artifacts, after ending the session, open xref:session-explorer:
 
 * *Injected audio* – the audio delivered to the device
 
-* *Output audio* – the audio captured from the device
+* *Output audio* – audio captured during the session, including audio received during a phone call
+
+Output audio is available whenever the device produces or receives audio during the session, including sessions where no audio was injected.
 
 These artifacts help verify injection behavior and analyze results.
 
@@ -72,7 +78,7 @@ image:bluetooth-audio-session-overview.png[width=768px,alt="Session summary show
 
 * *Filter supported devices*
 +
-Use the search filter *Audio → Supported* to display only devices with Bluetooth audio enabled.
+Use the search filter *Audio → Supported* to display only devices enabled for audio injection.
 +
 image:bluetooth-audio-device-filter.png[width=768px,alt="Device filter showing the Audio capability filter with Supported selected"]
 
@@ -91,10 +97,10 @@ Confirm a file has been uploaded and meets format and size requirements.
 
 * *Inject option is not available*
 +
-Verify that Bluetooth audio is enabled for the device.
+Verify that the device displays the microphone icon in the *Device List*.
 +
-Bluetooth audio is not available by default in all environments.
-Contact Kobiton Support to enable Bluetooth audio if it is not available on your private or local device.
+Contact your Kobiton administrator to enable audio injection and configure the Bluetooth host for the device.
+If the device has been enabled for audio injection but does not display the microphone icon, contact Kobiton Support.
 
 * *No audio is recorded*
 +
