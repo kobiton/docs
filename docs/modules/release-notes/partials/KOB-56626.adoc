@@ -1,0 +1,14 @@
+// Source: KOB-56626
+
+== Kobiton AI plugin uses your installed Kobiton CLI and virtualUSB client
+
+The Kobiton AI plugin (`automate`) now uses the Kobiton CLI and the virtualUSB client installed on your computer. Previously, the plugin downloaded and ran its own copies.
+
+* Nothing is downloaded or run when an AI assistant session starts.
+* When the Kobiton CLI or the virtualUSB client is missing, the plugin reports it and links to its install page.
+* `/automate:setup` and `/automate:doctor` remove the launchers that earlier plugin versions created. They delete copies that earlier plugin versions downloaded only if you agree.
+* `/automate:doctor` reports whether the Kobiton CLI and the virtualUSB client are installed, and the next step when one is missing.
+
+After you update the plugin, install the Kobiton CLI and the virtualUSB client if they are not already installed. See xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface] and xref:debugging:set-up-virtualusb.adoc[Set up virtualUSB].
+
+// REVIEWER NOTE (KOB-56626): Add the plugin version for this change (1.19.0 per the ticket) if release notes name plugin versions.
