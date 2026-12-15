@@ -3,15 +3,20 @@
 
 Audio injection provides deterministic audio input during automated test sessions on iOS and Android devices. Use it to validate application behavior involving calls, voice input, or audio routing without manual device interaction.
 
-Audio injection simulates incoming audio only. It does not capture microphone input from the test environment.
+Audio injection delivers a prepared audio file into the device's microphone input. Live audio from the test environment is not routed to the device.
+
+For use cases, session audio files, and full requirements, see xref:manual-testing:audio-testing.adoc[Audio injection overview].
 
 == Supported platforms
 
 * iOS (XCUITest automation engine)
-* Android (UiAutomator2 automation engine)
+* Android 13 or newer (UiAutomator2 automation engine)
+
+Audio injection is available on private devices in Standalone and Hybrid deployments. It is not available on public Cloud devices.
 
 == Prerequisites
 
+* Private device enabled for audio injection and paired with a configured Bluetooth host. Contact your Kobiton administrator to set this up.
 * xref:automation-testing:capabilities/available-capabilities.adoc#_bluetooth[`kobiton:bluetooth`] capability enabled on the session
 * Audio file hosted at a direct download URL the device can reach at runtime
 * Device in a valid state to receive audio: call or audio-receiving state active if applicable, unmuted, not in airplane mode
@@ -162,6 +167,7 @@ try {
 
 == Related documentation
 
+* xref:manual-testing:audio-testing.adoc[Audio injection overview]
 * xref:manual-testing:inject-audio.adoc[Inject audio during a manual session]
 * https://www.youtube.com/watch?v=uQ5hmIXeVfg[Video demo]
 * https://github.com/kobiton/samples/tree/master/audio[Audio injection code samples on GitHub]
