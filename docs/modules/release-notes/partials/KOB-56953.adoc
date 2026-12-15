@@ -1,0 +1,18 @@
+// Source: KOB-56953
+
+== More reliable iOS simulator cleanup
+
+iOS simulators hosted by deviceConnect now return online by themselves after their sessions end, including when several sessions end at the same time. Previously, cleaning up several simulators at once could keep simulators from returning online until deviceConnect was restarted.
+
+* Cleanup now resets each simulator by restoring a snapshot of its own clean data instead of erasing it.
+* A simulator's first cleanup erases it and creates its snapshot, which takes 1 to 3 minutes. Snapshots are created one simulator at a time. Later cleanups restore from the snapshot.
+* Snapshots are stored in the `SimulatorSnapshots` folder in the deviceConnect data folder. Each snapshot uses about 0.7 to 1.3 GB of disk space, much of it shared with the simulator's own data. On a host with four simulators, snapshots typically use 1 to 6 GB, and at most about 20 GB with the default limit.
+* By default, deviceConnect keeps one snapshot for each booted simulator plus up to 10 more, and removes the least recently used snapshots first.
+* When deviceConnect restarts while simulators are online, the simulators return online by themselves.
+* Cleanup for real devices is unchanged.
+
+If a simulator's snapshot is damaged, delete the `SimulatorSnapshots` folder in the deviceConnect data folder. The next cleanup erases the simulator and creates a new snapshot.
+
+// REVIEWER NOTE (KOB-56953): Testing used four simulators on a 32 GB Mac mini, and engineering states that more than four is not yet a recommended configuration. Confirm whether to publish a recommended simulator count per host.
+// REVIEWER NOTE (KOB-56953): Restarting deviceConnect while a simulator is being cleaned up can leave that simulator shut down and Offline (tracked in KOB-57374). Confirm whether to publish this as a known issue.
+// REVIEWER NOTE (KOB-56953): Confirm which deployments (Cloud, Hybrid, Standalone) host iOS simulators on deviceConnect and whether the spare-snapshot limit is customer-configurable.
