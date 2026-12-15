@@ -1,16 +1,3 @@
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
-}
-
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: CORS,
-  })
-}
-
 export async function onRequestPost({ request, env }) {
   try {
     const body = await request.json()
@@ -37,6 +24,15 @@ export async function onRequestPost({ request, env }) {
       }, 503)
     }
 
+    if (query.length > 300) {
+      return json({
+        message: 'Question must be 300 characters or fewer.',
+        results: [],
+        fallback: true,
+        status: 'query_too_long',
+      }, 400)
+    }
+
     const headers = {
       'Content-Type': 'application/json',
     }
@@ -51,6 +47,7 @@ export async function onRequestPost({ request, env }) {
         method: 'POST',
         headers,
         body: JSON.stringify({ query }),
+        signal: AbortSignal.timeout(25000),
       }
     )
 
@@ -69,6 +66,15 @@ export async function onRequestPost({ request, env }) {
   } catch (err) {
     console.error('Assistant proxy error:', err)
 
+    if (err.name === 'TimeoutError') {
+      return json({
+        message: 'The assistant took too long to respond. Please try again.',
+        results: [],
+        fallback: true,
+        status: 'timeout',
+      }, 504)
+    }
+
     return json({
       message: 'Something went wrong. Please try again.',
       results: [],
@@ -83,7 +89,6 @@ function json(data, status = 200) {
     status,
     headers: {
       'Content-Type': 'application/json',
-      ...CORS,
     },
   })
 }

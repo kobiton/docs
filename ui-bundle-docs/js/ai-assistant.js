@@ -74,7 +74,7 @@
 
     // Submit a question with Enter.
     inputEl.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && !e.shiftKey) {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
         e.preventDefault()
         handleSend()
       }
@@ -100,6 +100,12 @@
 
   function closePanel() {
     isOpen = false
+
+    // Return focus to the launcher if it is inside the panel.
+    if (panel.contains(document.activeElement)) {
+      launcher.focus()
+    }
+
     panel.setAttribute('aria-hidden', 'true')
     panel.classList.remove('is-open')
     launcher.setAttribute('aria-expanded', 'false')
@@ -149,6 +155,7 @@
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ query: query }),
+      signal: AbortSignal.timeout(30000),
     }).then(function (res) {
       if (!res.ok) {
         throw new Error('HTTP ' + res.status)
@@ -228,11 +235,20 @@
       sourcesEl.appendChild(label)
 
       data.results.forEach(function (r) {
-        if (!r.source) return
+        if (typeof r.source !== 'string' || !r.source.trim()) return
+
+        var url
+        try {
+          url = new URL(r.source, window.location.origin)
+        } catch (err) {
+          return
+        }
+
+        if (!['http:', 'https:'].includes(url.protocol)) return
 
         var link = document.createElement('a')
         link.className = 'ai-msg__source-link'
-        link.href = r.source
+        link.href = url.href
         link.target = '_blank'
         link.rel = 'noopener noreferrer'
 
