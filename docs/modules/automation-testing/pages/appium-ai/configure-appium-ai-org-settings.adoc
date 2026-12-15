@@ -1,10 +1,10 @@
 = Configure Appium AI settings for your organization
 :navtitle: Configure Appium AI settings
-:description: Set the default LLM provider and locator settings that Appium AI uses for every Appium session in your organization.
+:description: Configure default Appium AI settings for your organization.
 
-Set the default LLM provider and locator settings that Appium AI uses for every new Appium session in your organization. A session can override these settings with desired capabilities.
+Configure the LLM provider and locator settings for Appium sessions in your organization. Individual sessions can override these settings using desired capabilities.
 
-Appium AI is available in Beta for Private and Local devices only.
+Appium AI is available for Private, Local, and Standalone devices. Public Cloud devices are not supported.
 
 == Requirements
 
@@ -19,19 +19,23 @@ Select the *AI Settings* tab. On the *Appium AI* card, select *Configure*.
 
 The *Appium AI Configuration* page opens.
 
-== Turn Appium AI on or off for your organization
+== Enable or disable Appium AI
 
-Turn on *Enable Appium AI* to show the configuration fields. To turn off Appium AI for every session in your organization, turn off *Enable Appium AI* and select *Save*. When Appium AI is off in your organization settings or on the host, the *Appium AI* card on the *AI Settings* tab shows *Disabled*.
+Enable Appium AI in your organization settings to configure the LLM provider and locator settings used by Appium sessions.
 
-In that state, natural language locators in your organization's sessions fail with the error `LLM client is disabled for this organization`. Session capabilities can't turn Appium AI back on. Other session commands continue to work.
+On the *Appium AI Configuration* page, enable *Enable Appium AI*, configure the required settings, and select *Save*.
 
-If Appium AI is off on the host running the session, natural language locators fail with the error `LLM client is disabled on this host`. Organization settings and session capabilities can't turn it on.
+To disable Appium AI for the organization, turn off *Enable Appium AI* and select *Save*.
 
-If your organization has never saved Appium AI settings, sessions use the host defaults configured by your lab administrator.
+The *Appium AI* card on the *AI Settings* tab displays the current status.
 
-== Configure the LLM provider
+Appium AI must also be enabled on the deviceConnect host. Organization settings and session capabilities cannot override a disabled host configuration.
 
-. Under *Required Fields*, complete the following fields:
+If Appium AI settings have not been configured for the organization, sessions use the host defaults.
+
+== Configure Appium AI
+
+. Under *Required Fields*, configure the following settings:
 +
 [cols="2,4,3", options="header"]
 |===
@@ -62,7 +66,7 @@ If your organization has never saved Appium AI settings, sessions use the host d
 | `kobiton:llmVisionModel`
 |===
 
-. Optional: Under *Optional Fields*, change the following:
+. Under *Optional Fields*, configure additional settings as needed:
 +
 [cols="2,4,3", options="header"]
 |===
@@ -97,49 +101,42 @@ After you save, *API Key* shows a masked value, the date it was configured, and 
 
 The *Appium AI* card on the *AI Settings* tab shows the saved API format and both models, such as `API format: <format> | Text model: <model> | Vision model: <model>`.
 
-=== Session-only settings
+=== Session-specific settings
 
-Kobiton Portal doesn't set the following settings. Set them per session with desired capabilities:
+Configure the following settings through Appium session capabilities:
 
 - `kobiton:llmApiVersion`: API version for Azure OpenAI endpoints.
-- `kobiton:visionCoordSpace`: Coordinate space used for vision-based element location.
+- `kobiton:visionCoordSpace`: Coordinate space for vision-based element location.
 
-See xref:capabilities/available-capabilities.adoc[Available capabilities] for capability details and allowed values.
+See xref:capabilities/available-capabilities.adoc[Available capabilities] for supported values.
 
-== How settings apply to sessions
+== Configuration precedence
 
-- Appium AI reads organization settings when a session starts, on every device host in the organization.
-- Running sessions keep the settings they started with. Changes apply to the next new session.
+Appium AI determines configuration values when an Appium session starts. Changes to organization settings apply to new sessions and do not affect running sessions.
 
-Appium AI resolves each setting separately, using the first value it finds in this order:
+For each setting, Appium AI uses the first configured value in the following order of precedence:
 
-. A capability passed in the Appium session.
-. Your organization settings.
-. The host defaults configured by your lab administrator.
-. The Kobiton default.
+. Appium session capabilities
+. Organization settings in Kobiton Portal
+. deviceConnect host settings
+. Kobiton defaults
 
-[NOTE]
-====
-This order has two exceptions:
+Appium AI must be enabled on the deviceConnect host and must not be disabled in the organization settings. Session capabilities cannot override these restrictions.
 
-* *Enable Appium AI* doesn't follow this order. Appium AI runs only when the host has it enabled and your organization hasn't turned it off. A session capability can't turn Appium AI on. See <<_turn_appium_ai_on_or_off_for_your_organization>>.
-* *Timeout Seconds* and *Retry Interval Seconds* have no session capability. Appium AI uses your organization settings, then the host defaults, then the Kobiton default.
-====
-
-A session can combine values from different sources. For example, your organization settings can set the model while the session passes its own `kobiton:llmBaseUrl` and `kobiton:llmApiKey`.
+For timeout and retry interval settings, Appium AI first checks organization settings, followed by host settings and Kobiton defaults. These settings do not support session-level overrides.
 
 [#api-key-rules]
-=== API key rules
+=== API key configuration
 
-Appium AI sends an API key only to an endpoint chosen by the same source or a more specific source:
+Appium AI selects an API key according to where the LLM endpoint is configured. API keys from lower-priority configuration levels are not sent to endpoints configured at higher-priority levels.
 
-- If the session passes `kobiton:llmBaseUrl`, pass `kobiton:llmApiKey` in the same session. Appium AI doesn't send an API key from your organization settings or the host defaults to that endpoint.
-- If your organization settings set the base URL, Appium AI uses the API key from session capabilities or organization settings. Appium AI never sends the host default API key to that endpoint.
-- If neither the session nor your organization sets the base URL, Appium AI uses the API key from any source.
+- *Session endpoint:* When a session specifies `kobiton:llmBaseUrl`, it must also provide `kobiton:llmApiKey`. API keys from organization or host settings are not used.
+- *Organization endpoint:* When the organization specifies the base URL, Appium AI uses an API key from the session or organization settings. The host API key is not used.
+- *Host endpoint:* When no session or organization base URL is specified, Appium AI can use an API key from any configuration level, according to the precedence order.
 
-If no allowed API key is available, the first natural language locator in the session fails with a missing API key error.
+If an endpoint requires authentication and no eligible API key is available, the first natural language locator request fails.
 
 == Related pages
 
-- xref:appium-ai/overview-appium-ai.adoc[Appium AI: Natural language locators (Beta)]
+- xref:appium-ai/overview-appium-ai.adoc[Appium AI: Natural language locators]
 - xref:appium-ai/override-llm.adoc[Override Appium AI settings per session]
