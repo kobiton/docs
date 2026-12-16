@@ -41,12 +41,16 @@ export async function onRequestPost({ request, env }) {
       headers['X-RAG-Api-Key'] = env.RAG_API_KEY
     }
 
+    const history = Array.isArray(body?.history)
+     ? body.history.slice(-6)
+     : []
+
     const upstream = await fetch(
       `${env.RAG_API_URL.replace(/\/$/, '')}/assistant`,
       {
         method: 'POST',
         headers,
-        body: JSON.stringify({ query }),
+        body: JSON.stringify({ query, history }),
         signal: AbortSignal.timeout(25000),
       }
     )

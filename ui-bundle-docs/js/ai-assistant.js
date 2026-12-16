@@ -24,6 +24,7 @@
   // ── State ──────────────────────────────────────────────────────────────────
   var isOpen = false
   var isLoading = false
+  var chatHistory = []
 
   // ── DOM references ─────────────────────────────────────────────────────────
   var panel, launcher, closeBtn, messagesEl, inputEl, sendBtn
@@ -127,10 +128,17 @@
     isLoading = true
     setSendState(true)
 
-    fetchQuery(query)
+    fetchQuery(query, chatHistory.slice(-6))
       .then(function (data) {
         thinkingEl.remove()
         renderAssistantResponse(data)
+
+        chatHistory.push(
+          { role: 'user', content: query },
+          { role: 'assistant', content: data.message }
+        )
+
+        chatHistory = chatHistory.slice(-6)
       })
       .catch(function (err) {
         thinkingEl.remove()
@@ -148,13 +156,17 @@
       })
   }
 
-  function fetchQuery(query) {
+  function fetchQuery(query, history) {
+    console.log('CHAT HISTORY BEING SENT:', history)
     return fetch(RAG_API, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ query: query }),
+      body: JSON.stringify({
+        query: query,
+        history: history,
+      }),
       signal: AbortSignal.timeout(30000),
     }).then(function (res) {
       if (!res.ok) {
