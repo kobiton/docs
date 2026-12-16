@@ -1,26 +1,21 @@
 = Override Appium AI settings per session
 :description: Use Appium desired capabilities to override the default Appium AI provider and locator settings for a session.
 
-By default, Appium AI uses the LLM settings configured for your organization. See xref:appium-ai/configure-appium-ai-org-settings.adoc[Configure Appium AI settings for your organization]. You can override those settings for a single Appium session by passing `kobiton:*` desired capabilities.
+Override the default Appium AI configuration for an individual Appium session using `kobiton:*` desired capabilities. Session capabilities can specify a different LLM provider, model, or locator strategy without changing the organization or deviceConnect host settings.
 
-If you omit a capability, the session uses the value from your organization settings. If your organization doesn't set a value, the session uses the host defaults.
+Settings not specified by the session are resolved from organization settings, host settings, or Kobiton defaults.
 
-See xref:capabilities/available-capabilities.adoc[Available capabilities] for the full reference of the `kobiton:llm*`, `kobiton:visionCoordSpace`, and `kobiton:locatorStrategy` capabilities. `kobiton:locatorStrategy` selects how Appium AI resolves elements; see xref:appium-ai/overview-appium-ai.adoc[Appium AI: Natural language locators] for guidance on choosing a strategy.
+For supported capabilities, see xref:capabilities/available-capabilities.adoc[Available capabilities]. For locator strategies, see xref:appium-ai/overview-appium-ai.adoc[Appium AI: Natural language locators].
 
-Use this to:
+== Requirements
 
-- Route AI requests through your own OpenAI, Azure OpenAI, Anthropic Claude, or local LLM endpoint to meet compliance or data residency requirements.
-- Use a different model without requiring an administrator to update your organization settings or the host defaults.
-- Run AI features against a local LLM for air-gapped or cost-sensitive environments.
-
-== Prerequisites
-
-- Appium AI is turned on in your organization settings, or your organization hasn't saved Appium AI settings.
-- You have an API key or reachable local endpoint for the LLM provider you want to use.
+- Appium AI enabled on the deviceConnect host.
+- Appium AI enabled in organization settings, if configured.
+- An API key for the selected LLM provider, or an accessible endpoint that does not require authentication.
 
 == Examples
 
-=== OpenAI (default endpoint, your API key)
+=== OpenAI
 
 [source,python]
 .python
@@ -65,31 +60,9 @@ desired_capabilities = {
 
 === Kobiton-hosted LLM
 
-The Kobiton-hosted LLM runs at `https://llm.kobiton.com/v1` and needs no third-party LLM account. It is available on Private and Local devices where the Mac mini host can reach `llm.kobiton.com`. It is unavailable on an air-gapped host or where the domain is blocked.
+The Kobiton-hosted LLM can be configured through your organization settings or by your administrator. Sessions use the configured model without requiring additional provider credentials.
 
-The hosted model serves vision only. Set `kobiton:locatorStrategy` to `visionvirtual` for sessions that use it.
-
-// REVIEWER NOTE: The `<your-kobiton-llm-key>` placeholder is unresolved. Admin-side
-// configuration falls back to `Kobiton.TenantApiKey` (see admin-docs#217), but
-// KOB-54645 states that server-side keys are not sent to session-specified endpoints.
-// What value a customer passes for a session-level override to the hosted LLM needs
-// confirmation from engineering before publication.
-
-[source,python]
-.python
-----
-desired_capabilities = {
-  'kobiton:llmBaseUrl': 'https://llm.kobiton.com/v1',
-  'kobiton:llmApiKey': '<your-kobiton-llm-key>',
-  'kobiton:llmApiFormat': 'KobitonChatCompletions',
-  'kobiton:llmVisionModel': 'qwen25-vl-7b',
-  'kobiton:locatorStrategy': 'visionvirtual',
-}
-----
-
-`qwen25-vl-7b` is the only model this endpoint serves. Any other value in `kobiton:llmVisionModel` returns an error. If your administrator has already set the Kobiton-hosted LLM as the host-wide default, sessions do not need to set these capabilities.
-
-=== Local LLM endpoint (Ollama)
+=== Ollama
 
 [source,python]
 .python
@@ -112,9 +85,8 @@ Ollama exposes a native API and an OpenAI-compatible chat completions API. Set `
 
 Local endpoints are resolved from the host running the Appium session. For example, `localhost` refers to the Mac mini running the session.
 
-== Notes
+== Session configuration requirements
 
-- Capabilities apply only to the session that passed them; other sessions continue to use your organization settings or the host defaults.
-- A session that sets `kobiton:llmBaseUrl` must also set `kobiton:llmApiKey`. Appium AI doesn't send an API key from your organization settings or the host defaults to an endpoint set in the session. Existing scripts that set `kobiton:llmBaseUrl` without `kobiton:llmApiKey` fail on the first LLM request. See xref:appium-ai/configure-appium-ai-org-settings.adoc#api-key-rules[API key rules].
+- A session that sets `kobiton:llmBaseUrl` must also set `kobiton:llmApiKey`. Appium AI doesn't send an API key from your organization settings or the host defaults to an endpoint set in the session. Existing scripts that set `kobiton:llmBaseUrl` without `kobiton:llmApiKey` fail on the first LLM request. See xref:appium-ai/configure-appium-ai-org-settings.adoc#api-key-rules[API key configuration].
 - `kobiton:llmApiFormat` must match the provider used by `kobiton:llmBaseUrl`.
 - Vision-based features require a model that accepts image input such as screenshots.
