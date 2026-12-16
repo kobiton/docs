@@ -71,23 +71,27 @@ module.exports = (page, site) => {
   }
 
   // BreadcrumbList: mirror the body breadcrumb partial. Prepend componentVersion
-  // when it differs from the first page.breadcrumbs entry. Emit only when the
-  // resulting list has at least two items.
+  // when it differs from the first page.breadcrumbs entry. Every ListItem must
+  // carry an `item` per schema.org, so entries whose URL can't be resolved are
+  // dropped; the current page (last entry) falls back to its canonical URL.
   const items = []
   const cv = page.componentVersion
   const first = page.breadcrumbs && page.breadcrumbs[0]
   if (cv && cv.title && (!first || first.content !== cv.title)) {
     const name = plainText(cv.title)
-    if (name) items.push({ name, item: ensureAbsolute(origin, cv.url) })
+    const item = ensureAbsolute(origin, cv.url)
+    if (name && item) items.push({ name, item })
   }
   if (Array.isArray(page.breadcrumbs)) {
-    for (const b of page.breadcrumbs) {
-      if (!b || !b.content) continue
+    const lastIndex = page.breadcrumbs.length - 1
+    page.breadcrumbs.forEach((b, i) => {
+      if (!b || !b.content) return
       const name = plainText(b.content)
-      if (!name) continue
-      const item = b.urlType === 'internal' ? ensureAbsolute(origin, b.url) : undefined
-      items.push({ name, item })
-    }
+      if (!name) return
+      let item = b.urlType === 'internal' ? ensureAbsolute(origin, b.url) : undefined
+      if (!item && i === lastIndex) item = canonical
+      if (item) items.push({ name, item })
+    })
   }
   // Dedupe consecutive entries that resolve to the same URL. The text-diff
   // prepend above mirrors the body breadcrumb partial but can't catch the case
@@ -96,17 +100,18 @@ module.exports = (page, site) => {
   const deduped = []
   for (const it of items) {
     const prev = deduped[deduped.length - 1]
-    if (prev && prev.item && it.item && prev.item === it.item) continue
+    if (prev && prev.item === it.item) continue
     deduped.push(it)
   }
   if (deduped.length >= 2) {
     graph.push({
       '@type': 'BreadcrumbList',
-      itemListElement: deduped.map((it, i) => {
-        const entry = { '@type': 'ListItem', position: i + 1, name: it.name }
-        if (it.item) entry.item = it.item
-        return entry
-      }),
+      itemListElement: deduped.map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: it.name,
+        item: it.item,
+      })),
     })
   }
 
