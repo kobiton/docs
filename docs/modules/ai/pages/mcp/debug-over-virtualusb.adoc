@@ -7,7 +7,8 @@ The `debug-device-over-vusb` skill connects a private Kobiton device to your com
 
 * An organization subscription that includes virtualUSB.
 * A private device on a host machine with virtualUSB enabled. Public devices are not supported. To check or enable virtualUSB on a host machine, see xref:device-lab-management:device-management-page.adoc[].
-* The credentials file written by `/automate:setup`. The skill signs in to the virtualUSB client with these credentials, so your API key does not appear in the conversation.
+// Source: KOB-56627
+* The credentials profile saved by `/automate:setup`, and virtualUSB client 2612.150351.0 or later. The client signs in with the saved profile, so the skill passes no credentials and your API key does not appear in the conversation. See xref:ai:mcp/ai-plugin-mcp-ref.adoc#saved-profile[Saved credentials profile].
 * macOS or Windows. Linux is not supported.
 
 == virtualUSB client setup
@@ -29,7 +30,7 @@ The skill does not perform steps that need administrator approval. On macOS, the
 
 . The skill finds online private devices that are ready for virtualUSB. When more than one device matches, the skill asks you to confirm the device.
 . The skill checks the device and platform against known virtualUSB limitations before connecting. If a limitation applies, the skill explains it and does not connect.
-. The skill signs in to virtualUSB with your plugin credentials, connects the device, and confirms the connection with `vusb status` and `adb devices` or the Xcode device list.
+. The skill signs in to virtualUSB with your saved profile, connects the device, and confirms the connection with `vusb status` and `adb devices` or the Xcode device list.
 . The skill installs your build, reproduces the problem you described, captures device logs, such as `adb logcat` output, and reports the results in plain language.
 . The skill disconnects the device with `vusb disconnect`, including when an earlier step fails, and confirms the device is back online.
 

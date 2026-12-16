@@ -1,0 +1,9 @@
+// Source: KOB-56627
+== Kobiton AI plugin
+
+- `/automate:setup` now saves your sign-in as a credentials profile that the Kobiton CLI, the virtualUSB client, and the plugin all read. The plugin no longer passes your API key to either CLI.
+- `/automate:setup` converts a credentials file saved by an earlier plugin version and keeps every profile and comment in it. Run setup once after you update the plugin.
+- Set `KOBITON_PROFILE` to choose a saved profile. The Kobiton CLI, the virtualUSB client, and the plugin's scripts use the same profile.
+- `/automate:doctor` names the next step when the Kobiton CLI is missing, the credentials file is in the earlier format, or a CLI build is too old to read the saved profile.
+
+The saved profile requires Kobiton CLI 2612.132328.0 or later and virtualUSB client 2612.150351.0 or later. Update the plugin in every AI assistant that shares the credentials file.
