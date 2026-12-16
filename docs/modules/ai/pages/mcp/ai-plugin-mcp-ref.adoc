@@ -431,7 +431,7 @@ The full page source and the screenshot remain available. Your AI assistant read
 |Write your Kobiton credentials to `~/.kobiton/.credentials` without your API key passing through the AI assistant. See <<setup-credentials,Setup and your API key>>. Also installs the `~/.kobiton/bin/kobiton` CLI wrapper used by `run-interactive-session`.
 
 |`/automate:doctor`
-|Read-only diagnostic for the CLI installation, credentials file, active profile, and required fields. Also reports the pinned and installed virtualUSB client versions. Prints remediation hints for any failures.
+|Read-only diagnostic for the CLI installation, credentials file, active profile, and required fields. Also reports the pinned and installed virtualUSB client versions. When the Kobiton CLI is missing, the credentials file is in the earlier format, or a CLI build is too old to read the saved profile, doctor names the next step.
 |===
 
 On Cursor CLI and Cursor IDE, plugin commands register without a namespace prefix, so these appear as `/setup` and `/doctor`. Select the entry with the Kobiton description to tell them apart from Cursor's built-in commands.
@@ -456,11 +456,39 @@ A local setup script fetches your API key directly from Kobiton and writes it to
 
 Setup uses a dedicated API key named `kobiton-mcp-<assistant>`, for example `kobiton-mcp-claude`. The first setup creates the key, and later setups reuse it. Your other API keys are not changed.
 
-Older plugin versions stop before setup runs and ask you to update the plugin. Update the plugin, then run setup again. An existing `~/.kobiton/.credentials` file keeps working without running setup again.
+Older plugin versions stop before setup runs and ask you to update the plugin. Update the plugin, then run setup again.
 
 [IMPORTANT]
 ====
 Setup in older plugin versions recorded the full API key in the AI assistant conversation. If you shared the conversation from one of those setup runs, rotate that API key in *Kobiton Portal > Settings > API Keys*. See xref:profile:manage-your-api-credentials.adoc[Manage your API credentials].
+====
+
+// Source: KOB-56627
+[#saved-profile]
+=== Saved credentials profile
+
+Setup saves your sign-in as a profile in `~/.kobiton/.credentials`. The Kobiton CLI, the virtualUSB client, and the plugin's skills read the same profile, so the plugin does not pass your API key to either CLI. For details on how each CLI reads the profile, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_sign_in_with_saved_credentials[Sign in with saved credentials].
+
+The saved profile requires these builds or later:
+
+* Kobiton CLI 2612.132328.0
+* virtualUSB client 2612.150351.0
+
+An earlier Kobiton CLI build fails with `environment variable not found`, and an earlier `vusb login` asks for a username. `/automate:doctor` reports either case and links to the install page.
+
+=== Update from an earlier plugin version
+
+Run `/automate:setup` once after you update to plugin version 1.20.0 or later. Setup converts the credentials file saved by the earlier plugin version and keeps every profile and comment in it. Until setup runs, skills that read the file stop and ask you to run `/automate:setup`.
+
+All AI assistants on the same computer share `~/.kobiton/.credentials`. A plugin version earlier than 1.20.0 cannot sign in with the converted file, and its setup writes the earlier format back. Update the plugin in every AI assistant that you use with Kobiton.
+
+=== Select a credentials profile
+
+Set `KOBITON_PROFILE` to the name of a saved profile to use it instead of the `default` profile. The Kobiton CLI, the virtualUSB client, and the plugin's scripts use the same profile.
+
+[NOTE]
+====
+The Kobiton CLI uses `KOBITON_USER` and `KOBITON_API_KEY` from the environment before the saved profile. The plugin's scripts read only the saved profile. If both variables are set, the CLI and the plugin's scripts can sign in as different users. Unset the variables to use the saved profile everywhere.
 ====
 
 == Test execution
