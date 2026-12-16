@@ -1,0 +1,15 @@
+// Source: KOB-57066
+
+== Basic Appium 4 support
+
+Basic Appium 4 sessions are supported alongside basic Appium 2 and basic Appium 3. Appium 4 is opt-in and does not change the default automation runtime.
+
+* Set `kobiton:runtime` to `appium4` to launch a basic Appium 4 session on Appium 4.0.2.
+* Basic Appium 2, basic Appium 3, and basic Appium 4 sessions can run at the same time on different devices.
+* Finding an element by image works in basic Appium 4 sessions.
+* The Flutter driver and Flutter Integration driver are not available for Appium 4. To test a Flutter app, use `appium2` or `appium3`.
+* In Android sessions on basic Appium 2, 3, and 4, `appium:systemPort` is assigned automatically. A value set in the script is ignored.
+
+For setup instructions and supported component versions, see xref:automation-testing:basic-appium-server/launch-a-basic-appium-4-session.adoc[Launch a basic Appium 4 session].
+
+// REVIEWER NOTE (KOB-57066): Appium 4 ships in a new deviceConnect build. Confirm the deviceConnect version that Private, Hybrid, and Standalone customers need before publishing this entry.
