@@ -1,0 +1,13 @@
+// Source: KOB-57371
+
+== Fixed network payload capture setup on iPads near a Personal Hotspot
+
+Network payload capture is set up at session start on iPads when a nearby iPhone Personal Hotspot is listed in the iPad's Wi-Fi settings. Previously, capture setup could fail in this situation on iPadOS 27, and the session ran without capture: no requests appeared in Session Explorer, and the downloaded HAR file had no entries. In some of these sessions, the capture proxy was also not cleared at the end of the session.
+
+Entering the capture proxy server and port during setup is also more reliable on iPads running iPadOS 26 or 27.
+
+These fixes apply when the capture proxy is set through the device's Settings app.
+
+// REVIEWER NOTE (KOB-57371): The fix is in deviceConnect, and the ticket does not list a fix version. Confirm the deviceConnect version that includes it, and whether Hybrid and Standalone customers must update deviceConnect to get it.
+
+// REVIEWER NOTE (KOB-57371): The Settings app proxy setup is enabled in the deviceConnect configuration and is not described in the public docs. Confirm how to describe the affected setup to customers, or remove the last paragraph.
