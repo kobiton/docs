@@ -166,6 +166,54 @@ $ vusb status
 }
 ----
 
+// Source: KOB-56622
+=== Check one device from a script
+
+To check whether one device is connected, pass the device UDID:
+
+[source,shell]
+----
+vusb status --udid <device-udid>
+----
+
+The exit status reports the result:
+
+[cols="1,3",options="header"]
+|===
+|Exit status |Meaning
+
+|`0`
+|The device is connected.
+
+|`3`
+|The device is not connected.
+
+|`4`
+|The virtualUSB service did not return a status, for example because it can't be reached.
+|===
+
+To print the status as JSON, add `--json`. With `--udid`, the JSON includes only that device:
+
+[source,shell]
+----
+vusb status --udid <device-udid> --json
+----
+
+Results are written to standard output (stdout) and errors to standard error (stderr). To list the exit statuses and the JSON fields, run:
+
+[source,shell]
+----
+vusb status --help
+----
+
+`vusb status` without options prints the same output and returns the same exit statuses as before.
+
+// REVIEWER NOTE (KOB-56622): The ticket does not state the exit statuses for `vusb status --json` without `--udid`. Confirm them before publication.
+
+// REVIEWER NOTE (KOB-56622): virtualUSB builds released before this change reject `--udid` and `--json` for `status` with a usage error (exit status `2`). Confirm the first virtualUSB build that supports these options so this section can name it.
+
+// REVIEWER NOTE (KOB-56622): A device that the virtualUSB service lists without a UDID yet is reported as not connected (exit status `3`). Confirm whether this can happen right after `vusb connect` and whether readers should retry.
+
 == `export-logs`
 
 To export virtualUSB logs, run:
