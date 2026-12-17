@@ -46,8 +46,7 @@ The `automate` plugin no longer requires a specific version of the Kobiton CLI o
 
 The skills and commands in Kobiton for Claude Code now pre-approve only a small set of specific actions.
 
-* Package managers, build tools, interpreters, shells, file edits, and hand-offs to other skills are no longer pre-approved.
-* Claude Code asks for your permission before any other action runs, such as a Kobiton CLI or virtualUSB command.
+* Claude Code asks for your permission before any other action runs, such as a Kobiton CLI or virtualUSB command, a package manager, build tool, interpreter, shell command, file edit, or hand-off to another skill.
 * Every skill and command still completes its workflow.
 
 // REVIEWER NOTE (KOB-57058): Test evidence shows permission prompts appear in the default (manual) permission mode and not in auto mode. Confirm whether to state this distinction.
@@ -58,7 +57,7 @@ The skills and commands in Kobiton for Claude Code now pre-approve only a small 
 
 === Kobiton for Claude Code installs without npm packages
 
-Installing the Kobiton automate plugin in Claude Code no longer installs npm packages. The installed plugin folder contains only the plugin's own files and is much smaller.
+Installing the Kobiton automate plugin in Claude Code adds only the plugin's own files. The installed plugin folder is much smaller because npm packages are no longer installed.
 
 Installing and updating the plugin continues to work in Claude Code, Codex, Cursor, and Gemini. For installation steps, see xref:ai:mcp/claude-code.adoc[Kobiton for Claude Code].
 
@@ -91,7 +90,7 @@ For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#create-test-run-over-mcp[`cr
 
 == Fold control appears when you join a running automation session
 
-* Fixed an issue where the fold control was sometimes missing from the session toolbar when you launched a foldable device that was already running an automation session. When the control was missing at launch, it stayed missing for the whole session. The control now appears in every launch on book-style foldable Android devices.
+* The fold control appears in the session toolbar every time you launch a book-style foldable Android device, including when the device is already running an automation session. Previously, the control was sometimes missing at launch and, when missing, stayed missing for the whole session.
 
 For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device[Fold or unfold device].
 
@@ -102,9 +101,11 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 
 == Devices no longer stay "in use" after a session ends
 
-A device no longer stays blocked with a "device is currently in use by another user" message after the previous session ends without a clean disconnect. Previously, the device could show as *Online* and available in Kobiton Portal, but launching a session failed. Restarting deviceConnect services did not release the device.
+A device becomes available for a new session about two minutes after the previous session ends, even when the previous session ended without a clean disconnect. This applies to manual sessions, Kobiton CLI sessions, Appium automation sessions, and virtualUSB connections.
 
-The device is released about two minutes after the previous session ends, and a new session can then be launched. This applies to manual sessions, Kobiton CLI sessions, Appium automation sessions, and virtualUSB connections. Devices in active sessions remain protected, and the same user can still rejoin their own session.
+Previously, the device could show as *Online* and available in Kobiton Portal, but launching a session failed with a "device is currently in use by another user" message. Restarting deviceConnect services did not release the device.
+
+Devices in active sessions remain protected, and the same user can still rejoin their own session.
 
 // REVIEWER NOTE (KOB-54019): The ticket confirms deployment to US Production (Cloud) and states that Cloud and Standalone run the same code. Confirm which Standalone release includes this fix before publishing in Standalone release notes.
 
@@ -113,9 +114,9 @@ The device is released about two minutes after the previous session ends, and a 
 
 == App parsing works for Android apps with large manifests
 
-Android apps with a large `AndroidManifest.xml` file are parsed normally. Previously, uploading one of these apps could leave the upload in the parsing state indefinitely and block parsing of other uploads.
+Android apps with a large `AndroidManifest.xml` file upload and parse without stalling. Previously, one of these uploads could sit in the parsing state indefinitely and block parsing of other uploads.
 
-An app uploaded to the App Repository that cannot be parsed within 10 minutes is marked as failed with the message "Parsing the app took too long. Upload the app again." Other uploads continue to be parsed.
+An app that cannot be parsed within 10 minutes is now marked as failed with the message "Parsing the app took too long. Upload the app again." Other uploads continue to be parsed.
 
 // REVIEWER NOTE (KOB-57380): The 10-minute limit is a configurable default. Confirm whether this entry also applies to Standalone and whether Standalone deployments use the same limit before publishing it outside Cloud release notes.
 
@@ -124,7 +125,7 @@ An app uploaded to the App Repository that cannot be parsed within 10 minutes is
 
 == Accessibility row in Test Result Analysis matches your plan
 
-* Fixed an issue where Test Result Analysis showed the *Accessibility* row to Kobiton Cloud organizations whose plan does not include Accessibility Assertion. On Kobiton Cloud, the *Accessibility* row now appears only when your organization's plan includes Accessibility Assertion. Kobiton Standalone is not affected.
+* In Kobiton Cloud, the *Accessibility* row in Test Result Analysis appears only when your organization's plan includes Accessibility Assertion. Previously, the row was shown to all Kobiton Cloud organizations regardless of plan. Kobiton Standalone is not affected.
 
 // Source: KOB-57382 from PR #1170
 // https://github.com/kobiton/docs/pull/1170
@@ -190,7 +191,7 @@ The `automate` plugin opens the device view in a device-sized Chrome window with
 
 The `debug-device-over-vusb` skill in the `automate` plugin now runs the virtualUSB client installed on your computer directly, with no bundled scripts. On Windows, the skill runs in PowerShell without Git Bash.
 
-* Reads `vusb status --udid` to tell whether a device is attached, not attached, or the virtualUSB daemon is stopped. Requires a virtualUSB client whose `vusb status` command accepts `--udid`.
+* Reports whether a device is attached, not attached, or the virtualUSB daemon is stopped. This requires a virtualUSB client whose `vusb status` command accepts `--udid`.
 * Directs you to `/automate:setup` when `vusb login` cannot read the saved profile, and never prompts for credentials.
 * `/automate:doctor` now fails for a virtualUSB client that does not support `vusb status --udid`, and notes when the client's folder is not on your PATH yet.
 * Gives the next step for the virtualUSB daemon and `adb` on each computer: the administrator dialog on macOS, `ANDROID_HOME` for `vusb setup-adb` on Windows, and the `dcb` service on Linux.
@@ -251,6 +252,8 @@ For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profi
 // Jira status at review: Wait For Deployment
 
 === Kobiton AI plugin saves and reads the shared profile
+
+`/automate:setup` saves your sign-in to the shared credentials file so the Kobiton CLI, the virtualUSB client, and the plugin all use the same profile.
 
 - `/automate:setup` now saves your sign-in as a credentials profile that the Kobiton CLI, the virtualUSB client, and the plugin all read. The plugin no longer passes your API key to either CLI.
 - `/automate:setup` converts a credentials file saved by an earlier plugin version and keeps every profile and comment in it. Run setup once after you update the plugin.
@@ -327,7 +330,7 @@ Existing leftover device records have also been hidden. A hidden device is liste
 
 == Devices show as unplugged when their deviceConnect host goes offline
 
-* Fixed an issue where devices stayed in an in-use or available state after their deviceConnect host went offline. These devices now show as unplugged:
+* When a deviceConnect host goes offline, each device it hosted now shows as unplugged. Previously, these devices stayed in an in-use or available state.
 ** Device lists and the *Hide unplugged devices* filter treat them as unplugged.
 ** Their state matches the device availability report.
 ** When the deviceConnect host reconnects, each device returns to its normal state.
