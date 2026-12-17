@@ -1,0 +1,14 @@
+// Source: KOB-56744
+
+== virtualUSB debugging skill improvements
+
+The `debug-device-over-vusb` skill in the `automate` plugin now runs the virtualUSB client installed on your computer directly, with no bundled scripts. On Windows, the skill runs in PowerShell without Git Bash.
+
+* Reads `vusb status --udid` to tell whether a device is attached, not attached, or the virtualUSB daemon is stopped. Requires a virtualUSB client whose `vusb status` command accepts `--udid`.
+* Directs you to `/automate:setup` when `vusb login` cannot read the saved profile, and never prompts for credentials.
+* `/automate:doctor` now fails for a virtualUSB client that does not support `vusb status --udid`, and notes when the client's folder is not on your PATH yet.
+* Gives the next step for the virtualUSB daemon and `adb` on each computer: the administrator dialog on macOS, `ANDROID_HOME` for `vusb setup-adb` on Windows, and the `dcb` service on Linux.
+
+For details, see xref:ai:mcp/debug-over-virtualusb.adoc[Debug over virtualUSB].
+
+// REVIEWER NOTE (KOB-56744): Publish only after the virtualUSB client build that supports `vusb status --udid` is the build served from the virtualUSB install page. Older clients are stopped by the skill and by `/automate:doctor`. Also confirm Linux support: the Linux step comes from the ticket's Release Note field, but the Debug over virtualUSB page still lists Linux as not supported.
