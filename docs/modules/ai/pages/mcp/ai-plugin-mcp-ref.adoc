@@ -317,7 +317,7 @@ IMPORTANT: Using these skills in Claude Desktop requires a Claude Code subscript
 |Watch a running test run and report state changes. Surfaces the live remediation URL when an execution is blocked, and reports a blocked execution as blocked rather than passed.
 
 |`debug-device-over-vusb`
-|Debug an app on a private Kobiton device connected to your computer over virtualUSB. Installs the pinned virtualUSB client, connects the device so it appears in `adb` or Xcode, runs the install, reproduce, and capture-logs loop, and always disconnects the device at the end. See xref:mcp/debug-over-virtualusb.adoc[Debug over virtualUSB].
+|Debug an app on a private Kobiton device connected to your computer over virtualUSB. Uses the virtualUSB client installed on your computer, connects the device so it appears in `adb` or Xcode, runs the install, reproduce, and capture-logs loop, and always disconnects the device at the end. See xref:mcp/debug-over-virtualusb.adoc[Debug over virtualUSB].
 |===
 
 === Choose a skill
@@ -431,7 +431,7 @@ The full page source and the screenshot remain available. Your AI assistant read
 |Write your Kobiton credentials to `~/.kobiton/.credentials` without your API key passing through the AI assistant. See <<setup-credentials,Setup and your API key>>. Also installs the `~/.kobiton/bin/kobiton` CLI wrapper used by `run-interactive-session`.
 
 |`/automate:doctor`
-|Read-only diagnostic for the CLI installation, credentials file, active profile, and required fields. Also reports the pinned and installed virtualUSB client versions. Prints remediation hints for any failures.
+|Read-only diagnostic for the CLI installation, credentials file, active profile, and required fields. Also fails when the installed virtualUSB client's `vusb status` command does not accept `--udid`, and notes when the client's folder is not on your PATH yet. Prints remediation hints for any failures.
 |===
 
 On Cursor CLI and Cursor IDE, plugin commands register without a namespace prefix, so these appear as `/setup` and `/doctor`. Select the entry with the Kobiton description to tell them apart from Cursor's built-in commands.
