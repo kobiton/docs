@@ -17,6 +17,28 @@ Search for `@mcp kobiton` in VS Code Extensions, install the server, and sign in
 
 == Kobiton MCP server
 
+// Source: KOB-57085 from PR #1148
+// https://github.com/kobiton/docs/pull/1148
+
+=== Create test runs through the Kobiton MCP server
+
+Claude Code users can create Kobiton test runs from test cases or test suites using the `create-test-run` skill, without installing a separate plugin.
+
+This capability requires Claude Code v2.1.331 or later.
+
+For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#create-test-run-over-mcp[`create-test-run` served by the MCP server in Claude Code].
+
+// Source: KOB-57059 from PR #1144
+// https://github.com/kobiton/docs/pull/1144
+
+=== Simplified Kobiton MCP server installation
+
+Installing the Kobiton MCP server for Claude Code no longer requires additional npm packages, reducing installation dependencies and size.
+
+For installation steps, see xref:ai:mcp/claude-code.adoc[Kobiton for Claude Code].
+
+// REVIEWER NOTE (KOB-57059): This change ships with KOB-56626, and the release order calls for it after KOB-56620 and KOB-56621. Publish this entry in the same release as those tickets.
+
 // Source: KOB-56626 from PR #1147
 // https://github.com/kobiton/docs/pull/1147
 
@@ -47,17 +69,6 @@ In Claude Code's manual permission mode, Kobiton commands and skills require app
 // REVIEWER NOTE (KOB-57058): Test evidence shows permission prompts appear in the default (manual) permission mode and not in auto mode. Confirm whether to state this distinction.
 // REVIEWER NOTE (KOB-57058): This change ships in the same plugin release as KOB-56626, after KOB-56620 and KOB-56621. Publish with that plugin release.
 
-// Source: KOB-57059 from PR #1144
-// https://github.com/kobiton/docs/pull/1144
-
-=== Simplified Kobiton MCP server installation
-
-Installing the Kobiton MCP server for Claude Code no longer requires additional npm packages, reducing installation dependencies and size.
-
-For installation steps, see xref:ai:mcp/claude-code.adoc[Kobiton for Claude Code].
-
-// REVIEWER NOTE (KOB-57059): This change ships with KOB-56626, and the release order calls for it after KOB-56620 and KOB-56621. Publish this entry in the same release as those tickets.
-
 // Source: KOB-57060 from PR #1143
 // https://github.com/kobiton/docs/pull/1143
 
@@ -65,29 +76,16 @@ For installation steps, see xref:ai:mcp/claude-code.adoc[Kobiton for Claude Code
 
 The Kobiton MCP server includes a link to the https://kobiton.com/privacy-policy/[Kobiton privacy policy] and provides installation references for the Kobiton CLI and virtualUSB client.
 
-// Source: KOB-57085 from PR #1148
-// https://github.com/kobiton/docs/pull/1148
+// Source: KOB-57382 from PR #1170
+// https://github.com/kobiton/docs/pull/1170
 
-=== Create test runs through the Kobiton MCP server
+== Improved real-time updates in Kobiton Portal
 
-Claude Code users can create Kobiton test runs from test cases or test suites using the `create-test-run` skill, without installing a separate plugin.
+Kobiton Portal displays real-time updates after signing in with a username or email address and password, without requiring a page refresh.
 
-This capability requires Claude Code v2.1.331 or later.
-
-For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#create-test-run-over-mcp[`create-test-run` served by the MCP server in Claude Code].
-
-// Source: KOB-57218 from PR #1161
-// https://github.com/kobiton/docs/pull/1161
-
-== Improved fold control availability on Android devices
-
-The fold control appears in the manual session toolbar when launching a book-style Android foldable device, including devices already running an automation session.
-
-Previously, the fold control could be missing for the entire session.
-
-For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device[Fold or unfold device].
-
-// REVIEWER NOTE (KOB-57218): The foldable device pages state that fold and unfold controls are available in manual sessions only. Confirm whether those pages should also say that the control is available when you launch a device that is already running an automation session.
+* *Session Explorer*, including *AI Progress*, updates when analysis finishes.
+* The *Devices* page reflects device status changes.
+* Test runs remain accessible while processing, even when real-time updates are unavailable.
 
 // Source: KOB-54019 from PR #1139
 // https://github.com/kobiton/docs/pull/1139
@@ -109,6 +107,19 @@ Android apps with large manifest files are processed without interrupting other 
 
 // REVIEWER NOTE (KOB-57380): The 10-minute limit is a configurable default. Confirm whether this entry also applies to Standalone and whether Standalone deployments use the same limit before publishing it outside Cloud release notes.
 
+// Source: KOB-57218 from PR #1161
+// https://github.com/kobiton/docs/pull/1161
+
+== Improved fold control availability on Android devices
+
+The fold control appears in the manual session toolbar when launching a book-style Android foldable device, including devices already running an automation session.
+
+Previously, the fold control could be missing for the entire session.
+
+For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device[Fold or unfold device].
+
+// REVIEWER NOTE (KOB-57218): The foldable device pages state that fold and unfold controls are available in manual sessions only. Confirm whether those pages should also say that the control is available when you launch a device that is already running an automation session.
+
 // Source: KOB-57096 from PR #1150
 // https://github.com/kobiton/docs/pull/1150
 
@@ -116,28 +127,20 @@ Android apps with large manifest files are processed without interrupting other 
 
 The *Accessibility* row in Test Result Analysis is displayed for Kobiton Cloud organizations with Accessibility Assertion included in their subscription.
 
-// Source: KOB-57382 from PR #1170
-// https://github.com/kobiton/docs/pull/1170
-
-== Improved real-time updates in Kobiton Portal
-
-Kobiton Portal displays real-time updates after signing in with a username or email address and password, without requiring a page refresh.
-
-* *Session Explorer*, including *AI Progress*, updates when analysis finishes.
-* The *Devices* page reflects device status changes.
-* Test runs remain accessible while processing, even when real-time updates are unavailable.
-
 == Component versions
 
-// Editor review required: component versions not yet verified.
-// Kobiton MCP server versions referenced in this draft, for later verification:
-//   1.19.0 — KOB-56626, KOB-56743, KOB-57058, KOB-57059
-//   1.20.0 — KOB-55482
-//   1.21.0 — KOB-57163 (per reviewer note)
-// deviceShare versions referenced in this draft, for later verification:
-//   2612.9 — KOB-55784
-// Gigacap versions referenced in this draft, for later verification:
-//   2612.1 — KOB-56726
+* Portal 2612.18
+* deviceConnect 2612.18
+* Kobiton MCP server 1.19.0
+
+// Pending version evidence to retain until the December 18 release-status check.
+// Do not publish these as Component versions entries unless their associated
+// ticket reaches Released before publication.
+//
+// Kobiton MCP server 1.20.0 — KOB-55482 (WFD)
+// Kobiton MCP server 1.21.0 — KOB-57163 (WFD)
+// deviceShare 2612.9       — KOB-55784 (WFD)
+// Gigacap 2612.1           — KOB-56726 (WFD)
 
 // =============================================================
 // TEMPORARY REVIEW SECTION — NOT FOR PUBLICATION
