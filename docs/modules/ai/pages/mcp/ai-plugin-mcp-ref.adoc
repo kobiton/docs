@@ -403,6 +403,20 @@ All MCP tools and the `run-automation-suite` skill work on every platform your h
 The `run-interactive-session` skill ships a CLI binary built for macOS as a single-architecture x86_64 executable. It runs natively on Intel Macs and under Rosetta 2 on Apple Silicon. No Linux or Windows build ships. On those platforms, use `run-automation-suite` or `drive-automation-session`, or call the MCP tools directly.
 ====
 
+// Source: KOB-57499
+// REVIEWER NOTE (KOB-57499): Deployment is on hold until the final skill package is published. Confirm this section matches production behavior before publishing.
+// REVIEWER NOTE (KOB-57499): The ticket lists Claude Code v2.1.331 or later in its acceptance criteria. Confirm whether to state this as a requirement.
+// REVIEWER NOTE (KOB-57499): The ticket notes that the copy served by the MCP server always uploads with the MCP tools and cannot use the kobiton CLI, and that a pending change removes this limit before deployment. Confirm whether a limitation statement is needed.
+// REVIEWER NOTE (KOB-57499): `upload-app` is not listed in the Skills table above, which states six skills. Confirm whether to add it and update the count.
+[#skills-from-mcp-server]
+=== Skills delivered by the Kobiton MCP server
+
+In Claude Code, the Kobiton MCP server delivers the `upload-app` skill in addition to the copy bundled in the `automate` plugin. Other AI tools use the copy in the plugin.
+
+The `upload-app` skill uploads a local app build (`.apk`, `.aab`, `.ipa`, `.app`, or `.zip`) to the Kobiton app repository and returns its App ID and Version ID.
+
+The MCP server also delivers the skill's reference files. Claude Code opens them when it needs them.
+
 // Source: KOB-55269. Robot Ranch (Ledger) draft for docs-team review.
 // REVIEWER NOTE: Applies to automate plugin 1.15.0. The page header still states 1.13.0.
 [#filtered-ui-tree]
