@@ -30,6 +30,16 @@ The 4.28.0S upgrade converts the command ID columns in the database to `bigint`,
 // 4.27.2S for 4.27.0S and later) need to say that rolling back from 4.28.0S requires a database
 // restore? KOB-56745 is still In Progress; confirm it ships in 4.28.0S.
 
+== Select Allow on the dc-services prompt
+
+After the upgrade to 4.28.0S, macOS shows the prompt `Allow “dc-services” to find devices on local networks?` once on each Mac mini host. Sign in to the Mac mini as the `deviceconnect` user and select *Allow*. Until the prompt is answered with *Allow*, deviceConnect can't connect to the Standalone server.
+
+Don't select *Don't Allow*, and don't sign out of the Mac mini or restart it while the prompt is open: macOS saves an unanswered prompt as *Don't Allow*. On macOS earlier than 27.2, *Don't Allow* can't always be undone in System Settings. If deviceConnect can't connect after the upgrade, contact Kobiton Support.
+
+// Source: KOB-56800
+// REVIEWER NOTE (KOB-57432): The one-time prompt applies to updates to deviceConnect 2611.23 or later
+// from versions earlier than 2611.17. Confirm against the final 4.28.0S deviceConnect version.
+
 == Apply Ubuntu security updates
 
 Run `sudo kobictl run os-patch` on the Standalone server to apply Ubuntu security updates. The packages the release depends on are held during the run, so updates cannot move them past the versions the release uses. Kernel and NVIDIA driver updates are held too, so the Standalone deployment keeps running. Add `--reboot` to also install those updates and restart the server.
