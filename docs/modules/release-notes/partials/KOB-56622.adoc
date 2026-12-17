@@ -1,0 +1,12 @@
+// Source: KOB-56622
+=== Scriptable device status in virtualUSB CLI
+
+`vusb status` can now report whether one device is connected, for use in scripts and AI agents.
+
+* `vusb status --udid <device-udid>` exits with `0` when the device is connected, `3` when it is not connected, and `4` when the virtualUSB service did not return a status.
+* `vusb status --json` prints the status as JSON. With `--udid`, the JSON includes only that device.
+* `vusb status --help` lists the exit statuses and the JSON fields.
+
+`vusb status` without options works as before.
+
+For details, see xref:debugging:virtualusb-cli-commands.adoc#_check_one_device_from_a_script[Check one device from a script].
