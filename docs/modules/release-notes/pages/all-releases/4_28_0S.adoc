@@ -1,0 +1,305 @@
+= Standalone 4.28.0S
+
+// KOB-57432. Sources: the Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13,
+// 2026-11-20, 2026-12-04, and 2026-12-11; KOB-56745 (command ID migration); KOB-56004 (Ubuntu
+// security updates).
+// Scope: items released after 4.27.2S (2026-10-21; Portal 2610.19, deviceConnect 2610.21,
+// Gigacap 2610.19). Cutoff assumed at the last versions in the latest Cloud release notes
+// (2026-12-11): Portal 2612.11 and deviceConnect 2612.11. That page lists no Gigacap version, so
+// Gigacap uses the last listed version, 2611.30 (2026-12-04). The cutoff may change.
+//
+// Excluded as already in 4.27.2S: Linux device hosts (KOB-55044), CLI session data capture
+// (KOB-52718), `null` for missing element attributes (KOB-55522), iPad Inspector XML hierarchy
+// (KOB-53277), report exports and Retained Devices counts (KOB-55321, KOB-55244, KOB-55544).
+// Excluded as Cloud only: Kobiton Status Page link in the help widget (KOB-55737); iOS re-sign
+// modes (KOB-53008), which no Standalone release includes yet.
+// Excluded as not supported on Standalone: Android emulator changes (Tidy up offline emulators
+// KOB-56486, Virtual Device badge KOB-56786, emulator names KOB-54337). Virtual devices are not
+// supported on Standalone (manual-testing:start-a-virtual-session.adoc).
+
+_TBD_
+
+== Downgrading from 4.28.0S
+
+The 4.28.0S upgrade converts the command ID columns in the database to `bigint`, and a downgrade doesn't revert them. After a downgrade to 4.27.2S, the database keeps the 4.28.0S column types, and Scriptless Test Runs fail with `Device retry exceeded`. Manual sessions aren't affected. To go back to 4.27.2S, restore the database backup taken before the upgrade.
+
+// Source: KOB-57432 acceptance criteria (wording) and the 2026-12-16 gem52 comment; migration
+// 20261125100000-convert-command-id-columns-to-bigint.js (KOB-56745).
+// REVIEWER NOTE (KOB-57432): Two questions are still open on the ticket. Is downgrading from 4.28.0S
+// supported only through a database restore? Does the rollback procedure (KOB-55463, announced in
+// 4.27.2S for 4.27.0S and later) need to say that rolling back from 4.28.0S requires a database
+// restore? KOB-56745 is still In Progress; confirm it ships in 4.28.0S.
+
+== Apply Ubuntu security updates
+
+Run `sudo kobictl run os-patch` on the Standalone server to apply Ubuntu security updates. The packages the release depends on are held during the run, so updates cannot move them past the versions the release uses. Kernel and NVIDIA driver updates are held too, so the Standalone deployment keeps running. Add `--reboot` to also install those updates and restart the server.
+
+For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
+
+// Source: KOB-56004; wording from the KOB-57432 acceptance criteria. Procedure in admin-docs
+// (KOB-57376, kobiton/admin-docs#310); no hyperlink per the ticket.
+
+== Basic Appium 3 support
+
+Standalone deployments support basic Appium 3 sessions alongside basic Appium 2. Appium 3 is opt-in and does not change the default automation runtime.
+
+* Set `kobiton:runtime` to `appium3` to launch a basic Appium 3 session.
+* Basic Appium 2 and basic Appium 3 sessions can run simultaneously on different devices.
+* Basic Appium 2 drivers are updated, including major version updates for the XCUITest and UiAutomator2 drivers.
+
+For setup instructions and supported component versions, see xref:automation-testing:basic-appium-server/launch-a-basic-appium-3-session.adoc[Launch a basic Appium 3 session].
+
+// Source: Cloud release notes 2026-11-20.
+
+== Device support
+
+=== iPhone Duo
+
+Manual sessions support iPhone Duo devices. Users can interact with the cover screen and inner screen, fold or unfold the device, and inspect elements on either screen.
+
+* The session stream, taps, and screenshots follow the active screen, whether the device is folded or unfolded.
+* *Inspector* highlights and element taps in apps align with the active screen.
+* *Rotate Screen* is not supported on iPhone Duo devices.
+
+For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
+
+=== Android 18 Beta 1
+
+Android 18 Beta 1 devices are supported for manual and automated testing. Passcode management and device cleanup are not supported on Android 18 Beta 1. Espresso tests require Espresso 3.7.0 or later.
+
+// Source: Cloud release notes 2026-11-20, 2026-12-11.
+
+== Network Payload Capture enhancements
+
+=== Capture options and profiles
+
+When launching a manual session in Kobiton Portal, two capture options are available alongside saved Network Capture Profiles:
+
+* *All requests:* Capture traffic across all domains without creating a saved profile.
+* *Custom:* Specify domains or capture patterns for the session without saving a profile.
+
+The *Network Capture Profiles* interface replaces the previous configuration controls with a single *Capture Filter* field that supports domains, wildcards, and URL paths.
+
+=== HAR exports
+
+Downloaded HAR files include the session ID in their filenames, use HAR 1.2 format, and record the session's capture filters. When capture is requested but no traffic is recorded, an empty HAR file is generated with a "no traffic captured" note.
+
+=== Deployment
+
+Network Payload Capture runs independently of deviceConnect and can be installed on the same host or a separate server. A single Network Payload Capture instance can serve multiple deviceConnect hosts.
+
+Network Payload Capture is not supported in sessions launched through Kobiton CLI or for apps that use certificate pinning.
+
+For setup instructions, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
+
+// Source: Cloud release notes 2026-12-11. Network Payload Capture is on Standalone since 4.16.1S.
+// The Hybrid-only paragraph (older deviceConnect hosts, deviceConnect 2612.11 minimum) is dropped: 4.28.0S ships
+// deviceConnect 2612.11.
+
+== Appium automation updates
+
+=== Device selection
+
+Appium sessions start when the request includes `platformName`. Previously, these requests failed with `deviceTags is required`.
+
+* When `udid` isn't provided, `platformName` is the only required device-selection capability. `deviceName` and `kobiton:deviceTags` are optional filters.
+* An empty `kobiton:deviceTags` value is ignored.
+* If neither `udid` nor `platformName` is provided, session creation fails with `platformName is required`.
+* Device tag matching uses *Org* tags and the requesting user's *Me* tags. Another user's *Me* tag with the same name no longer affects device selection. Scripts that selected devices with another user's *Me* tags must use an *Org* tag or one of the requesting user's tags.
+* When no device matches, error messages reflect only devices with the requested tags.
+
+For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
+
+// Source: Cloud release notes 2026-11-06, 2026-11-13, 2026-12-04.
+
+=== Private mode
+
+Turn on private mode in a Xium or basic Appium 2 automation session to pause recording while a script handles private data.
+
+* Turn on private mode with the `kobiton:privateMode` capability at session start, or turn it on and off during the session with the `Update Settings` Appium command.
+* While private mode is on, screenshots, logs, WebDriver traffic, view trees, system metrics, and network capture are not recorded. Commands run during this time are hidden in Session Explorer, and the session video skips the private part.
+
+For details and limitations, see xref:automation-testing:scripting/obfuscate-private-data-in-appium-script.adoc[].
+
+// Source: Cloud release notes 2026-11-13.
+
+=== New commands and capabilities
+
+* `mobile: pushFile` and `mobile: pullFile` are supported on Android and iOS, with a 100 MB file-size limit.
+* `mobile: deviceIdentifiers` retrieves the Advertising ID (AAID) and Android ID from Android devices. For details, see xref:automation-testing:scripting/read-device-identifiers-in-appium-script.adoc[].
+* The `appium:language` and `appium:locale` capabilities set the Android device language and locale at session start.
+* On Android and iOS, `waitForIdleTimeout` controls how long taps and swipes wait for the device to become idle when `kobiton:waitForIdle` is `true`. The default timeout is 10 seconds. See xref:automation-testing:capabilities/available-capabilities.adoc#_waitForIdleTimeout[waitForIdleTimeout].
+* On iOS, the `customSnapshotTimeout` and `snapshotMaxDepth` settings are supported. See xref:automation-testing:capabilities/available-capabilities.adoc#_customSnapshotTimeout[`customSnapshotTimeout`] and xref:automation-testing:capabilities/available-capabilities.adoc#_snapshotMaxDepth[`snapshotMaxDepth`].
+* Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) works in basic Appium sessions.
+
+// Source: Cloud release notes 2026-11-20, 2026-12-04, 2026-12-11.
+// REVIEWER NOTE (KOB-55417): The Cloud page asks to confirm DRM ID support is published. DRM ID is
+// left out here.
+
+=== Element inspection and web contexts
+
+* Inspector and Appium page source requests retrieve element information from iOS screens that contain elements with unbounded positions or sizes. Previously, these screens could show an empty XML hierarchy or return `JSON serialization failed`.
+* On iOS, native element searches find app icons on the home screen and elements on system sheets, including Wi-Fi sign-in sheets.
+* In iOS Xium sessions, tapping, clearing, or typing into an element succeeds when iOS can't scroll the element into view, such as a field covered by the on-screen keyboard.
+* XPath element searches on iOS return an error instead of becoming unresponsive.
+* iOS sessions retry unresponsive Web Inspector connections, so `WEBVIEW` contexts are discovered reliably, including in Auth0 authentication flows.
+* On Android, each Appium session in the same mixed session lists the `WEBVIEW` context for a page open in Chrome or a Chrome Custom Tab.
+* Web-specific commands return a `no such window` error stating that a web context is required when they run outside a valid web context.
+* Android page source requests return reliably during screen transitions, and Inspector data loads reliably after slow app launches.
+
+// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-11-20, 2026-12-11.
+
+=== Errors and session reliability
+
+* Xium sessions started with Selenium 3 or Selenium 4 Java clients, including Appium Java client 10, return standard W3C WebDriver errors, such as `NoSuchElementException`.
+* Commands that fail with an invalid argument error return HTTP status `400` instead of `500`.
+* An unresponsive session no longer disrupts other automation sessions. Requests to sessions that cannot respond return an error instead of waiting indefinitely.
+* Appium 2 and Appium 3 sessions keep running when an Android Appium session on the same deviceConnect host ends.
+* A device accepts new basic Appium 2 sessions as soon as the previous session ends, even when its cleanup encounters a failed step. Requests for a device in cleanup return an error saying so.
+* Basic Appium 2 sessions start on macOS hosts after a deviceConnect upgrade, without a host restart.
+* Mixed sessions on Android devices support consecutive Appium 2 scripts without exiting and reopening the session.
+* Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
+* On iOS 15 and iOS 16, `mobile: terminateApp` keeps working during long-running sessions without a device reboot.
+
+// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11.
+
+== Turbo Test updates
+
+* Turbo Test sessions end when the session timeout (`session_timeout`) is reached. The test script and every process it started are stopped, and the device is released. Previously, a script that ran past the timeout kept the device in use.
+* Turbo Test recovers automatically from interrupted connections. When Turbo Test is at capacity, new session requests receive an error explaining that the service is busy, and queued sessions retry when capacity becomes available. See xref:automation-testing:turbo-test-execution/run-appium-test.adoc#_handle_busy_test_executors[When Turbo Test is at capacity].
+* Completed Turbo Test sessions consistently display the *Test Report* section in Session Overview, and the Kobiton API returns the test report download URL.
+* Turbo Test sessions that don't include `udid`, `device_name`, or `device_tags` fail with `one of udid, device_name or device_tags is required`.
+
+// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06.
+
+== Native framework testing improvements
+
+* A new runner runs native XCUITest tests directly in deviceConnect, bypassing `xcodebuild` on the host. Set the test framework to `kobiton-xcuitest` to use it. The runner does not support iOS 17.0 through 17.3.
+* Native XCUITest runs started with `kobiton test run --stream` report setup and launch failures before any test runs, and exit with a non-zero status.
+* Environment variables passed to XCUITest and UIAutomator runs reach the test, and failed XCUITest test commands show a `FAILED` status.
+* Parallel `kobiton test run --stream` runs install an appropriately signed app on each device, including devices that use different provisioning profiles.
+
+For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
+
+// Source: Cloud release notes 2026-12-04.
+
+== Scriptless Test Runs and Test Case validation
+
+* Scriptless Test Runs reproduce portrait and landscape screen rotations captured during baseline sessions. Existing Test Cases do not require re-recording.
+* Test Management identifies Test Cases that cannot be replayed before a Test Run starts. The *Run* option is not available for these Test Cases, with guidance on recording them again. Test Case API responses include the new `run_blocked_reason` field.
+* Scriptless Test Runs report specific initialization errors and end unsuccessful attempts sooner, instead of retrying and returning `Device retry exceeded`.
+
+For details, see xref:test-management:test-cases.adoc[Test Cases].
+
+// Source: Cloud release notes 2026-10-30, 2026-12-04.
+
+== Manual session improvements
+
+* *Upload File* and *Install From URL* accept zipped `.app` files on real iOS devices. Apps whose build type doesn't match the device, such as an iOS Simulator build on a real device, are stopped before installation with a clear message. For details, see xref:manual-testing:install-an-app.adoc#_ios_build_types[iOS build types].
+* Installing an iOS app built with an App Store distribution profile shows the error reported by the device instead of an incorrect AD-403 error.
+* The live view keeps up with session actions on Android when Lightning mode is turned off.
+* The *Screen Reader* panel controls work with both the Default and Enhanced TalkBack keymaps on Android devices.
+* Android screenshots wait for the first available display frame after a session starts, the device rotates, or the display refreshes.
+* Lightning mode recordings save reliably during extended operation, and Lightning mode supports Android devices with video encoders that cannot stream at native resolution, such as the Samsung Galaxy Tab A9+.
+
+// Source: Cloud release notes 2026-10-30, 2026-11-06, 2026-11-13.
+
+== Session data and Session Explorer
+
+* Ended sessions keep their final status on the *Sessions* page, such as *Complete* or *Terminated*, matching the session *Overview*.
+* Session commands and final session states are preserved during temporary database interruptions and saved when connectivity returns.
+* Sessions that generate more than 5 GB of device logs complete with device metrics, network capture, and log bundles available. A combined device log is not generated for these sessions.
+* Device Metrics counts reclaimable cached memory as free memory on Android and iOS, closer to Android Settings and Xcode Instruments. Sessions recorded before the upgrade keep their original values.
+* For Kobiton CLI sessions, the Kobiton API returns command counts that match the steps in Session Explorer.
+
+// Source: Cloud release notes 2026-10-23, 2026-11-06, 2026-12-04, 2026-12-11.
+// Support log retrieval sentence from 2026-12-04.adoc dropped: it describes Cloud Support access.
+
+== Analytics reports
+
+=== New reports
+
+* *Individual Sessions* lists every session started in a selected date range, one row per session, for organization ADMINs. See xref:reporting:individual-sessions-report.adoc[].
+* *Usage Dashboard* gives organization administrators an overview of session usage, device utilization, and team activity, with date range and team filters and CSV export. The Usage Dashboard replaces the Usage Report.
+* *Mean Time Between Failure (MTBF)* measures how long devices stay online between offline events, summarized by week. It loads for organizations with large device fleets.
+
+=== Report updates
+
+* *Parallel Sessions* includes retained devices when calculating peak parallel sessions, even when those devices have no active sessions.
+* The Analytics Reports page displays report descriptions and a *Category* filter alongside *Search*. PNG exports render long table values within their columns.
+
+// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-13, 2026-11-20, 2026-12-04.
+
+== Kobiton CLI and virtualUSB
+
+* `kobiton file rm` removes a file or an empty folder from an Android or iOS device. See xref:kobiton-cli:cli-commands.adoc#file-rm[`file rm`].
+* `kobiton file push` and `kobiton file pull` return a non-zero exit status when a transfer fails, with specific messages such as `Read-only file system` or `No such file or directory`.
+* Commands that pass `-s <SESSION_ID>` with a session token for a different session fail with an error instead of acting on the wrong session. See xref:kobiton-cli:use-the-cli.adoc#_use_session_context_consistently[Use session context consistently].
+* `kobiton app sign` displays the signed app's binary key.
+* On iOS 15 and iOS 16, `app run`, `app kill`, and `device ps` keep working during long-running sessions without a device reboot.
+* virtualUSB installers for macOS and Windows add `vusb` to your `PATH`, and Kobiton CLI install scripts add `kobiton` to your `PATH`. See xref:debugging:add-virtualusb-to-your-path.adoc[Run virtualUSB commands from any directory] and xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton CLI].
+* Kobiton CLI and `vusb` show a notice when a newer build is published. Set `KOBITON_UPDATE_CHECK=0` to turn off the check.
+
+// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11.
+
+== Kobiton MCP server
+
+* The Kobiton MCP server supports version 2026-07-28 of the Model Context Protocol, including stateless requests, change-notification subscriptions, and per-request logging. Clients using earlier versions continue to work.
+* Tool definitions are streamlined, and list tools use a consistent response structure. Errors explain what action is needed so AI assistants can recover or retry.
+* Signed file links returned by the MCP server expire after 15 minutes.
+* Codex CLI users can set up and verify their Kobiton configuration from Codex CLI.
+
+For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc[Kobiton AI plugin and tools reference].
+
+// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-20, 2026-12-04, 2026-12-11.
+// Tool and skill names left out per release-note conventions.
+
+== Apps and iOS signing
+
+* The version details of an iOS app in *Apps* include a *Signing* section with provisioning profile information, including device coverage and expiration. See xref:apps:app-metadata.adoc#_signing[Signing].
+* App uploads finish parsing or end in a parsing failure instead of staying in *Parsing*. Apps waiting to be parsed can be deleted from Portal.
+* Image injection supports Android apps built with R8 code optimization. Apps that use method handles cannot be instrumented, and instrumentation stops with an error.
+
+// Source: Cloud release notes 2026-10-23, 2026-11-13, 2026-11-20, 2026-12-04.
+
+== Kobiton API updates
+
+* App and app version responses in Kobiton API v2 include a `signing` object with the provisioning profile type, device coverage, team ID, and expiration dates. Android app versions, and iOS app versions uploaded before 4.28.0S, return `signing: null`.
+* 64-bit ID fields such as `order_id` and `command_id` return as JSON numbers. Update integrations that parse these fields as strings to accept numbers.
+* For test runs with 10 or more devices or test cases, `GET /v2/test-runs/{testRunId}` returns devices and test cases in run order.
+* Updates through `PUT /v2/sessions/{id}` take effect immediately. For completed sessions, the state can be set to `PASSED` or `FAILED`; updating a running session's state returns HTTP 400.
+* `GET /v2/devices` and `GET /v2/devices/udid/{deviceUdid}` return a device's `passcode` to every user who can access the device.
+* Adding a tag that is already assigned to a device succeeds instead of returning an error.
+* Signed app versions include the `app_binary_key` field.
+
+// Source: Cloud release notes 2026-11-06, 2026-11-20, 2026-12-04.
+
+== Device management and passcodes
+
+* Android devices with a passcode display the passcode icon in card and list views. The *Passcode* filter offers *Enabled* and *Not Enabled*. See xref:devices:device-metadata.adoc#_passcode[Passcode].
+* The *Passcode Feature Enforced* setting no longer turns off intermittently during Android device reconnection.
+* iOS devices with an enforced passcode policy complete automated passcode setup when a *Passcode Requirement* alert appears.
+
+// Source: Cloud release notes 2026-11-06, 2026-12-11.
+
+== deviceConnect improvements
+
+* deviceConnect Console shows the *Kobiton* and *gigacap* connection statuses in its header, with *Online*, *Offline*, *Error*, or *Not Configured* states.
+* The deviceConnect Console device list loads when an iOS device is covered by provisioning profiles from more than one Apple Developer team.
+* New Android devices appear in the device list right away, before USB debugging is allowed, with a status such as `Device inaccessible: Unauthorized`.
+* iOS devices reconnect more quickly when disconnected and reconnected to a macOS host during device initialization.
+* Android devices recover automatically when the on-device control service becomes unresponsive. If recovery fails, the device goes offline instead of showing as *Online*.
+* deviceConnect uses memory more efficiently during extended manual and automated sessions.
+* The nginx web server bundled with deviceConnect on macOS hosts is updated to version 1.30.7 to address security vulnerabilities.
+
+// Source: Cloud release notes 2026-11-13, 2026-11-20, 2026-12-04, 2026-12-11.
+
+== Component versions
+
+* Portal 2612.11
+* deviceConnect 2612.11
+* Gigacap 2611.30
+
+// REVIEWER NOTE: Versions are the assumed cutoff (last versions in the 2026-12-11 Cloud release
+// notes; Gigacap from 2026-12-04). Update when the ticket sets the cutoff. 4.27.2S also listed
+// deviceShare 2610.6; no later deviceShare version appears in the Cloud pages.
