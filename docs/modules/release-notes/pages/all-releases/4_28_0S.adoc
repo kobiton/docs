@@ -54,7 +54,7 @@ For the complete procedure, refer to the Kobiton Admin Docs. If you need access,
 
 Upgrades stop the old ZooKeeper instance before starting the new one, so two instances no longer run over the same data directory and corrupt a transaction log. Existing installations get this change on upgrade. ZooKeeper also has up to 5 minutes to start, so a slow start is no longer restarted before it finishes.
 
-If ZooKeeper fails to start because its newest transaction log is damaged, the `kobictl fix zookeeper-txnlog` command recovers it on the Standalone server.
+If ZooKeeper fails to start because its newest transaction log is damaged, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server to recover ZooKeeper.
 
 For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
 
