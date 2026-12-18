@@ -16,6 +16,9 @@ The `debug-device-over-vusb` skill connects a private Kobiton device to your com
 // Source: KOB-56626
 The skill uses the virtualUSB client installed on your computer. Before connecting, the skill checks that the client is installed. The skill does not download or install the client. If the client is missing, the skill stops and links to the virtualUSB install page. Install the client, then run the skill again.
 
+// Source: KOB-56743
+The skill works with the client build you have installed and does not compare client versions. When a newer virtualUSB build is available, the client prints its own update notice. See xref:debugging:virtualusb-cli-commands.adoc#_update_notices[Update notices].
+
 The skill does not perform steps that need administrator approval. On macOS, the first `vusb connect`, and the first connect after each client version change, displays a prompt to install the virtualUSB daemon. Approve the prompt on the computer itself. The prompt does not appear in an SSH session. See xref:debugging:virtualusb-cli-commands.adoc#_connect[virtualUSB CLI commands].
 
 == Debugging flow
@@ -48,5 +51,4 @@ The skill returns a plain-language message and a next step for these failures:
 * virtualUSB is not included in the organization subscription.
 * A VPN or proxy blocks the connection to the host machine.
 * Another user holds the device.
-* The installed virtualUSB client version is incompatible.
 * An iOS device was requested on Windows.
