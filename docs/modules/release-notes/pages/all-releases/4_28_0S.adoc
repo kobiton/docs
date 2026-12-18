@@ -21,16 +21,15 @@
 
 _TBD_
 
-== Downgrading from 4.28.0S
+== Rolling back from 4.28.0S
 
-The 4.28.0S upgrade converts the command ID columns in the database to `bigint`, and a downgrade doesn't revert them. After a downgrade to 4.27.2S, the database keeps the 4.28.0S column types, and Scriptless Test Runs fail with `Device retry exceeded`. Manual sessions aren't affected. To go back to 4.27.2S, restore the database backup taken before the upgrade.
+The 4.28.0S upgrade converts the command ID columns in the database to `bigint`, and a rollback with `kobictl install` doesn't convert them back. Before rolling back to 4.27.2S, convert the columns back to `integer` with the procedure in the Kobiton Admin Docs. If they aren't converted, Scriptless Test Runs fail with `Device retry exceeded` after the rollback. Manual sessions aren't affected. A server that was already rolled back without this step can be recovered without upgrading again. The Admin Docs cover that procedure too.
 
-// Source: KOB-57432 acceptance criteria (wording) and the 2026-12-16 gem52 comment; migration
-// 20261125100000-convert-command-id-columns-to-bigint.js (KOB-56745).
-// REVIEWER NOTE (KOB-57432): Two questions are still open on the ticket. Is downgrading from 4.28.0S
-// supported only through a database restore? Does the rollback procedure (KOB-55463, announced in
-// 4.27.2S for 4.27.0S and later) need to say that rolling back from 4.28.0S requires a database
-// restore? KOB-56745 is still In Progress; confirm it ships in 4.28.0S.
+If you need access to the Admin Docs, please contact your Account Manager.
+
+// Source: KOB-57527
+// REVIEWER NOTE (KOB-57432): Both procedures are on the admin-docs page from KOB-57527
+// (kobiton/admin-docs#311, still open). Publish that page with or before these release notes.
 
 == Select Allow on the dc-services prompt
 
