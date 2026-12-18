@@ -53,9 +53,9 @@ For the complete procedure, refer to the Kobiton Admin Docs. If you need access,
 
 Upgrades stop the old ZooKeeper instance before starting the new one, so two instances no longer run over the same data directory and corrupt a transaction log. Existing installations get this change on upgrade. ZooKeeper also has up to 5 minutes to start, so a slow start is no longer restarted before it finishes.
 
-If ZooKeeper fails to start with an `EOFException` on its newest transaction log, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server. The command moves the damaged log aside without deleting it, restarts ZooKeeper and Kafka, and clears the failed topic-setup job that blocks deployment. The command stops if the damage isn't in the newest log, or if Kafka reports an inconsistent cluster ID, because recovering automatically in those cases would lose data.
+If ZooKeeper fails to start with an `EOFException` on its newest transaction log, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server. The command moves the damaged log aside without deleting it, restarts ZooKeeper and Kafka, and clears the failed topic-setup job that blocks deployment. If the newest transaction log is healthy, the command makes no changes. The command stops if the damage isn't in the newest log, or if Kafka reports an inconsistent cluster ID, because recovering automatically in those cases would lose data.
 
-// Source: KOB-56410
+// Source: KOB-56410; healthy-log result from the 2026-12-18 gem63 verification in KOB-57432.
 // REVIEWER NOTE (KOB-57432): Per KOB-56410, the inconsistent cluster ID check runs after Kafka
 // restarts, so the command has already moved the log by then; "without making changes" was dropped
 // for that reason. Confirm the customer's next step when the command stops (for example, contact
@@ -329,4 +329,5 @@ For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc[Kobiton AI plugin and tools 
 
 // REVIEWER NOTE: Versions are the assumed cutoff (last versions in the 2026-12-11 Cloud release
 // notes; Gigacap from 2026-12-04). Update when the ticket sets the cutoff. 4.27.2S also listed
-// deviceShare 2610.6; no later deviceShare version appears in the Cloud pages.
+// deviceShare 2610.6; no later deviceShare version appears in the Cloud pages. Network Payload Capture
+// 2612.11 is not listed in the Cloud pages; confirm it with the cutoff.
