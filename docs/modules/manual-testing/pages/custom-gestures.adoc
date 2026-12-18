@@ -14,6 +14,21 @@ Scripts contain one or more space-separated xref:_functions[functions]. Dependin
 down(0%, 0%, 3) wait(10) move(50%, 50%, 3) wait(10) up(3) // Places the 4th finger at 0%, 0%, moves it to 50%, 50%, then removes it. wait() lets each action complete before the next.
 ----
 
+// Source: KOB-57321
+[#_gesture_errors]
+== Gesture errors
+
+If the device cannot run a submitted gesture, Kobiton Portal displays an error message that identifies what to fix. Common causes include:
+
+* More fingers on the screen at the same time than the device supports.
+* A move or hold that lasts longer than the device allows.
+* A touch point outside the device screen.
+* A script that cannot be read, such as a script with a syntax error.
+
+Correct the script, then submit it again.
+
+Gesture errors appear for Android, iOS, and HarmonyOS devices.
+
 [#_functions]
 == Functions
 
