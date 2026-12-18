@@ -1,0 +1,10 @@
+// Source: KOB-56458
+
+== Kobiton CLI improvements
+
+* Fixed an issue where a Kobiton CLI command failed with `Tunnel already established` while another command was still running in the same session. Several commands can run at the same time in one session, and each command receives only its own results.
+* Fixed an issue where a command that was interrupted or timed out could leave its result behind for the next command in the session, causing that command to fail.
+
+These fixes apply to CLI sessions on Android and iOS devices. No Kobiton CLI update is required.
+
+// REVIEWER NOTE (KOB-56458): The Jira Release Notes field describes this as a fix for long sessions where `Tunnel closed` errors appeared and the session stayed stuck until it was ended by ID. Ticket comments trace those two symptoms to separate causes tracked in KOB-56624 (sessions created from one CLI home) and KOB-57433 (long `adb-shell` commands on cloud devices), which are not release-ready. This entry is limited to the behavior this ticket changes. Confirm with the ticket owner before broadening it.
