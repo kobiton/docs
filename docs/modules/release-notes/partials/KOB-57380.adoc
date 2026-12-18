@@ -1,9 +1,0 @@
-// Source: KOB-57380
-
-== Fixed app parsing for Android apps with large manifests
-
-Android apps with a large `AndroidManifest.xml` file are parsed normally. Previously, uploading one of these apps could leave the upload in the parsing state indefinitely and block parsing of other uploads.
-
-An app uploaded to the App Repository that cannot be parsed within 10 minutes is marked as failed with the message "Parsing the app took too long. Upload the app again." Other uploads continue to be parsed.
-
-// REVIEWER NOTE (KOB-57380): The 10-minute limit is a configurable default. Confirm whether this entry also applies to Standalone and whether Standalone deployments use the same limit before publishing it outside Cloud release notes.
