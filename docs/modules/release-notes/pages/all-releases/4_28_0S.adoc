@@ -49,6 +49,18 @@ For the complete procedure, refer to the Kobiton Admin Docs. If you need access,
 // Source: KOB-56004; wording from the KOB-57432 acceptance criteria. Procedure in admin-docs
 // (KOB-57376, kobiton/admin-docs#310); no hyperlink per the ticket.
 
+== ZooKeeper hardened against transaction-log corruption
+
+Upgrades stop the old ZooKeeper instance before starting the new one, so two instances no longer run over the same data directory and corrupt a transaction log. Existing installations get this change on upgrade. ZooKeeper also has up to 5 minutes to start, so a slow start is no longer restarted before it finishes.
+
+If ZooKeeper fails to start with an `EOFException` on its newest transaction log, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server. The command moves the damaged log aside without deleting it, restarts ZooKeeper and Kafka, and clears the failed topic-setup job that blocks deployment. The command stops if the damage isn't in the newest log, or if Kafka reports an inconsistent cluster ID, because recovering automatically in those cases would lose data.
+
+// Source: KOB-56410
+// REVIEWER NOTE (KOB-57432): Per KOB-56410, the inconsistent cluster ID check runs after Kafka
+// restarts, so the command has already moved the log by then; "without making changes" was dropped
+// for that reason. Confirm the customer's next step when the command stops (for example, contact
+// Kobiton Support); the recovery runbook is internal.
+
 == Basic Appium 3 support
 
 Standalone deployments support basic Appium 3 sessions alongside basic Appium 2. Appium 3 is opt-in and does not change the default automation runtime.
