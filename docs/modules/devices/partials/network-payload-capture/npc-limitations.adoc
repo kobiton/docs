@@ -1,4 +1,8 @@
 
+* Network payload capture is available only on dedicated devices in Private and Hybrid deployments. It is not available on shared Public Cloud devices.
+
+* Network payload capture is not supported in sessions launched through Kobiton CLI.
+
 * Network payload capture is not supported on Espresso or XCUITest automation sessions.
 
 // Source: KOB-55728
@@ -8,7 +12,7 @@
 
 * Certificate pinning prevents network payload capture. To capture payload for a native application, turn off certificate pinning in the application.
 
-* On iOS, Apple domains (including the App Store) remain reachable in an NPC session, which allows apps to be verified with Apple before installation. NPC does not capture payload on Apple domains because iOS enforces certificate pinning. Reaching Apple domains in an NPC session requires deviceConnect 4.25.0 or later.
+* On iOS, Apple domains (including the App Store) remain reachable in an NPC session, which allows apps to be verified with Apple before installation. NPC does not capture payload on Apple domains because iOS enforces certificate pinning. Reaching Apple domains in an NPC session requires deviceConnect 2612.11 or later.
 
 * NPC installs an HTTP Proxy configuration profile on iOS devices. iOS supports one HTTP Proxy configuration profile per device, so NPC does not work on a device that has another HTTP Proxy configuration profile installed.
 
