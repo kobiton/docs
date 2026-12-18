@@ -1,14 +1,14 @@
 {{! AI Assistant floating panel — injected once into body.hbs }}
-<div id="ai-assistant" class="ai-assistant" aria-hidden="true" role="dialog" aria-label="Kobiton AI Assistant" aria-modal="true">
+<div id="ai-assistant" class="ai-assistant" aria-hidden="true" role="dialog" aria-label="Ask Kobi" aria-modal="true">
   <div class="ai-assistant__header">
     <div class="ai-assistant__header-info">
       <span class="ai-assistant__icon" aria-hidden="true">✦</span>
       <div>
-        <div class="ai-assistant__title">Ask AI</div>
+        <div class="ai-assistant__title">Ask Kobi</div>
         <div class="ai-assistant__subtitle">Powered by Kobiton documentation</div>
       </div>
     </div>
-    <button class="ai-assistant__close" id="ai-close-btn" aria-label="Close AI assistant">✕</button>
+    <button class="ai-assistant__close" id="ai-close-btn" aria-label="Close Kobi">✕</button>
   </div>
 
   <div class="ai-assistant__body" id="ai-messages" role="log" aria-live="polite">
@@ -38,10 +38,11 @@
 </div>
 
 {{! Floating launcher button — always visible }}
-<button class="ai-launcher" id="ai-launcher-btn" aria-label="Open AI assistant" aria-expanded="false" aria-controls="ai-assistant">
-  <span class="ai-launcher__icon-open" aria-hidden="true">✦</span>
-  <svg class="ai-launcher__icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-  <span class="ai-launcher__label">Ask AI</span>
+<button class="ai-launcher"
+        id="ai-launcher-btn"
+        aria-label="Open Kobi"
+        title="Open Kobi"
+        aria-expanded="false"
+        aria-controls="ai-assistant">
+  <span aria-hidden="true">✦</span>
 </button>

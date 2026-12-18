@@ -22,16 +22,18 @@
   z-index: 900;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 20px 0 14px;
+  justify-content: center;
+  width: var(--ai-launcher-size);
   height: var(--ai-launcher-size);
+  padding: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--ai-purple);
   color: #fff;
   font-family: Poppins, sans-serif;
-  font-size: 14px;
+  font-size: 28px;
   font-weight: 600;
+  line-height: 1;
   cursor: pointer;
   box-shadow: 0 4px 16px rgba(92, 11, 120, 0.35);
   transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
@@ -47,10 +49,9 @@
 }
 
 /* Toggle icons */
-.ai-launcher__icon-close { display: none; }
-.ai-launcher.is-open .ai-launcher__icon-open  { display: none; }
-.ai-launcher.is-open .ai-launcher__icon-close { display: block; }
-.ai-launcher.is-open .ai-launcher__label { display: none; }
+.ai-launcher.is-open {
+  background: var(--ai-purple-light);
+}
 
 /* ── Panel ────────────────────────────────────────────────────────────────── */
 .ai-assistant {

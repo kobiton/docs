@@ -93,6 +93,8 @@
     panel.classList.add('is-open')
     launcher.setAttribute('aria-expanded', 'true')
     launcher.classList.add('is-open')
+    launcher.setAttribute('aria-label', 'Close Kobi')
+    launcher.title = 'Close Kobi'
 
     setTimeout(function () {
       inputEl.focus()
@@ -111,6 +113,8 @@
     panel.classList.remove('is-open')
     launcher.setAttribute('aria-expanded', 'false')
     launcher.classList.remove('is-open')
+    launcher.setAttribute('aria-label', 'Open Kobi')
+    launcher.title = 'Open Kobi'
   }
 
   // ── Chat send / receive ────────────────────────────────────────────────────
