@@ -1,0 +1,72 @@
+= hdc shell commands
+:navtitle: hdc shell commands
+
+// Source: KOB-57324
+These are the `hdc` shell commands you can xref:manual-testing:device-controls.adoc#_hdc_shell[run during a manual session] on a HarmonyOS device. A command runs only when its first word is in the following list.
+
+== Availability
+
+The `hdc` shell is available when your organization's subscription includes the device shell, as with the `adb` shell on Android devices. Without it, a message is displayed and the shell doesn't open.
+
+== Supported commands
+
+[cols="1,3"]
+|===
+|Category |Commands
+
+|Apps
+|`bm`, `aa`
+
+|Device information
+|`param`, `hidumper`, `ps`, `df`, `free`, `uname`, `date`
+
+|Files
+|`ls`, `cat`, `pwd`, `mkdir`, `rm`, `mv`, `cp`, `touch`, `find`, `grep`, `head`, `tail`, `du`
+
+|Network
+|`ping`, `ifconfig`, `netstat`
+
+|Screen
+|`snapshot_display`, `uitest`
+
+|Input
+|`uinput`, `uitest uiInput`
+
+|Power
+|`power-shell` (wake up and suspend)
+
+|Logs
+|`hilog`
+|===
+
+For example:
+
+* `bm dump -a` lists the installed apps.
+* `param get const.product.name` returns the device name.
+* `aa force-stop <bundle-name>` stops an app. Replace `<bundle-name>` with the bundle name of the app.
+* `hidumper --cpuusage` returns the CPU usage.
+
+== Unsupported commands
+
+A command that isn't in the list returns `Command not found` and isn't sent to the device. For example, `top`, `hitrace`, `hiperf`, `wukong`, and `reboot` aren't supported.
+
+Some uses of supported commands are rejected and return `Unsupported command`, including:
+
+* `find` with `-exec`
+* `param set ohos.startup.powerctrl`
+
+The session continues after a rejected command.
+
+== Public devices
+
+On public devices, commands that perform destructive operations on the device are also rejected. The rejection message is displayed as the output of the command, and the session continues.
+
+== Limitations
+
+* Command chains and pipes (`;`, `&&`, `|`) aren't supported. These characters are passed to the command as text.
+* A quoted argument that contains a space is split into two arguments.
+* `hilog` without options doesn't display output. Use an option that ends by itself, such as `hilog -x`. Device logs are also available in xref:manual-testing:device-information/device-logs.adoc[].
+
+== Session Explorer
+
+Each command you run appears in Session Explorer as an *Hdc shell command* step with the HarmonyOS icon.
