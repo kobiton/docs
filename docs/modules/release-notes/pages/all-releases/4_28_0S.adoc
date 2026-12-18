@@ -45,7 +45,7 @@ To allow access, sign in to the Mac mini as the `deviceconnect` user and select 
 
 == Apply Ubuntu security updates
 
-The new `kobictl run os-patch` command applies Ubuntu security updates to the Standalone server while keeping the packages, kernel, and NVIDIA drivers that 4.28.0S depends on at their current versions, so the deployment keeps running.
+The new `kobictl run os-patch` command applies Ubuntu security updates to the Standalone server. It holds the packages that 4.28.0S depends on at their current versions, and kernel and NVIDIA driver updates are installed only when the command runs with `--reboot`, so the deployment keeps running.
 
 For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
 
@@ -79,7 +79,7 @@ For setup instructions and supported component versions, see xref:automation-tes
 
 === iPhone Duo
 
-Manual sessions support iPhone Duo devices. Users can work with the cover screen and the inner screen, fold or unfold the device from the session toolbar, and inspect elements on either screen. *Rotate Screen* is not available on iPhone Duo devices.
+Manual sessions support iPhone Duo devices. Users can work with the cover screen and the inner screen, fold or unfold the device, and inspect elements on either screen. *Rotate Screen* is not available on iPhone Duo devices.
 
 For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
 
@@ -126,7 +126,7 @@ For device setup, see xref:devices:local-devices/network-payload-capture/index.a
 
 Appium sessions can select a device by `platformName` alone, with `deviceName` and `kobiton:deviceTags` as optional filters.
 
-Device tags match *Org* tags and the requesting user's own *Me* tags. Scripts that selected devices with another user's *Me* tags need to use an *Org* tag or one of the requesting user's tags.
+Device tag matching uses *Org* tags and the requesting user's own *Me* tags. Scripts that selected devices with another user's *Me* tags need to use an *Org* tag or one of the requesting user's tags.
 
 For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
 
@@ -134,7 +134,7 @@ For details, see xref:automation-testing:capabilities/available-capabilities.ado
 
 === Private mode
 
-Private mode keeps passwords, payment details, and other private data out of the session record. Turn it on in an Appium automation session while a script handles private data, and that part of the session is left out of screenshots, logs, network capture, the session video, and Session Explorer.
+Private mode keeps passwords, payment details, and other private data out of the session record. Turn it on in an Appium automation or basic Appium 2 session while a script handles private data, and that part of the session is left out of screenshots, logs, network capture, the session video, and Session Explorer.
 
 For details and limitations, see xref:automation-testing:scripting/obfuscate-private-data-in-appium-script.adoc[].
 
@@ -168,7 +168,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 
 * Appium automation sessions started with Selenium 3 or Selenium 4 Java clients, including Appium Java client 10, return standard W3C WebDriver errors, such as `NoSuchElementException`.
 * Commands that fail with an invalid argument error return HTTP status `400` instead of `500`.
-* Other automation sessions keep running when one session becomes unresponsive, and requests to the unresponsive session return an error right away.
+* Other automation sessions keep running when one session becomes unresponsive, and requests to the unresponsive session return an error instead of waiting indefinitely.
 * Appium 2 and Appium 3 sessions keep running when an Android Appium session on the same deviceConnect host ends.
 * A device accepts new basic Appium 2 sessions as soon as the previous session ends, even when its cleanup encounters a failed step. Requests for a device in cleanup return an error saying so.
 * Basic Appium 2 sessions start on macOS hosts after a deviceConnect upgrade, without a host restart.
