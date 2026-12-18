@@ -57,10 +57,6 @@ Upgrades stop the old ZooKeeper instance before starting the new one, so two ins
 If ZooKeeper fails to start with an `EOFException` on its newest transaction log, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server. The command moves the damaged log aside without deleting it, restarts ZooKeeper and Kafka, and clears the failed topic-setup job that blocks deployment. If the newest transaction log is healthy, the command makes no changes. The command stops if the damage isn't in the newest log, or if Kafka reports an inconsistent cluster ID, because recovering automatically in those cases would lose data.
 
 // Source: KOB-56410; healthy-log result from the 2026-12-18 gem63 verification in KOB-57432.
-// REVIEWER NOTE (KOB-57432): Per KOB-56410, the inconsistent cluster ID check runs after Kafka
-// restarts, so the command has already moved the log by then; "without making changes" was dropped
-// for that reason. Confirm the customer's next step when the command stops (for example, contact
-// Kobiton Support); the recovery runbook is internal.
 
 == Basic Appium 3 support
 
@@ -160,8 +156,6 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) works in basic Appium sessions.
 
 // Source: Cloud release notes 2026-11-20, 2026-12-04, 2026-12-11.
-// REVIEWER NOTE (KOB-55417): The Cloud page asks to confirm DRM ID support is published. DRM ID is
-// left out here.
 
 === Element inspection and web contexts
 
