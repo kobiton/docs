@@ -41,19 +41,12 @@ Inside the Codex CLI:
 
 . Type `/plugins` to open the plugin browser.
 . Select the *kobiton* marketplace, then install the *automate* plugin.
-. The first session prompts you to trust the bundled SessionStart hook. Approve it once via `/hooks` so the `~/.kobiton/bin/kobiton` CLI wrapper installs automatically on every future session.
 . Run `/mcp` (or `/mcp verbose`) to confirm `kobiton` is *Connected*.
 
+// Source: KOB-56626
 [NOTE]
 ====
-The bundled SessionStart hook recreates the `~/.kobiton/bin/kobiton` symlink each time the Codex CLI starts. If you decline the hook, run the manual fallback below from any shell:
-
-[source,bash]
-----
-bash "$(find ~/.codex -name install-cli.sh -path '*automate*' 2>/dev/null | head -1)"
-----
-
-The script is idempotent.
+The plugin uses the Kobiton CLI and the virtualUSB client installed on your computer, and downloads nothing when a session starts. To install them, see xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface] and xref:debugging:set-up-virtualusb.adoc[Set up virtualUSB].
 ====
 
 ==== Manual fallback: register the MCP server directly
@@ -149,7 +142,7 @@ $automate:setup
 
 Setup writes your credentials to `~/.kobiton/.credentials`. Your API key does not appear in the chat. Setup works on macOS, Linux, and Windows with Git Bash.
 
-The bundled SessionStart hook keeps the CLI wrapper installed automatically. To check the CLI, credentials file, profile, and virtualUSB client:
+To check whether the Kobiton CLI and the virtualUSB client are installed, and to check the credentials file and profile:
 
 [source,bash]
 ----

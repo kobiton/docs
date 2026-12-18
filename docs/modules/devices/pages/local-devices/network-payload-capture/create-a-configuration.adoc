@@ -1,30 +1,51 @@
-= Create a configuration for network payload capture
-:navtitle: Create a configuration
+= Create a network capture profile
+:navtitle: Create a profile
 
-Learn how to create a configuration to specify which domain(s) and data type(s) to capture network payload for your xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation session].
+// Source: KOB-54301
 
-== Create a configuration
+A network capture profile defines which traffic is captured during a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation session].
 
-In Kobiton, select your profile, then choose *Settings*.
+== Create a profile
 
-image:profile:choose-settings-context.png[width=1000,alt="A context to choose Settings"]
+Open *Settings* from the account menu in Kobiton Portal.
 
-Select *Configurations*.
+// Source: KOB-54300
+Select *Network Capture*. The *Network Capture Profiles* page lists existing profiles.
 
-image:devices:network-payload-configurations.png[width="1000",alt="Select Configurations"]
+// TODO (M2-1003): placeholder — refreshed screenshot of the Network Capture tab and the Network Capture Profiles list page
 
-Select *Add new configuration*.
+Select *Create New Profile*.
 
-Enter a name and an optional description.
+Enter a *Profile Name* and an optional description. The profile name can contain only letters, numbers, hyphens (-), and underscores (_), with no spaces. Profile names must be unique within the organization and are matched case-insensitively. `HTTPS-Requests` and `https-requests` count as the same name. Profile names save in lowercase.
 
-image:devices:network-payload-create-configuration-name.png[width="1000",alt="Input name and description for new configuration"]
+In *Capture Filter*, enter the hosts and patterns to capture. Separate multiple entries with commas or spaces.
 
-Enter your base domains, then choose one or more xref:devices:local-devices/network-payload-capture/supported-mime-types.adoc[MIME types] you want to capture.
+[cols="1,2"]
+|===
+|Entry type |Examples
 
-image:devices:network-payload-capture-settings.png[width="1000",alt="Enter base domains to capture and select MIME types"]
+|Host
+|`kobiton.com`, `localhost`, single-label hostnames
 
-When you're finished, select *Save*.
+|Wildcard pattern
+|`*`, `kobiton.*`, `portal.*.com`
+
+|Host and path
+|`api.kobiton.com/v2/*`
+|===
+
+Hosts retain the case entered. An entry already in the list is not added again. The comparison is case-sensitive, so `Kobiton.com` and `kobiton.com` are separate entries.
+
+Entries save without validation. A malformed entry such as `https://example.com` or `example.com:443` saves but captures nothing. Verify capture with a short session before using a new profile in a test run.
+
+Content type selection is not available. The profile captures traffic that matches the capture filter.
+
+Select *Save*.
+
+== Edit a profile
+
+Open the profile from *Settings* to change its *Capture Filter*. Profiles created before content-type selection was removed retain their original content types. Editing an existing profile does not change which content types it captures.
 
 == Next steps
 
-Use the new configuration for Network Payload Capture during xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual testing] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation testing].
+Use the profile for network payload capture during a xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual session] or xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation session].
