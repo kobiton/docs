@@ -1,0 +1,7 @@
+// Source: KOB-57510
+
+== Reliable lock command in Xium sessions on iOS
+
+On iOS 17 and later devices, the Xium lock command no longer fails intermittently with a `Broken pipe` error that left the device unlocked. Hardware button presses sent with `mobile: pressButton`, the *Power* and *Volume* buttons in manual sessions, and passcode unlock use the same device connection and are covered by the same fix.
+
+// REVIEWER NOTE (KOB-57510): The fix ships in deviceConnect. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
