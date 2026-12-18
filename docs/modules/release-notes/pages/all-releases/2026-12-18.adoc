@@ -31,43 +31,17 @@ Element frames within apps align with the displayed elements in *Inspector* and 
 
 Appium scripts can locate visible elements after folding or unfolding the device without an additional wait or retry.
 
+// Source: KOB-54630, KOB-54970, KOB-55624, KOB-55625, KOB-57155, KOB-55626, KOB-55170
+
 == HarmonyOS support
 
-Kobiton supports HarmonyOS devices for manual testing.
+HarmonyOS devices are supported for manual testing.
 
-// Source: KOB-54630, KOB-54970, KOB-55624
+HarmonyOS app packages (`.hap`) and app packs (`.app`) can be uploaded to the App Repository using the Kobiton API or Kobiton CLI. App metadata and signing information are available on the *Apps* page.
 
-=== App uploads
+Apps can be installed during manual sessions using `.hap` files. Automation instrumentation is not supported on devices running HarmonyOS 5 or later.
 
-HarmonyOS app packages (`.hap`) and app packs (`.app`) can be uploaded to the App Repository using the Kobiton API or Kobiton CLI. The API also accepts `.zip` files containing either file type.
-
-For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
-
-// Source: KOB-55625, KOB-57155
-
-=== App metadata and signing information
-
-HarmonyOS apps appear alongside Android and iOS apps on the *Apps* page and can be filtered by platform.
-
-App details include the bundle name, version, minimum API level, and supported device types. Signing information includes the profile type, device coverage, profile expiration date, permissions, and extension abilities.
-
-For details, see xref:apps:app-metadata.adoc#_harmonyos_signing[HarmonyOS signing].
-
-// Source: KOB-55626
-
-=== App installation during manual sessions
-
-During manual sessions on HarmonyOS devices, *Install Apps* supports `.hap` files from the App Repository, file uploads, and URLs.
-
-On devices running HarmonyOS 5 or later, apps cannot be installed with automation instrumentation.
-
-For details, see xref:manual-testing:install-an-app.adoc#_harmonyos_apps[HarmonyOS apps].
-
-// Source: KOB-55170
-
-=== Device controls during manual sessions
-
-Manual sessions on HarmonyOS devices support the *Back*, *Recent Apps*, *Volume Up*, and *Volume Down* controls. A long press on the *Home Button* returns the device to the home screen.
+For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size], xref:apps:app-metadata.adoc#_harmonyos_signing[HarmonyOS signing], and xref:manual-testing:install-an-app.adoc#_harmonyos_apps[HarmonyOS apps].
 
 == Kobiton MCP server enhancements
 
