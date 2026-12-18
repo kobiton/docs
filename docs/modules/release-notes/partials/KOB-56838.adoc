@@ -1,0 +1,20 @@
+// Source: KOB-56838 (Jira status Wait For Deployment; Release Notes field: Release Email)
+// REVIEWER NOTE (Robot Ranch, KOB-56838): Confirm the release date and deviceConnect version before including this partial in a release page.
+
+== Fold and unfold foldable devices from automation scripts
+
+Xium automation scripts can now fold and unfold iPhone Duo devices and Android foldable devices, and read the iPhone Duo hinge angle, without using the fold control in a manual session.
+
+* Use `mobile: getSimulatedHingeAngle` and `mobile: setSimulatedHingeAngle` to read and set the hinge angle on physical and simulated iPhone Duo devices.
+* Use the `setDevicePosture` and `clearDevicePosture` commands of the Appium Device Posture Protocol to set the posture to `continuous` or `folded`, or to clear it and return posture control to the device hardware, on iPhone Duo and Android foldable devices.
+* On a physical iPhone Duo, `mobile: getSimulatedHingeAngle` returns the angle of the physical hinge, not the angle last set.
+* Invalid arguments return HTTP `400` with `error` set to `invalid argument`.
+* In Xium sessions that use the W3C protocol, error responses now contain the W3C error code, such as `invalid argument`, in `error`. The error description remains in `message`.
+* Basic Appium 2 sessions pass these commands to the Appium server unchanged.
+
+*Known limitations*
+
+* In a mixed session, the manual session fold control does not follow a fold made by a script.
+* A new session on an iPhone Duo simulator always starts folded.
+
+See xref:automation-testing:scripting/fold-and-unfold-foldable-devices-in-appium-script.adoc[].
