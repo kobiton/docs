@@ -33,15 +33,13 @@ Appium scripts can locate visible elements after folding or unfolding the device
 
 == HarmonyOS support
 
-Kobiton supports HarmonyOS devices for manual testing, including app management, app installation, and device controls.
+Kobiton supports HarmonyOS devices for manual testing.
 
 // Source: KOB-54630, KOB-54970, KOB-55624
 
 === App uploads
 
 HarmonyOS app packages (`.hap`) and app packs (`.app`) can be uploaded to the App Repository using the Kobiton API or Kobiton CLI. The API also accepts `.zip` files containing either file type.
-
-Both package types can be added as new versions of existing HarmonyOS apps. App versions must match the platform of the existing app.
 
 For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
 
@@ -53,8 +51,6 @@ HarmonyOS apps appear alongside Android and iOS apps on the *Apps* page and can 
 
 App details include the bundle name, version, minimum API level, and supported device types. Signing information includes the profile type, device coverage, profile expiration date, permissions, and extension abilities.
 
-Unsigned apps can be uploaded and are identified as unsigned.
-
 For details, see xref:apps:app-metadata.adoc#_harmonyos_signing[HarmonyOS signing].
 
 // Source: KOB-55626
@@ -63,7 +59,7 @@ For details, see xref:apps:app-metadata.adoc#_harmonyos_signing[HarmonyOS signin
 
 During manual sessions on HarmonyOS devices, *Install Apps* supports `.hap` files from the App Repository, file uploads, and URLs.
 
-App instrumentation is not supported on devices running HarmonyOS 5 or later.
+On devices running HarmonyOS 5 or later, apps cannot be installed with automation instrumentation.
 
 For details, see xref:manual-testing:install-an-app.adoc#_harmonyos_apps[HarmonyOS apps].
 
