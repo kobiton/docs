@@ -100,6 +100,18 @@ Previously, affected devices could appear *Online* in Kobiton Portal but return 
 
 // REVIEWER NOTE (KOB-54019): The ticket confirms deployment to US Production (Cloud) and states that Cloud and Standalone run the same code. Confirm which Standalone release includes this fix before publishing in Standalone release notes.
 
+// Source: KOB-56458 from PR #1175
+// https://github.com/kobiton/docs/pull/1175
+
+== Kobiton CLI improvements
+
+* Fixed an issue where a Kobiton CLI command failed with `Tunnel already established` while another command was still running in the same session. Several commands can run at the same time in one session, and each command receives only its own results.
+* Fixed an issue where a command that was interrupted or timed out could leave its result behind for the next command in the session, causing that command to fail.
+
+These fixes apply to CLI sessions on Android and iOS devices. No Kobiton CLI update is required.
+
+// REVIEWER NOTE (KOB-56458): The Jira Release Notes field describes this as a fix for long sessions where `Tunnel closed` errors appeared and the session stayed stuck until it was ended by ID. Ticket comments trace those two symptoms to separate causes tracked in KOB-56624 (sessions created from one CLI home) and KOB-57433 (long `adb-shell` commands on cloud devices), which are not release-ready. This entry is limited to the behavior this ticket changes. Confirm with the ticket owner before broadening it.
+
 // Source: KOB-57380 from PR #1162
 // https://github.com/kobiton/docs/pull/1162
 
@@ -120,6 +132,21 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 
 // REVIEWER NOTE (KOB-57218): The foldable device pages state that fold and unfold controls are available in manual sessions only. Confirm whether those pages should also say that the control is available when you launch a device that is already running an automation session.
 
+// Source: KOB-57375 from PR #1176
+// https://github.com/kobiton/docs/pull/1176
+
+== Sessions on devices with no cleanup open on the home screen
+
+On iOS and Android devices with no cleanup, sessions no longer open on the purple deviceControl screen or, on iOS, on a black screen. A session now opens on the home screen, or on the app that the previous session left open. If Device Health Screen is turned on, the session opens on the home screen.
+
+* Moving to the home screen can add a few seconds to session start. If the device cannot move to the home screen, the session still starts.
+* On iPadOS 26 and later, an app window that was resized is restored to full size when the session moves to the home screen.
+* Kobiton CLI sessions and sessions on HarmonyOS devices are unchanged.
+
+For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_screen_a_session_opens_on[Screen a session opens on].
+
+// REVIEWER NOTE (KOB-57375): The fix ships in deviceConnect and requires the matching Kobiton server release. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
+
 // Source: KOB-57096 from PR #1150
 // https://github.com/kobiton/docs/pull/1150
 
@@ -127,97 +154,17 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 
 The *Accessibility* row in Test Result Analysis is displayed for Kobiton Cloud organizations with Accessibility Assertion included in their subscription.
 
-== Component versions
-
-* Portal 2612.18
-* deviceConnect 2612.18
-* Kobiton MCP server 1.19.0
-
-// Pending version evidence to retain until the December 18 release-status check.
-// Do not publish these as Component versions entries unless their associated
-// ticket reaches Released before publication.
-//
-// Kobiton MCP server 1.20.0 — KOB-55482 (WFD)
-// Kobiton MCP server 1.21.0 — KOB-57163 (WFD)
-// deviceShare 2612.9       — KOB-55784 (WFD)
-// Gigacap 2612.1           — KOB-56726 (WFD)
-
-// =============================================================
-// TEMPORARY REVIEW SECTION — NOT FOR PUBLICATION
-//
-// The entries below did not have Released status in Jira at the
-// time of the inclusion-verification pass (2026-12-17). They are
-// held here pending Jira status verification before being added
-// back to the main draft. Remove this section before publishing.
-// =============================================================
-
-== Kobiton MCP server
-
-// Source: KOB-57163 from PR #1171
-// https://github.com/kobiton/docs/pull/1171
-// Jira status at review: Wait For Deployment
-
-=== Improved device viewing on Windows
-
-The Kobiton MCP server opens device views in dedicated browser windows sized to the device, with support restored for Windows.
-
-// REVIEWER NOTE (KOB-57163): Confirm the automate plugin version that ships this change before publishing. The ticket lists 1.21.0, and its release had not been confirmed when this draft was written.
-
-// Source: KOB-56744 from PR #1169
-// https://github.com/kobiton/docs/pull/1169
-// Jira status at review: Wait For Deployment
-
-=== Improved virtualUSB debugging
-
-The Kobiton MCP server uses the installed virtualUSB client for device debugging, including native PowerShell support on Windows without requiring Git Bash.
-
-For details, see xref:ai:mcp/debug-over-virtualusb.adoc[Debug over virtualUSB].
-
-// REVIEWER NOTE (KOB-56744): Publish only after the virtualUSB client build that supports `vusb status --udid` is the build served from the virtualUSB install page. Older clients are stopped by the skill and by `/automate:doctor`. Also confirm Linux support: the Linux step comes from the ticket's Release Note field, but the Debug over virtualUSB page still lists Linux as not supported.
-
-// Source: KOB-56628 from PR #1157
-// https://github.com/kobiton/docs/pull/1157
-// Jira status at review: Wait For Deployment
-
-=== Improved interactive session support
-
-The Kobiton MCP server uses the installed Kobiton CLI to launch interactive sessions on macOS, Linux, and Windows. Windows sessions no longer require Git Bash.
-
-See xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton CLI].
-
-// Source: KOB-55482 from PR #1156
-// https://github.com/kobiton/docs/pull/1156
-// Jira status at review: Wait For Deployment
-
-=== Session Explorer support for interactive sessions
-
-Interactive sessions launched through the Kobiton MCP server capture session data, including screenshots, video, device logs, and user actions, for review in Session Explorer.
-
-== Shared credentials across Kobiton CLI, virtualUSB, and MCP server
-
-Kobiton CLI, virtualUSB, and Kobiton MCP server use a shared credentials profile for authentication, simplifying sign-in across the tools.
-
 // Source: KOB-56934 from PR #1140
 // https://github.com/kobiton/docs/pull/1140
-// Jira status at review: Wait For Deployment
 
-=== Shared credentials support
+== Shared credentials for Kobiton CLI and virtualUSB
 
 Kobiton CLI and virtualUSB support saved credentials profiles, eliminating the need to enter credentials separately for each tool.
 
 For details, see xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_login[virtualUSB `login`].
 
-// Source: KOB-56627 from PR #1158
-// https://github.com/kobiton/docs/pull/1158
-// Jira status at review: Wait For Deployment
-
-=== MCP server integration
-
-The Kobiton MCP server uses the same saved credentials profile for authentication and supports existing profiles created by earlier versions.
-
 // Source: KOB-56622 from PR #1165
 // https://github.com/kobiton/docs/pull/1165
-// Jira status at review: Wait For Deployment
 
 == Individual device connection status in virtualUSB
 
@@ -227,7 +174,6 @@ For details, see xref:debugging:virtualusb-cli-commands.adoc#_check_one_device_f
 
 // Source: KOB-57371 from PR #1168
 // https://github.com/kobiton/docs/pull/1168
-// Jira status at review: Wait For Deployment
 
 == Improved Network Payload Capture setup on iPads
 
@@ -239,7 +185,6 @@ Network Payload Capture setup is more reliable on iPads running iPadOS 26 and 27
 
 // Source: KOB-57066 from PR #1163
 // https://github.com/kobiton/docs/pull/1163
-// Jira status at review: Wait For Deployment
 
 == Basic Appium 4 support
 
@@ -251,27 +196,8 @@ For setup instructions and supported component versions, see xref:automation-tes
 
 // REVIEWER NOTE (KOB-57066): Appium 4 ships in a new deviceConnect build. Confirm the deviceConnect version that Private, Hybrid, and Standalone customers need before publishing this entry.
 
-// Source: KOB-56998 from PR #1149
-// https://github.com/kobiton/docs/pull/1149
-// Jira status at review: Wait For Deployment
-
-== Improved device availability status
-
-Devices connected to an offline deviceConnect host are marked as unplugged in Kobiton Portal. Their availability status updates when the host reconnects.
-
-// Source: KOB-57319 from PR #1151
-// https://github.com/kobiton/docs/pull/1151
-// Jira status at review: Wait For Deployment
-
-== Improved Session List updates
-
-The Session List remains current during periods of high activity, including new and completed sessions and their updated status, end time, and duration.
-
-// REVIEWER NOTE (KOB-57319): The ticket states the fix applies to both Cloud and Standalone. Confirm the Standalone release that includes it before adding this entry to Standalone release notes.
-
 // Source: KOB-56838 from PR #1131
 // https://github.com/kobiton/docs/pull/1131
-// Jira status at review: Wait For Deployment
 
 == Android foldable device controls in Appium automation
 
@@ -281,9 +207,17 @@ In mixed sessions, manual session controls do not reflect posture changes made t
 
 See xref:automation-testing:scripting/fold-and-unfold-foldable-devices-in-appium-script.adoc[].
 
+// Source: KOB-57510 from PR #1174
+// https://github.com/kobiton/docs/pull/1174
+
+== Reliable lock command in Xium sessions on iOS
+
+On iOS 17 and later devices, the Xium lock command no longer fails intermittently with a `Broken pipe` error that left the device unlocked. Hardware button presses sent with `mobile: pressButton`, the *Power* and *Volume* buttons in manual sessions, and passcode unlock use the same device connection and are covered by the same fix.
+
+// REVIEWER NOTE (KOB-57510): The fix ships in deviceConnect. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
+
 // Source: KOB-57000 from PR #1127
 // https://github.com/kobiton/docs/pull/1127
-// Jira status at review: Wait For Deployment
 
 == Improved volume controls in iOS manual sessions
 
@@ -293,7 +227,6 @@ The *Volume Up* and *Volume Down* controls register each click as a single butto
 
 // Source: KOB-55784 from PR #1123
 // https://github.com/kobiton/docs/pull/1123
-// Jira status at review: Wait For Deployment
 
 == Additional iOS app signing options in deviceConnect
 
@@ -310,7 +243,6 @@ AppleNative remains the default. Two additional engines are available:
 
 // Source: KOB-56726 from PR #1153
 // https://github.com/kobiton/docs/pull/1153
-// Jira status at review: Wait For Deployment
 
 == Improved NVIDIA driver management in Gigacap
 
@@ -318,19 +250,16 @@ Gigacap installations and upgrades preserve existing NVIDIA 580 and 595 server d
 
 == iPhone Duo
 
-// Entries below are raw partials from closed PRs that were reopened or held.
-// Headings (== and ===) are as drafted in source partials and need restructure
-// before publication. Held pending Jira verification.
+// Entries below are raw partials from closed PRs. Headings (== and ===)
+// are as drafted in source partials and need restructure before publication.
 
 // Source: KOB-56816 from PR #1124
 // https://github.com/kobiton/docs/pull/1124
-// Jira status at review: Wait For Deployment
 
 * *Manual sessions:* Fixed an issue where setting the device time zone during a manual session did not change the time zone on iPhone Duo devices, whether folded or unfolded. *Settings* no longer remains open on the device after the time zone is set.
 
 // Source: KOB-56834 from PR #1133
 // https://github.com/kobiton/docs/pull/1133
-// Jira status at review: Wait For Deployment
 
 === iPhone Duo passcode support
 
@@ -344,7 +273,6 @@ For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo_passcode[
 
 // Source: KOB-56640 from PR #1130
 // https://github.com/kobiton/docs/pull/1130
-// Jira status at review: Wait For Deployment
 
 === Appium element lookup after fold or unfold
 
@@ -354,7 +282,6 @@ For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo_passcode[
 
 // Source: KOB-56818 from PR #1129
 // https://github.com/kobiton/docs/pull/1129
-// Jira status at review: Wait For Deployment
 
 === Improved input response after volume presses on iPhone Duo
 
@@ -364,7 +291,6 @@ In manual sessions on iPhone Duo devices, the device no longer ignores input for
 
 // Source: KOB-56639 from PR #1128
 // https://github.com/kobiton/docs/pull/1128
-// Jira status at review: Wait For Deployment
 
 === Element frames on folded iPhone Duo
 
@@ -374,7 +300,6 @@ In manual sessions on iPhone Duo devices, the device no longer ignores input for
 
 // Source: KOB-56641 from PR #1126
 // https://github.com/kobiton/docs/pull/1126
-// Jira status at review: Wait For Deployment
 
 === App stays in front after repeated fold or unfold
 
@@ -382,7 +307,6 @@ In manual sessions on iPhone Duo devices, the device no longer ignores input for
 
 // Source: KOB-56817 from PR #1125
 // https://github.com/kobiton/docs/pull/1125
-// Jira status at review: Wait For Deployment
 
 === Power button on iPhone Duo
 
@@ -390,3 +314,11 @@ In manual sessions on iPhone Duo devices, the device no longer ignores input for
 
 // REVIEWER NOTE (KOB-56817): On an unlocked iPhone Duo, QA observed that *Power* locks the device but the Lock Screen can stay lit for about 6 to 8 seconds before the screen turns off. This is tracked separately in KOB-56966. Decide whether to mention it here or in xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
 // REVIEWER NOTE (KOB-56817): The fix ships in deviceConnect. Confirm the release that includes it and whether Private and Local device hosts must update deviceConnect to get it.
+
+== Component versions
+
+* Portal 2612.18
+* deviceConnect 2612.18
+* Kobiton MCP server 1.19.0
+* gigacap 2612.15
+* deviceshare 2612.16
