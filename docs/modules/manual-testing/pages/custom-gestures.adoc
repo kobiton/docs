@@ -248,3 +248,16 @@ wait(10)
 up(0)
 up(1)
 ----
+
+[#_harmonyos_limits]
+== HarmonyOS limits
+
+// Source: KOB-57301
+
+On HarmonyOS devices, custom gestures that use two or more fingers have these limits:
+
+* A gesture can use up to three fingers at a time.
+* Fingers can move for up to 15 seconds and stay on the screen for up to 60 seconds.
+* A curved or multi-step path, such as an xref:_arc[`arc()`] or several xref:_move[`move()`] calls for the same finger, is played as a straight line from its start point to its end point.
+
+// REVIEWER NOTE (KOB-57301): Confirm whether this capability depends on a minimum deviceConnect version for Private and Hybrid deployments. The Jira evidence states that HarmonyOS hosts receive the gestures with their own deviceConnect update but does not name a version.
