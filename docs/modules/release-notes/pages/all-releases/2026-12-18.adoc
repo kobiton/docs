@@ -189,17 +189,13 @@ Previously, affected devices could appear *Online* in Kobiton Portal but return 
 
 // REVIEWER NOTE (KOB-54019): The ticket confirms deployment to US Production (Cloud) and states that Cloud and Standalone run the same code. Confirm which Standalone release includes this fix before publishing in Standalone release notes.
 
-// Source: KOB-56458 from PR #1175
-// https://github.com/kobiton/docs/pull/1175
+// Source: KOB-56458
 
-== Kobiton CLI improvements
+== Concurrent commands in Kobiton CLI sessions
 
-* Fixed an issue where a Kobiton CLI command failed with `Tunnel already established` while another command was still running in the same session. Several commands can run at the same time in one session, and each command receives only its own results.
-* Fixed an issue where a command that was interrupted or timed out could leave its result behind for the next command in the session, causing that command to fail.
+Multiple Kobiton CLI commands can run concurrently in the same Android or iOS device session. Each command receives its own results, even if a previous command was interrupted or timed out.
 
-These fixes apply to CLI sessions on Android and iOS devices. No Kobiton CLI update is required.
-
-// REVIEWER NOTE (KOB-56458): The Jira Release Notes field describes this as a fix for long sessions where `Tunnel closed` errors appeared and the session stayed stuck until it was ended by ID. Ticket comments trace those two symptoms to separate causes tracked in KOB-56624 (sessions created from one CLI home) and KOB-57433 (long `adb-shell` commands on cloud devices), which are not release-ready. This entry is limited to the behavior this ticket changes. Confirm with the ticket owner before broadening it.
+No Kobiton CLI update is required.
 
 // Source: KOB-57380 from PR #1162
 // https://github.com/kobiton/docs/pull/1162
@@ -221,16 +217,15 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 
 // REVIEWER NOTE (KOB-57218): The foldable device pages state that fold and unfold controls are available in manual sessions only. Confirm whether those pages should also say that the control is available when you launch a device that is already running an automation session.
 
-// Source: KOB-57375 from PR #1176
-// https://github.com/kobiton/docs/pull/1176
+// Source: KOB-57375
 
-== Sessions on devices with no cleanup open on the home screen
+== Sessions start from the home screen or an open app
 
-On iOS and Android devices with no cleanup, sessions no longer open on the purple deviceControl screen or, on iOS, on a black screen. A session now opens on the home screen, or on the app that the previous session left open. If Device Health Screen is turned on, the session opens on the home screen.
+When an iOS or Android device has no assigned cleanup policy, manual and automation sessions open on the home screen or in the app left open by the previous session on that device.
 
-* Moving to the home screen can add a few seconds to session start. If the device cannot move to the home screen, the session still starts.
-* On iPadOS 26 and later, an app window that was resized is restored to full size when the session moves to the home screen.
-* Kobiton CLI sessions and sessions on HarmonyOS devices are unchanged.
+If *Device Health Screen* is enabled, the session opens on the home screen. If the device cannot return to the home screen, the session still starts.
+
+On iPads running iPadOS 26 or later, resized app windows are restored to full size when the device returns to the home screen during session startup.
 
 For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_screen_a_session_opens_on[Screen a session opens on].
 
@@ -296,12 +291,13 @@ In mixed sessions, manual session controls do not reflect posture changes made t
 
 See xref:automation-testing:scripting/fold-and-unfold-foldable-devices-in-appium-script.adoc[].
 
-// Source: KOB-57510 from PR #1174
-// https://github.com/kobiton/docs/pull/1174
+// Source: KOB-57510
 
-== Reliable lock command in Xium sessions on iOS
+== Improved iOS device locking and hardware button controls
 
-On iOS 17 and later devices, the Xium lock command no longer fails intermittently with a `Broken pipe` error that left the device unlocked. Hardware button presses sent with `mobile: pressButton`, the *Power* and *Volume* buttons in manual sessions, and passcode unlock use the same device connection and are covered by the same fix.
+On devices running iOS 17 or later, improved device communication supports consistent device locking during Appium automation sessions.
+
+These improvements also apply to passcode unlock, `mobile: pressButton` commands, and the *Power* and *Volume* controls in manual sessions.
 
 // REVIEWER NOTE (KOB-57510): The fix ships in deviceConnect. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
 
