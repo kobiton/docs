@@ -22,10 +22,6 @@ iPhone Duo devices are available for manual and automated testing in Kobiton.
 * Taps and gestures remain responsive after using the volume controls.
 * The foreground app remains open when a physical iPhone Duo is repeatedly folded or unfolded.
 
-// REVIEWER NOTE (KOB-56818): The fix ships in a new deviceConnect build. Confirm the minimum deviceConnect version, and whether Private and Local device hosts need an update to get it.
-// REVIEWER NOTE (KOB-56817): On an unlocked iPhone Duo, QA observed that *Power* locks the device but the Lock Screen can stay lit for about 6 to 8 seconds before the screen turns off. This is tracked separately in KOB-56966. Decide whether to mention it here or in xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
-// REVIEWER NOTE (KOB-56817): The fix ships in deviceConnect. Confirm the release that includes it and whether Private and Local device hosts must update deviceConnect to get it.
-
 // Source: KOB-56834
 
 === Passcode support
@@ -44,8 +40,6 @@ Element frames within apps align with the displayed elements in *Inspector* and 
 
 Appium scripts can locate visible elements after folding or unfolding the device without an additional wait or retry.
 
-// REVIEWER NOTE (KOB-56640): The Jira release-note text says native element searches now wait up to 15 seconds instead of 5 seconds on every device, so a lookup of an absent element takes longer to fail. QA measured absent-element lookups on single-screen iPhones failing in about 0.4 to 1.1 seconds after the fix. Confirm with engineering whether customers can see a longer failure time, and on which devices, before adding it here.
-
 == HarmonyOS support
 
 Kobiton supports HarmonyOS devices for manual testing, including app management, app installation, and device controls.
@@ -59,9 +53,6 @@ HarmonyOS app packages (`.hap`) and app packs (`.app`) can be uploaded to the Ap
 Both package types can be added as new versions of existing HarmonyOS apps. App versions must match the platform of the existing app.
 
 For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
-
-// REVIEWER NOTE (KOB-54630): The Jira Release Notes field also lists Portal upload. Portal upload of .hap files is delivered separately. Confirm it ships in the same release before adding Portal to this entry.
-// REVIEWER NOTE (KOB-55624): The Jira Release Notes field does not name an upload channel. Portal file pickers for HarmonyOS apps are delivered separately. Confirm Portal support ships in the same release before adding Portal to this entry.
 
 // Source: KOB-55625, KOB-57155
 
@@ -90,8 +81,6 @@ For details, see xref:manual-testing:install-an-app.adoc#_harmonyos_apps[Harmony
 === Device controls during manual sessions
 
 Manual sessions on HarmonyOS devices support the *Back*, *Recent Apps*, *Volume Up*, and *Volume Down* controls. A long press on the *Home Button* returns the device to the home screen.
-
-// REVIEWER NOTE (KOB-55170): HarmonyOS is not yet listed on the supported platforms pages. Confirm HarmonyOS device availability for customers before publishing this entry.
 
 == Kobiton MCP server enhancements
 
@@ -158,8 +147,6 @@ The Kobiton MCP server works with installed Kobiton CLI and virtualUSB builds wi
 
 In Claude Code's manual permission mode, Kobiton commands and skills require approval for actions outside a limited set of pre-approved operations, including Kobiton CLI and virtualUSB commands, shell commands, and file modifications.
 
-// REVIEWER NOTE (KOB-57058): Test evidence shows permission prompts appear in the default (manual) permission mode and not in auto mode. Confirm whether to state this distinction.
-
 // Source: KOB-57060 from PR #1143
 // https://github.com/kobiton/docs/pull/1143
 
@@ -187,8 +174,6 @@ Devices are released for new sessions when a previous session ends unexpectedly 
 
 Previously, affected devices could appear *Online* in Kobiton Portal but return a "device is currently in use by another user" error when launching a new session.
 
-// REVIEWER NOTE (KOB-54019): The ticket confirms deployment to US Production (Cloud) and states that Cloud and Standalone run the same code. Confirm which Standalone release includes this fix before publishing in Standalone release notes.
-
 // Source: KOB-56458
 
 == Concurrent commands in Kobiton CLI sessions
@@ -215,8 +200,6 @@ Previously, the fold control could be missing for the entire session.
 
 For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device[Fold or unfold device].
 
-// REVIEWER NOTE (KOB-57218): The foldable device pages state that fold and unfold controls are available in manual sessions only. Confirm whether those pages should also say that the control is available when you launch a device that is already running an automation session.
-
 // Source: KOB-57375
 
 == Sessions start from the home screen or an open app
@@ -228,8 +211,6 @@ If *Device Health Screen* is enabled, the session opens on the home screen. If t
 On iPads running iPadOS 26 or later, resized app windows are restored to full size when the device returns to the home screen during session startup.
 
 For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_screen_a_session_opens_on[Screen a session opens on].
-
-// REVIEWER NOTE (KOB-57375): The fix ships in deviceConnect and requires the matching Kobiton server release. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
 
 // Source: KOB-57096 from PR #1150
 // https://github.com/kobiton/docs/pull/1150
@@ -263,10 +244,6 @@ For details, see xref:debugging:virtualusb-cli-commands.adoc#_check_one_device_f
 
 Network Payload Capture setup is more reliable on iPads running iPadOS 26 and 27, including when nearby iPhone Personal Hotspots are detected.
 
-// REVIEWER NOTE (KOB-57371): The fix is in deviceConnect, and the ticket does not list a fix version. Confirm the deviceConnect version that includes it, and whether Hybrid and Standalone customers must update deviceConnect to get it.
-
-// REVIEWER NOTE (KOB-57371): The Settings app proxy setup is enabled in the deviceConnect configuration and is not described in the public docs. Confirm how to describe the affected setup to customers, or remove the last paragraph.
-
 // Source: KOB-57066 from PR #1163
 // https://github.com/kobiton/docs/pull/1163
 
@@ -277,8 +254,6 @@ Basic Appium 4 sessions are supported alongside basic Appium 2 and basic Appium 
 Image-based element finding is supported in basic Appium 4 sessions. Flutter and Flutter Integration drivers are not supported in basic Appium 4.
 
 For setup instructions and supported component versions, see xref:automation-testing:basic-appium-server/launch-a-basic-appium-4-session.adoc[Launch a basic Appium 4 session].
-
-// REVIEWER NOTE (KOB-57066): Appium 4 ships in a new deviceConnect build. Confirm the deviceConnect version that Private, Hybrid, and Standalone customers need before publishing this entry.
 
 // Source: KOB-56838 from PR #1131
 // https://github.com/kobiton/docs/pull/1131
@@ -299,16 +274,12 @@ On devices running iOS 17 or later, improved device communication supports consi
 
 These improvements also apply to passcode unlock, `mobile: pressButton` commands, and the *Power* and *Volume* controls in manual sessions.
 
-// REVIEWER NOTE (KOB-57510): The fix ships in deviceConnect. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
-
 // Source: KOB-57000 from PR #1127
 // https://github.com/kobiton/docs/pull/1127
 
 == Improved volume controls in iOS manual sessions
 
 The *Volume Up* and *Volume Down* controls register each click as a single button press on the device, improving interactions with apps that respond to volume controls.
-
-// REVIEWER NOTE (KOB-57000): The fix was verified on iOS 27 devices, and the ticket's test setup refers to iOS 17 and later. Confirm whether the entry should name a minimum iOS version.
 
 // Source: KOB-55784 from PR #1123
 // https://github.com/kobiton/docs/pull/1123
@@ -321,10 +292,6 @@ AppleNative remains the default. Two additional engines are available:
 
 * *Rcodesign:* Uses the bundled `rcodesign` tool, with certificates and provisioning profiles stored in `provisioning.zip`.
 * *DeviceShare:* Uses Kobiton's deviceShare signing service, which manages its own certificates and provisioning profiles. Requires deviceShare 2612.9 or later.
-
-// REVIEWER NOTE (KOB-55784): Confirm the deviceShare release that includes the signing service used by the DeviceShare engine. The ticket states that this engine requires a deviceShare built from the feature branch, and that apps with extensions need a deviceShare that supports app extension signing.
-// REVIEWER NOTE (KOB-55784): A related DeviceShare engine issue (KOB-57210) is awaiting a priority decision. With DeviceShare selected, a device can stay in Error when deviceShare's signing certificate has a private key that codesign can't use. Decide whether to list it as a known issue.
-// REVIEWER NOTE (KOB-55784): The setup steps for each engine (dc.ini and deviceshare_config.toml settings, time limits, certificate pinning) belong on the admin docs surface and are not drafted here. Add a link once that page exists.
 
 // Source: KOB-56726 from PR #1153
 // https://github.com/kobiton/docs/pull/1153
