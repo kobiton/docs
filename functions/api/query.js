@@ -46,7 +46,7 @@ export async function onRequestPost({ request, env }) {
      : []
 
     const upstream = await fetch(
-      `${env.RAG_API_URL.replace(/\/$/, '')}/assistant`,
+      `${env.RAG_API_URL.replace(/\/$/, '')}/api/query`,
       {
         method: 'POST',
         headers,
