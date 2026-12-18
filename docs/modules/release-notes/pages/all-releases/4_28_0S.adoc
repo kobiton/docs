@@ -21,9 +21,11 @@
 
 _TBD_
 
-== Rolling back from 4.28.0S
+== Larger command IDs
 
-The 4.28.0S upgrade converts the command ID columns in the database to `bigint`, and a rollback with `kobictl install` doesn't convert them back. Before rolling back to 4.27.2S, convert the columns back to `integer` with the procedure in the Kobiton Admin Docs. If they aren't converted, Scriptless Test Runs fail with `Device retry exceeded` after the rollback. Manual sessions aren't affected. A server that was already rolled back without this step can be recovered without upgrading again. The Admin Docs cover that procedure too.
+The 4.28.0S upgrade converts the command ID columns in the database from `integer` to `bigint`, so command IDs have room to grow as sessions accumulate.
+
+A rollback with `kobictl install` doesn't convert the columns back. To return to 4.27.2S, convert the columns back to `integer` first, using the procedure in the Kobiton Admin Docs. Skipping this step causes Scriptless Test Runs to fail with `Device retry exceeded` after the rollback, while manual sessions keep working. A server that was already rolled back without this step can be recovered without upgrading again, and the Admin Docs cover that procedure too.
 
 If you need access to the Admin Docs, please contact your Account Manager.
 
@@ -31,11 +33,11 @@ If you need access to the Admin Docs, please contact your Account Manager.
 // REVIEWER NOTE (KOB-57432): Both procedures are on the admin-docs page from KOB-57527
 // (kobiton/admin-docs#311, still open). Publish that page with or before these release notes.
 
-== Select Allow on the dc-services prompt
+== Allow local network access for deviceConnect
 
-After the upgrade to 4.28.0S, macOS shows the prompt `Allow “dc-services” to find devices on local networks?` once on each Mac mini host. Sign in to the Mac mini as the `deviceconnect` user and select *Allow*. Until the prompt is answered with *Allow*, deviceConnect can't connect to the Standalone server.
+After the upgrade to 4.28.0S, macOS on each Mac mini host asks whether `dc-services` can find devices on local networks. deviceConnect connects to the Standalone server, and the host's devices come online, only after this access is allowed.
 
-Don't select *Don't Allow*, and don't sign out of the Mac mini or restart it while the prompt is open: macOS saves an unanswered prompt as *Don't Allow*. On macOS earlier than 27.2, *Don't Allow* can't always be undone in System Settings. If deviceConnect can't connect after the upgrade, contact Kobiton Support.
+To allow access, sign in to the Mac mini as the `deviceconnect` user and select *Allow* on the prompt `Allow “dc-services” to find devices on local networks?`. Answer the prompt before you sign out of or restart the Mac mini, because macOS saves an unanswered prompt as *Don't Allow*. If *Don't Allow* is saved, or deviceConnect can't connect after the upgrade, contact Kobiton Support.
 
 // Source: KOB-56800
 // The one-time prompt applies to updates to deviceConnect 2611.23 or later from versions earlier than
@@ -43,12 +45,11 @@ Don't select *Don't Allow*, and don't sign out of the Mac mini or restart it whi
 
 == Apply Ubuntu security updates
 
-Run `sudo kobictl run os-patch` on the Standalone server to apply Ubuntu security updates. The packages the release depends on are held during the run, so updates cannot move them past the versions the release uses. Kernel and NVIDIA driver updates are held too, so the Standalone deployment keeps running. Add `--reboot` to also install those updates and restart the server.
+The new `kobictl run os-patch` command applies Ubuntu security updates to the Standalone server while keeping the packages, kernel, and NVIDIA drivers that 4.28.0S depends on at their current versions, so the deployment keeps running.
 
 For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
 
-// Source: KOB-56004; wording from the KOB-57432 acceptance criteria. Procedure in admin-docs
-// (KOB-57376, kobiton/admin-docs#310); no hyperlink per the ticket.
+// Source: KOB-56004. Procedure in admin-docs (KOB-57376, kobiton/admin-docs#310); no hyperlink.
 
 == ZooKeeper hardened against transaction-log corruption
 
@@ -78,11 +79,7 @@ For setup instructions and supported component versions, see xref:automation-tes
 
 === iPhone Duo
 
-Manual sessions support iPhone Duo devices. Users can interact with the cover screen and inner screen, fold or unfold the device, and inspect elements on either screen.
-
-* The session stream, taps, and screenshots follow the active screen, whether the device is folded or unfolded.
-* *Inspector* highlights and element taps in apps align with the active screen.
-* *Rotate Screen* is not supported on iPhone Duo devices.
+Manual sessions support iPhone Duo devices. Users can work with the cover screen and the inner screen, fold or unfold the device from the session toolbar, and inspect elements on either screen. *Rotate Screen* is not available on iPhone Duo devices.
 
 For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
 
@@ -127,13 +124,9 @@ For device setup, see xref:devices:local-devices/network-payload-capture/index.a
 
 === Device selection
 
-Appium sessions start when the request includes `platformName`. Previously, these requests failed with `deviceTags is required`.
+Appium sessions can select a device by `platformName` alone, with `deviceName` and `kobiton:deviceTags` as optional filters.
 
-* When `udid` isn't provided, `platformName` is the only required device-selection capability. `deviceName` and `kobiton:deviceTags` are optional filters.
-* An empty `kobiton:deviceTags` value is ignored.
-* If neither `udid` nor `platformName` is provided, session creation fails with `platformName is required`.
-* Device tag matching uses *Org* tags and the requesting user's *Me* tags. Another user's *Me* tag with the same name no longer affects device selection. Scripts that selected devices with another user's *Me* tags must use an *Org* tag or one of the requesting user's tags.
-* When no device matches, error messages reflect only devices with the requested tags.
+Device tags match *Org* tags and the requesting user's own *Me* tags. Scripts that selected devices with another user's *Me* tags need to use an *Org* tag or one of the requesting user's tags.
 
 For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
 
@@ -141,10 +134,7 @@ For details, see xref:automation-testing:capabilities/available-capabilities.ado
 
 === Private mode
 
-Turn on private mode in a Xium or basic Appium 2 automation session to pause recording while a script handles private data.
-
-* Turn on private mode with the `kobiton:privateMode` capability at session start, or turn it on and off during the session with the `Update Settings` Appium command.
-* While private mode is on, screenshots, logs, WebDriver traffic, view trees, system metrics, and network capture are not recorded. Commands run during this time are hidden in Session Explorer, and the session video skips the private part.
+Private mode keeps passwords, payment details, and other private data out of the session record. Turn it on in an Appium automation session while a script handles private data, and that part of the session is left out of screenshots, logs, network capture, the session video, and Session Explorer.
 
 For details and limitations, see xref:automation-testing:scripting/obfuscate-private-data-in-appium-script.adoc[].
 
@@ -165,7 +155,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 
 * Inspector and Appium page source requests retrieve element information from iOS screens that contain elements with unbounded positions or sizes. Previously, these screens could show an empty XML hierarchy or return `JSON serialization failed`.
 * On iOS, native element searches find app icons on the home screen and elements on system sheets, including Wi-Fi sign-in sheets.
-* In iOS Xium sessions, tapping, clearing, or typing into an element succeeds when iOS can't scroll the element into view, such as a field covered by the on-screen keyboard.
+* In iOS Appium automation sessions, tapping, clearing, or typing into an element succeeds when iOS can't scroll the element into view, such as a field covered by the on-screen keyboard.
 * XPath element searches on iOS return an error instead of becoming unresponsive.
 * iOS sessions retry unresponsive Web Inspector connections, so `WEBVIEW` contexts are discovered reliably, including in Auth0 authentication flows.
 * On Android, each Appium session in the same mixed session lists the `WEBVIEW` context for a page open in Chrome or a Chrome Custom Tab.
@@ -176,9 +166,9 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 
 === Errors and session reliability
 
-* Xium sessions started with Selenium 3 or Selenium 4 Java clients, including Appium Java client 10, return standard W3C WebDriver errors, such as `NoSuchElementException`.
+* Appium automation sessions started with Selenium 3 or Selenium 4 Java clients, including Appium Java client 10, return standard W3C WebDriver errors, such as `NoSuchElementException`.
 * Commands that fail with an invalid argument error return HTTP status `400` instead of `500`.
-* An unresponsive session no longer disrupts other automation sessions. Requests to sessions that cannot respond return an error instead of waiting indefinitely.
+* Other automation sessions keep running when one session becomes unresponsive, and requests to the unresponsive session return an error right away.
 * Appium 2 and Appium 3 sessions keep running when an Android Appium session on the same deviceConnect host ends.
 * A device accepts new basic Appium 2 sessions as soon as the previous session ends, even when its cleanup encounters a failed step. Requests for a device in cleanup return an error saying so.
 * Basic Appium 2 sessions start on macOS hosts after a deviceConnect upgrade, without a host restart.
@@ -190,7 +180,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 
 == Turbo Test updates
 
-* Turbo Test sessions end when the session timeout (`session_timeout`) is reached. The test script and every process it started are stopped, and the device is released. Previously, a script that ran past the timeout kept the device in use.
+* Turbo Test sessions end when the session timeout (`session_timeout`) is reached. The test script and every process it started end with the session, and the device becomes available for other sessions.
 * Turbo Test recovers automatically from interrupted connections. When Turbo Test is at capacity, new session requests receive an error explaining that the service is busy, and queued sessions retry when capacity becomes available. See xref:automation-testing:turbo-test-execution/run-appium-test.adoc#_handle_busy_test_executors[When Turbo Test is at capacity].
 * Completed Turbo Test sessions consistently display the *Test Report* section in Session Overview, and the Kobiton API returns the test report download URL.
 * Turbo Test sessions that don't include `udid`, `device_name`, or `device_tags` fail with `one of udid, device_name or device_tags is required`.
@@ -211,7 +201,7 @@ For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xre
 == Scriptless Test Runs and Test Case validation
 
 * Scriptless Test Runs reproduce portrait and landscape screen rotations captured during baseline sessions. Existing Test Cases do not require re-recording.
-* Test Management identifies Test Cases that cannot be replayed before a Test Run starts. The *Run* option is not available for these Test Cases, with guidance on recording them again. Test Case API responses include the new `run_blocked_reason` field.
+* Test Cases that cannot be replayed are identified before a Test Run starts, so they can be recorded again before the run. Their *Run* option is not available, and hovering over it shows the reason. Test Case API responses include the reason in the new `run_blocked_reason` field.
 * Scriptless Test Runs report specific initialization errors and end unsuccessful attempts sooner, instead of retrying and returning `Device retry exceeded`.
 
 For details, see xref:test-management:test-cases.adoc[Test Cases].
