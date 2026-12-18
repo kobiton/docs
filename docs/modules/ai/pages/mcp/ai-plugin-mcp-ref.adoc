@@ -403,6 +403,20 @@ All MCP tools and the `run-automation-suite` skill work on every platform your h
 The `run-interactive-session` skill ships a CLI binary built for macOS as a single-architecture x86_64 executable. It runs natively on Intel Macs and under Rosetta 2 on Apple Silicon. No Linux or Windows build ships. On those platforms, use `run-automation-suite` or `drive-automation-session`, or call the MCP tools directly.
 ====
 
+// Source: KOB-57085
+[#create-test-run-over-mcp]
+=== `create-test-run` served by the MCP server in Claude Code
+
+In Claude Code v2.1.331 or later, the `create-test-run` skill is available directly from the Kobiton MCP server after you authenticate. Installing the plugin isn't required to use this skill.
+
+The skill behaves the same as the copy bundled with the plugin. Ask your AI assistant to create a test run from a test case or a test suite, and you're offered monitoring when the run is created.
+
+Other hosts, including Codex CLI, Gemini CLI, Copilot CLI, and Cursor, continue to use the copy bundled with the plugin. Claude Code sessions that can't load skills from an MCP server also use the bundled copy.
+
+When the plugin is also installed, Claude Code lists `create-test-run` twice: once from the plugin and once from the MCP server. Both entries run the same skill.
+
+// REVIEWER NOTE (KOB-57085): Confirm whether the MCP-served skill is available on Cloud with custom domain and Standalone environments, or only on `\https://api.kobiton.com/mcp`. The ticket names only the default Cloud URL.
+
 // Source: KOB-55269. Robot Ranch (Ledger) draft for docs-team review.
 // REVIEWER NOTE: Applies to automate plugin 1.15.0. The page header still states 1.13.0.
 [#filtered-ui-tree]
