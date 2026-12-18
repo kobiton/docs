@@ -317,7 +317,7 @@ IMPORTANT: Using these skills in Claude Desktop requires a Claude Code subscript
 |Watch a running test run and report state changes. Surfaces the live remediation URL when an execution is blocked, and reports a blocked execution as blocked rather than passed.
 
 |`debug-device-over-vusb`
-|Debug an app on a private Kobiton device connected to your computer over virtualUSB. Installs the pinned virtualUSB client, connects the device so it appears in `adb` or Xcode, runs the install, reproduce, and capture-logs loop, and always disconnects the device at the end. See xref:mcp/debug-over-virtualusb.adoc[Debug over virtualUSB].
+|Debug an app on a private Kobiton device connected to your computer over virtualUSB. Uses the virtualUSB client installed on your computer, connects the device so it appears in `adb` or Xcode, runs the install, reproduce, and capture-logs loop, and always disconnects the device at the end. See xref:mcp/debug-over-virtualusb.adoc[Debug over virtualUSB].
 |===
 
 === Choose a skill
@@ -380,13 +380,13 @@ Skills differ in what they need from the host running them. Check the requiremen
 |`run-interactive-session`
 |Yes
 |Yes
-|macOS only
+|macOS, Windows, or Linux, with the Kobiton CLI installed
 |No
 
 |`debug-device-over-vusb`
 |Yes
 |Yes
-|macOS or Windows
+|macOS, Windows, or Linux, with the virtualUSB client installed
 |No
 |===
 
@@ -400,7 +400,8 @@ For `debug-device-over-vusb` requirements, client setup, flow, and troubleshooti
 ====
 All MCP tools and the `run-automation-suite` skill work on every platform your host supports.
 
-The `run-interactive-session` skill ships a CLI binary built for macOS as a single-architecture x86_64 executable. It runs natively on Intel Macs and under Rosetta 2 on Apple Silicon. No Linux or Windows build ships. On those platforms, use `run-automation-suite` or `drive-automation-session`, or call the MCP tools directly.
+// Source: KOB-56626
+The `run-interactive-session` skill uses the Kobiton CLI installed on your computer, and the `debug-device-over-vusb` skill uses the installed virtualUSB client. The plugin does not download either one. If one is missing, the skill reports it and links to its install page. To install them, see xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface] and xref:debugging:set-up-virtualusb.adoc[Set up virtualUSB].
 ====
 
 // Source: KOB-57085
@@ -442,11 +443,14 @@ The full page source and the screenshot remain available. Your AI assistant read
 |Command |Description
 
 |`/automate:setup`
-|Write your Kobiton credentials to `~/.kobiton/.credentials` without your API key passing through the AI assistant. See <<setup-credentials,Setup and your API key>>. Also installs the `~/.kobiton/bin/kobiton` CLI wrapper used by `run-interactive-session`.
+|Write your Kobiton credentials to `~/.kobiton/.credentials` without your API key passing through the AI assistant. See <<setup-credentials,Setup and your API key>>. Setup does not install the Kobiton CLI or the virtualUSB client.
 
 |`/automate:doctor`
-|Read-only diagnostic for the CLI installation, credentials file, active profile, and required fields. Also reports the pinned and installed virtualUSB client versions. Prints remediation hints for any failures.
+|Check whether the Kobiton CLI and the virtualUSB client are installed, and check the credentials file, active profile, and required fields. Prints the next step for any check that fails, such as the install page for a missing CLI.
 |===
+
+// Source: KOB-56626
+Both commands also remove the `~/.kobiton/bin` launchers that earlier plugin versions created. If earlier plugin versions downloaded copies of the Kobiton CLI or the virtualUSB client, the commands list them and delete them only if you agree.
 
 On Cursor CLI and Cursor IDE, plugin commands register without a namespace prefix, so these appear as `/setup` and `/doctor`. Select the entry with the Kobiton description to tell them apart from Cursor's built-in commands.
 
@@ -455,11 +459,7 @@ On Codex CLI, setup and doctor are plugin skills. Run `$automate:setup` and `$au
 
 [NOTE]
 ====
-* *Claude Code* and *Codex CLI* recreate the Kobiton CLI wrapper symlink at the start of every new session. On Codex CLI, the first session prompts you to trust the hook once through `/hooks`.
-
-* On *GitHub Copilot CLI* and *Gemini CLI*, the symlink is not recreated automatically. Run `/automate:setup` once after install to create the wrapper, and run it again if the symlink goes missing.
-
-* On *Cursor CLI*, the symlink is not recreated automatically. Run `/setup` once after install to create the wrapper, and run it again if the symlink goes missing.
+The plugin downloads nothing and runs nothing when an AI assistant session starts, on any host.
 ====
 
 // Source: KOB-55307. Robot Ranch (Ledger) draft for docs-team review.
