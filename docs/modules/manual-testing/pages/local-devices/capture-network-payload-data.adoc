@@ -1,23 +1,27 @@
 = Capture network payload data during a manual session
 :navtitle: Capture network payload data
 
-Learn how to capture network payload data during a manual session so you can xref:session-explorer:analytics/review-network-payload-data.adoc[review network payload data] in Session Explorer.
+Capture network payload data during a manual session to xref:session-explorer:analytics/review-network-payload-data.adoc[review it later] in Session Explorer.
 
-== Before you start
+== Requirements
 
-You'll need to xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[set up network payload capture].
+Complete xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[network payload capture setup] before starting a session.
 
 == Enable network payload capture
 
-In *Devices*, xref:devices:search-for-a-device.adoc[search for a device], then select the *vertical ellipses* next to a device.
+Start a manual session with network capture from the *Devices* page using either method:
 
-image:select-vertical-ellipses-closeup.png[width=1000,alt="Select the vertical ellipse next to a device"]
+* Open the device's options menu and enable *Capture Network Traffic*.
+* Open the dropdown next to *Launch* and select *Launch with network capture*.
 
-Select *Network Payload Capture* and choose a configuration from the dropdown.
+Select a saved profile, *All requests*, or *Custom* to specify the traffic to capture, then launch the session.
 
-image:enable-npc-closeup.png[width=1000,alt="Enable Network Payload Capture from the device overview"]
+[NOTE]
+When *Custom* is selected with no domains entered, *Launch Device* remains unavailable until at least one entry is added.
 
-When you're ready, select *Launch Device* to start your manual session.
+== Network payload capture setup errors
+
+include::devices:partial$network-payload-capture/setup-failure.adoc[]
 
 == Launch Session Explorer
 
@@ -30,5 +34,3 @@ include::devices:partial$network-payload-capture/clear-proxy.adoc[]
 == Limitations
 
 include::devices:partial$network-payload-capture/npc-limitations.adoc[]
-
-
