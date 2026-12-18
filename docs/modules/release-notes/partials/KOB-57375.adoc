@@ -1,0 +1,13 @@
+// Source: KOB-57375
+
+== Sessions on devices with no cleanup open on the home screen
+
+On iOS and Android devices with no cleanup, sessions no longer open on the purple deviceControl screen or, on iOS, on a black screen. A session now opens on the home screen, or on the app that the previous session left open. If Device Health Screen is turned on, the session opens on the home screen.
+
+* Moving to the home screen can add a few seconds to session start. If the device cannot move to the home screen, the session still starts.
+* On iPadOS 26 and later, an app window that was resized is restored to full size when the session moves to the home screen.
+* Kobiton CLI sessions and sessions on HarmonyOS devices are unchanged.
+
+For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_screen_a_session_opens_on[Screen a session opens on].
+
+// REVIEWER NOTE (KOB-57375): The fix ships in deviceConnect and requires the matching Kobiton server release. Confirm the deviceConnect version that Standalone and Hybrid customers need before publishing this entry.
