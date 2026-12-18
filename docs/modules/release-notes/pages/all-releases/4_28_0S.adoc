@@ -2,7 +2,7 @@
 
 // KOB-57432. Sources: the Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13,
 // 2026-11-20, 2026-12-04, and 2026-12-11; KOB-56745 (command ID migration); KOB-56004 (Ubuntu
-// security updates).
+// security updates); KOB-57540 (NVIDIA Container Toolkit for IQS).
 // Scope: items released after 4.27.2S (2026-10-21; Portal 2610.19, deviceConnect 2610.21,
 // Gigacap 2610.19). Cut off at the component versions provided on 2026-12-18: Portal 2612.18, deviceConnect
 // 2612.18, Gigacap 2612.15, deviceShare 2612.16, Network Payload Capture 2612.17, virtualUSB 2612.17,
@@ -32,6 +32,23 @@ If you need access to the Admin Docs, please contact your Account Manager.
 // Source: KOB-57527
 // REVIEWER NOTE (KOB-57432): Both procedures are on the admin-docs page from KOB-57527
 // (kobiton/admin-docs#311, still open). Publish that page with or before these release notes.
+
+== NVIDIA Container Toolkit 1.20.3 required for IQS
+
+Scriptless Test Runs fail on Standalone servers that meet all of these conditions:
+
+* IQS is enabled.
+* The server has NVIDIA GPUs.
+* NVIDIA Container Toolkit earlier than 1.20.3 is installed.
+
+Servers that don't meet all of these conditions aren't affected, and no action is needed. To check the installed version, run `nvidia-ctk --version` on the Standalone server.
+
+On an affected server, upgrade NVIDIA Container Toolkit to 1.20.3 or later. For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
+
+// Source: KOB-57540
+// REVIEWER NOTE (KOB-57432): The procedure is on the admin-docs page from KOB-57540
+// (kobiton/admin-docs#313, still open). Publish that page with or before these release notes.
+// Not specific to 4.28.0S: the same failure occurred on 4.27.2S on an affected server.
 
 == Allow local network access for deviceConnect
 
