@@ -16,7 +16,7 @@
 // Excluded as Cloud only: Kobiton Status Page link in the help widget (KOB-55737); iOS re-sign
 // modes (KOB-53008), which no Standalone release includes yet.
 // Excluded as not supported on Standalone: Android emulator changes (Tidy up offline emulators
-// KOB-56486, Virtual Device badge KOB-56786, emulator names KOB-54337). Virtual devices are not
+// KOB-55447, Virtual Device badge KOB-56786, emulator names KOB-54337). Virtual devices are not
 // supported on Standalone (manual-testing:start-a-virtual-session.adoc).
 
 _December 18, 2026_
@@ -73,7 +73,7 @@ Standalone deployments support basic Appium 3 sessions alongside basic Appium 2.
 
 For setup instructions and supported component versions, see xref:automation-testing:basic-appium-server/launch-a-basic-appium-3-session.adoc[Launch a basic Appium 3 session].
 
-// Source: Cloud release notes 2026-11-20.
+// Source: KOB-55958 (Cloud release notes 2026-11-20).
 
 == Device support
 
@@ -87,7 +87,7 @@ For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Du
 
 Android 18 Beta 1 devices are supported for manual and automated testing. Passcode management and device cleanup are not supported on Android 18 Beta 1. Espresso tests require Espresso 3.7.0 or later.
 
-// Source: Cloud release notes 2026-11-20, 2026-12-11.
+// Source: KOB-55812, KOB-57070 (Cloud release notes 2026-11-20, 2026-12-11).
 
 == Network Payload Capture enhancements
 
@@ -116,7 +116,7 @@ For setup instructions, refer to the Kobiton Admin Docs. If you need access, ple
 
 For device setup, see xref:devices:local-devices/network-payload-capture/index.adoc[Network payload capture].
 
-// Source: Cloud release notes 2026-12-11. Network Payload Capture is on Standalone since 4.16.1S.
+// Source: KOB-35436, KOB-54300, KOB-54301, KOB-54302, KOB-54303, KOB-54469, KOB-54470, KOB-54743 (Cloud release notes 2026-12-11). Network Payload Capture is on Standalone since 4.16.1S
 // The Hybrid-only paragraph (older deviceConnect hosts, deviceConnect 2612.11 minimum) is dropped:
 // 4.28.0S ships deviceConnect 2612.18.
 
@@ -130,7 +130,7 @@ Device tag matching uses *Org* tags and the requesting user's own *Me* tags. Scr
 
 For details, see xref:automation-testing:capabilities/available-capabilities.adoc#_kobitondevicetags[kobiton:deviceTags].
 
-// Source: Cloud release notes 2026-11-06, 2026-11-13, 2026-12-04.
+// Source: KOB-52358, KOB-53969, KOB-55783 (Cloud release notes 2026-11-06, 2026-11-13, 2026-12-04).
 
 === Private mode
 
@@ -138,7 +138,7 @@ Private mode keeps passwords, payment details, and other private data out of the
 
 For details and limitations, see xref:automation-testing:scripting/obfuscate-private-data-in-appium-script.adoc[].
 
-// Source: Cloud release notes 2026-11-13.
+// Source: KOB-55750 (Cloud release notes 2026-11-13).
 
 === New commands and capabilities
 
@@ -149,7 +149,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * On iOS, the `customSnapshotTimeout` and `snapshotMaxDepth` settings are supported. See xref:automation-testing:capabilities/available-capabilities.adoc#_customSnapshotTimeout[`customSnapshotTimeout`] and xref:automation-testing:capabilities/available-capabilities.adoc#_snapshotMaxDepth[`snapshotMaxDepth`].
 * Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) works in basic Appium sessions.
 
-// Source: Cloud release notes 2026-11-20, 2026-12-04, 2026-12-11.
+// Source: KOB-55752, KOB-55417, KOB-52723, KOB-56711, KOB-54263 (Cloud release notes 2026-11-20, 2026-12-04, 2026-12-11).
 
 === Element inspection and web contexts
 
@@ -162,7 +162,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * Web-specific commands return a `no such window` error stating that a web context is required when they run outside a valid web context.
 * Android page source requests return reliably during screen transitions, and Inspector data loads reliably after slow app launches.
 
-// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-11-20, 2026-12-11.
+// Source: KOB-55514, KOB-56380, KOB-55810, KOB-56711, KOB-55508, KOB-55511, KOB-56719, KOB-55513 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-11-20, 2026-12-11).
 
 === Errors and session reliability
 
@@ -176,7 +176,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
 * On iOS 15 and iOS 16, `mobile: terminateApp` keeps working during long-running sessions without a device reboot.
 
-// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11.
+// Source: KOB-55512, KOB-55539, KOB-56835, KOB-56724, KOB-55811, KOB-56615, KOB-55531, KOB-56634, KOB-55532 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11).
 
 == Turbo Test updates
 
@@ -185,7 +185,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * Completed Turbo Test sessions consistently display the *Test Report* section in Session Overview, and the Kobiton API returns the test report download URL.
 * Turbo Test sessions that don't include `udid`, `device_name`, or `device_tags` fail with `one of udid, device_name or device_tags is required`.
 
-// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06.
+// Source: KOB-55749, KOB-55557, KOB-55562, KOB-55558, KOB-55559, KOB-55674, KOB-55678, KOB-55461, KOB-52358 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06).
 
 == Native framework testing improvements
 
@@ -196,7 +196,7 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 
 For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
-// Source: Cloud release notes 2026-12-04.
+// Source: KOB-55764, KOB-56526, KOB-56603 (Cloud release notes 2026-12-04).
 
 == Scriptless Test Runs and Test Case validation
 
@@ -206,7 +206,7 @@ For details, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`] and xre
 
 For details, see xref:test-management:test-cases.adoc[Test Cases].
 
-// Source: Cloud release notes 2026-10-30, 2026-12-04.
+// Source: KOB-55538, KOB-55488, KOB-55489 (Cloud release notes 2026-10-30, 2026-12-04).
 
 == Manual session improvements
 
@@ -217,7 +217,7 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 * Android screenshots wait for the first available display frame after a session starts, the device rotates, or the display refreshes.
 * Lightning mode recordings save reliably during extended operation, and Lightning mode supports Android devices with video encoders that cannot stream at native resolution, such as the Samsung Galaxy Tab A9+.
 
-// Source: Cloud release notes 2026-10-30, 2026-11-06, 2026-11-13.
+// Source: KOB-55544, KOB-55365, KOB-56015, KOB-54746, KOB-55657, KOB-54826, KOB-52316 (Cloud release notes 2026-10-30, 2026-11-06, 2026-11-13).
 
 == Session data and Session Explorer
 
@@ -227,7 +227,7 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 * Device Metrics counts reclaimable cached memory as free memory on Android and iOS, closer to Android Settings and Xcode Instruments. Sessions recorded before the upgrade keep their original values.
 * For Kobiton CLI sessions, the Kobiton API returns command counts that match the steps in Session Explorer.
 
-// Source: Cloud release notes 2026-10-23, 2026-11-06, 2026-12-04, 2026-12-11.
+// Source: KOB-53277, KOB-56660, KOB-56759, KOB-52746, KOB-55560 (Cloud release notes 2026-10-23, 2026-11-06, 2026-12-04, 2026-12-11).
 // Support log retrieval sentence from 2026-12-04.adoc dropped: it describes Cloud Support access.
 
 == Analytics reports
@@ -243,7 +243,7 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 * *Parallel Sessions* includes retained devices when calculating peak parallel sessions, even when those devices have no active sessions.
 * The Analytics Reports page displays report descriptions and a *Category* filter alongside *Search*. PNG exports render long table values within their columns.
 
-// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-13, 2026-11-20, 2026-12-04.
+// Source: KOB-56002, KOB-55633, KOB-55105, KOB-55695, KOB-55190, KOB-55659, KOB-56208 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-13, 2026-11-20, 2026-12-04).
 
 == Kobiton CLI and virtualUSB
 
@@ -255,7 +255,7 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 * virtualUSB installers for macOS and Windows add `vusb` to your `PATH`, and Kobiton CLI install scripts add `kobiton` to your `PATH`. See xref:debugging:add-virtualusb-to-your-path.adoc[Run virtualUSB commands from any directory] and xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton CLI].
 * Kobiton CLI and `vusb` show a notice when a newer build is published. Set `KOBITON_UPDATE_CHECK=0` to turn off the check.
 
-// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11.
+// Source: KOB-55629, KOB-55509, KOB-55541, KOB-55761, KOB-56603, KOB-55532, KOB-56621, KOB-56620 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11).
 
 == Kobiton MCP server
 
@@ -266,7 +266,7 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 
 For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc[Kobiton AI plugin and tools reference].
 
-// Source: Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-20, 2026-12-04, 2026-12-11.
+// Source: KOB-54409, KOB-54411, KOB-54413, KOB-54414, KOB-54317, KOB-55510, KOB-54805, KOB-56824, KOB-56481 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-20, 2026-12-04, 2026-12-11).
 
 === Kobiton MCP server available in GitHub MCP Registry
 
@@ -349,7 +349,7 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 * App uploads finish parsing or end in a parsing failure instead of staying in *Parsing*. Apps waiting to be parsed can be deleted from Portal.
 * Image injection supports Android apps built with R8 code optimization. Apps that use method handles cannot be instrumented, and instrumentation stops with an error.
 
-// Source: Cloud release notes 2026-10-23, 2026-11-13, 2026-11-20, 2026-12-04.
+// Source: KOB-55843, KOB-53795, KOB-55529 (Cloud release notes 2026-10-23, 2026-11-13, 2026-11-20, 2026-12-04).
 
 == Kobiton API updates
 
@@ -361,7 +361,7 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 * Adding a tag that is already assigned to a device succeeds instead of returning an error.
 * Signed app versions include the `app_binary_key` field.
 
-// Source: Cloud release notes 2026-11-06, 2026-11-20, 2026-12-04.
+// Source: KOB-55839, KOB-55843, KOB-56746, KOB-55961, KOB-55770, KOB-52861, KOB-56603 (Cloud release notes 2026-11-06, 2026-11-20, 2026-12-04).
 
 == Device management and passcodes
 
@@ -369,7 +369,7 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 * The *Passcode Feature Enforced* setting no longer turns off intermittently during Android device reconnection.
 * iOS devices with an enforced passcode policy complete automated passcode setup when a *Passcode Requirement* alert appears.
 
-// Source: Cloud release notes 2026-11-06, 2026-12-11.
+// Source: KOB-55740, KOB-52033, KOB-56285 (Cloud release notes 2026-11-06, 2026-12-11).
 
 == deviceConnect improvements
 
@@ -381,7 +381,7 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 * deviceConnect uses memory more efficiently during extended manual and automated sessions.
 * The nginx web server bundled with deviceConnect on macOS hosts is updated to version 1.30.7 to address security vulnerabilities.
 
-// Source: Cloud release notes 2026-11-13, 2026-11-20, 2026-12-04, 2026-12-11.
+// Source: KOB-55656, KOB-56018, KOB-55655, KOB-56486, KOB-56006, KOB-56900, KOB-56964, KOB-56666 (Cloud release notes 2026-11-13, 2026-11-20, 2026-12-04, 2026-12-11).
 
 == Component versions
 
