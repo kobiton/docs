@@ -124,102 +124,50 @@ These fixes apply to CLI sessions on Android and iOS devices. No Kobiton CLI upd
 
 Android apps with large manifest files are processed without interrupting other app uploads. If an app cannot be parsed, its upload is marked as failed while other uploads continue processing.
 
-// Source: KOB-54630 from PR #1132
-// https://github.com/kobiton/docs/pull/1132
+== HarmonyOS app management and manual testing
 
-== HarmonyOS app upload
+Kobiton supports HarmonyOS apps in the App Repository, app installation during manual sessions, and HarmonyOS device controls.
 
-HarmonyOS apps can now be uploaded to the app repository as `.hap` files.
+// Source: KOB-54630, KOB-54970, KOB-55624
 
-* Upload a `.hap` file, or a `.zip` file that contains one, with the Kobiton API or the Kobiton CLI. The app is stored as a HarmonyOS app.
-* The app name, version, and icon are read from the `.hap` file.
-* A `.hap` file cannot be uploaded as a new version of an Android or iOS app, and an Android or iOS app file cannot be uploaded as a new version of a HarmonyOS app.
-* When a `.hap` file cannot be parsed, the parsing status returns a message that describes the problem with the file.
+=== App uploads
+
+HarmonyOS app packages (`.hap`) and app packs (`.app`) can be uploaded to the App Repository using the Kobiton API or Kobiton CLI. The API also accepts `.zip` files containing either file type.
+
+Both package types can be added as new versions of existing HarmonyOS apps. App versions must match the platform of the existing app.
+
+For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
 
 // REVIEWER NOTE (KOB-54630): The Jira Release Notes field also lists Portal upload. Portal upload of .hap files is delivered separately. Confirm it ships in the same release before adding Portal to this entry.
-
-For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
-
-// Source: KOB-54970 from PR #1141
-// https://github.com/kobiton/docs/pull/1141
-
-== Upload HarmonyOS apps with Kobiton CLI
-
-`kobiton app upload` accepts HarmonyOS `.hap` packages and HarmonyOS `.app` app packs. Uploaded apps are added to the app repository with the bundle ID, version, app name, and icon read from the package.
-
-Previously, uploading these files returned a 400 error stating that only `.ipa`, `.apk`, `.zip`, and `.aab` files were supported.
-
-For details, see xref:apps:supported-filetypes.adoc[Supported app filetypes and size].
-
-// Source: KOB-55624 from PR #1134
-// https://github.com/kobiton/docs/pull/1134
-
-== HarmonyOS app packs in the app repository
-
-HarmonyOS app packs (`.app` files) can now be uploaded to the app repository, in addition to single `.hap` files.
-
-* Upload a `.app` app pack, or a `.zip` file that contains one, with the Kobiton API. The app is stored as a HarmonyOS app with the name, icon, and version of its entry module.
-* Upload a `.app` app pack as a new version of a HarmonyOS app, alongside its `.hap` versions.
-* When an app pack cannot be read, or is added to an app of another platform, the upload fails with a message that describes the problem with the file.
-* iOS `.app` uploads work as before.
-
 // REVIEWER NOTE (KOB-55624): The Jira Release Notes field does not name an upload channel. Portal file pickers for HarmonyOS apps are delivered separately. Confirm Portal support ships in the same release before adding Portal to this entry.
 
-For details, see xref:apps:supported-filetypes.adoc#_harmonyos[Supported app filetypes and size].
+// Source: KOB-55625, KOB-57155
 
-// Source: KOB-55625 from PR #1136
-// https://github.com/kobiton/docs/pull/1136
+=== App metadata and signing information
 
-== HarmonyOS apps in the app repository
+HarmonyOS apps appear alongside Android and iOS apps on the *Apps* page and can be filtered by platform.
 
-HarmonyOS apps appear in *Apps* alongside Android and iOS apps, with their own icon and HarmonyOS details.
+App details include the bundle name, version, minimum API level, and supported device types. Signing information includes the profile type, device coverage, profile expiration date, permissions, and extension abilities.
 
-* Each HarmonyOS app shows its bundle name, version, minimum API level, and supported device types, such as Phone, Tablet, or PC/2in1.
-* Apps can be filtered by HarmonyOS.
-* A new version of a HarmonyOS app can be uploaded as a `.hap` file.
-* The *Signing* section of a HarmonyOS app version shows the profile type, how many lab devices the profile covers, the profile expiration date (in red once expired), the permissions the profile grants, and the app's extension abilities. Unsigned apps show `This app is not signed`.
+Unsigned apps can be uploaded and are identified as unsigned.
 
 For details, see xref:apps:app-metadata.adoc#_harmonyos_signing[HarmonyOS signing].
 
-// REVIEWER NOTE (KOB-55625): HarmonyOS upload and signing entries are also drafted for KOB-54630, KOB-55624, and KOB-57155. Combine overlapping HarmonyOS entries into one release-note section before publishing.
+// Source: KOB-55626
 
-// Source: KOB-57155 from PR #1135
-// https://github.com/kobiton/docs/pull/1135
+=== App installation during manual sessions
 
-== HarmonyOS app signing information at upload
+During manual sessions on HarmonyOS devices, *Install Apps* supports `.hap` files from the App Repository, file uploads, and URLs.
 
-When a HarmonyOS app (`.hap`) is uploaded to the app repository, its signing profile is read and the signing information is stored with the app version. This includes the profile type (debug or release), the devices the profile covers, when the profile and certificate expire, and the permissions the profile grants. The permissions the app requests and its extension abilities are also stored with the app version.
-
-Unsigned `.hap` files, and `.hap` files whose signing information cannot be read, still upload.
-
-// REVIEWER NOTE (KOB-57155): This change stores HarmonyOS signing information but does not add a place in Kobiton to view it. Confirm where customers can see this information in this release before publishing, or hold this entry until the display ships.
-
-// Source: KOB-55626 from PR #1137
-// https://github.com/kobiton/docs/pull/1137
-
-== App installs on HarmonyOS devices
-
-Manual sessions on HarmonyOS devices can install apps from *Install Apps*.
-
-* Install a `.hap` from your app repository, by uploading the file, or from a URL. On HarmonyOS devices, *Install Apps* accepts `.hap` files only.
-* An app without a main ability installs successfully but doesn't open after the install.
-* An installed HarmonyOS app shows the app repository version it was installed from.
-* App instrumentation isn't available on devices running HarmonyOS 5 or later.
-
-App installs on Android and iOS devices are unchanged.
+App instrumentation is not supported on devices running HarmonyOS 5 or later.
 
 For details, see xref:manual-testing:install-an-app.adoc#_harmonyos_apps[HarmonyOS apps].
 
-// Source: KOB-55170 from PR #1152
-// https://github.com/kobiton/docs/pull/1152
+// Source: KOB-55170
 
-== HarmonyOS hardware and navigation buttons in manual sessions
+=== Device controls during manual sessions
 
-In manual sessions on HarmonyOS devices, the hardware and navigation buttons now work the same way as on Android devices.
-
-* The toolbar shows *Back* and *Recent Apps* for HarmonyOS devices.
-* *Volume Up* and *Volume Down* change the volume on the device.
-* A long press on the *Home Button* goes to the home screen.
+Manual sessions on HarmonyOS devices support the *Back*, *Recent Apps*, *Volume Up*, and *Volume Down* controls. A long press on the *Home Button* returns the device to the home screen.
 
 // REVIEWER NOTE (KOB-55170): HarmonyOS is not yet listed on the supported platforms pages. Confirm HarmonyOS device availability for customers before publishing this entry.
 
