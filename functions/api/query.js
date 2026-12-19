@@ -14,17 +14,7 @@ export async function onRequestPost({ request, env }) {
       }, 400)
     }
 
-    if (!env.RAG_API_URL) {
-      console.error('RAG_API_URL is not configured')
-      return json({
-        message: 'The assistant is unavailable.',
-        results: [],
-        fallback: true,
-        status: 'service_unavailable',
-      }, 503)
-    }
-
-    if (query.length > 300) {
+    if (Array.from(query).length > 300) {
       return json({
         message: 'Question must be 300 characters or fewer.',
         results: [],
@@ -33,17 +23,31 @@ export async function onRequestPost({ request, env }) {
       }, 400)
     }
 
-    const headers = {
-      'Content-Type': 'application/json',
+    if (!env.RAG_API_URL || !env.RAG_API_KEY) {
+      console.error('Assistant upstream configuration is missing')
+      return json({
+        message: 'The assistant is unavailable.',
+        results: [],
+        fallback: true,
+        status: 'service_unavailable',
+      }, 503)
     }
 
-    if (env.RAG_API_KEY) {
-      headers['X-RAG-Api-Key'] = env.RAG_API_KEY
+    const headers = {
+      'Content-Type': 'application/json',
+      'X-RAG-Api-Key': env.RAG_API_KEY,
     }
 
     const history = Array.isArray(body?.history)
-     ? body.history.slice(-6)
-     : []
+      ? body.history
+          .filter(message => message?.role === 'user' &&
+            typeof message.content === 'string' && message.content.trim())
+          .map(message => ({
+            role: 'user',
+            content: Array.from(message.content.trim()).slice(0, 300).join(''),
+          }))
+          .slice(-3)
+      : []
 
     const upstream = await fetch(
       `${env.RAG_API_URL.replace(/\/$/, '')}/api/query`,
@@ -72,7 +76,7 @@ export async function onRequestPost({ request, env }) {
 
     if (err.name === 'TimeoutError') {
       return json({
-        message: 'The assistant took too long to respond. Please try again.',
+        message: 'Response timed out. Please try again.',
         results: [],
         fallback: true,
         status: 'timeout',

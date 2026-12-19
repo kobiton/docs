@@ -132,17 +132,20 @@
     isLoading = true
     setSendState(true)
 
-    fetchQuery(query, chatHistory.slice(-6))
+    fetchQuery(query, chatHistory.slice(-3))
       .then(function (data) {
         thinkingEl.remove()
         renderAssistantResponse(data)
 
-        chatHistory.push(
-          { role: 'user', content: query },
-          { role: 'assistant', content: data.message }
-        )
-
-        chatHistory = chatHistory.slice(-6)
+        if (data.status === 'answered' ||
+            data.status === 'clarification_needed' ||
+            data.status === 'insufficient_evidence') {
+          chatHistory.push({
+            role: 'user',
+            content: Array.from(query).slice(0, 300).join(''),
+          })
+          chatHistory = chatHistory.slice(-3)
+        }
       })
       .catch(function (err) {
         thinkingEl.remove()
@@ -161,7 +164,6 @@
   }
 
   function fetchQuery(query, history) {
-    console.log('CHAT HISTORY BEING SENT:', history)
     return fetch(RAG_API, {
       method: 'POST',
       headers: {
