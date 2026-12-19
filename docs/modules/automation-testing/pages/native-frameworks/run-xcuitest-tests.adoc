@@ -70,7 +70,7 @@ final class KobitonSampleUITests: XCTestCase {
 
 == Build the app and test runner
 
-In the project folder, build both targets for iOS devices:
+In the project folder, build both targets for iOS devices without code signing:
 
 [source,shell]
 ----
@@ -78,7 +78,8 @@ xcodebuild build-for-testing \
   -project KobitonSample.xcodeproj \
   -scheme KobitonSample \
   -destination 'generic/platform=iOS' \
-  -derivedDataPath build
+  -derivedDataPath build \
+  CODE_SIGNING_ALLOWED=NO
 ----
 
 The build creates these files in `build/Build/Products/Debug-iphoneos/`:
@@ -86,9 +87,7 @@ The build creates these files in `build/Build/Products/Debug-iphoneos/`:
 * `KobitonSample.app`: the app under test.
 * `KobitonSampleUITests-Runner.app`: the test runner. The compiled tests are in its `PlugIns/KobitonSampleUITests.xctest` folder.
 
-The app and the test runner are re-signed for the test device the same way as other iOS apps. See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc[].
-
-// REVIEWER NOTE (KOB-49183): Only unsigned builds (CODE_SIGNING_ALLOWED=NO) have been tested, with and without the unit test target, with the org default re-sign mode set to Always. The re-sign mode docs are merged (#1075). Confirm the signing guidance to give here.
+The app and the test runner are re-signed for the test device when they're installed. To install the app with your own signature instead, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_keep_your_own_signing_identity[Keep your own signing identity].
 
 == Package the app and test runner
 
@@ -127,6 +126,12 @@ Version ID: <version-id>
 === Upload with API v2
 
 Upload each `.ipa` file as an app. See xref:apps:upload-an-app/using-the-kobiton-api.adoc[]. Use the version ID that the request returns.
+
+=== Set the re-sign mode
+
+Set the re-sign mode of the app and the test runner to *Always re-sign*. See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_set_the_re_sign_mode_for_an_app[Set the re-sign mode for an app].
+
+With *Never re-sign*, the unsigned app and test runner can't be installed.
 
 == Choose a test framework
 
