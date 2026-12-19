@@ -70,6 +70,31 @@ final class KobitonSampleUITests: XCTestCase {
 
 == Build the app and test runner
 
+Choose how the app and the test runner are signed:
+
+* *Sign them yourself* to install them with your own signature. Use this option when your app depends on an entitlement that re-signing removes, such as Apple Pay. The provisioning profile must cover the test devices. See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_keep_your_own_signing_identity[Keep your own signing identity].
+* *Leave them unsigned* to have them re-signed for the test device when they're installed.
+
+=== Build a signed app and test runner
+
+. In Xcode, open the *Signing & Capabilities* tab for the `KobitonSample` target and select your team.
+. Repeat for the `KobitonSampleUITests` target.
+. In the project folder, build both targets for iOS devices:
++
+[source,shell]
+----
+xcodebuild build-for-testing \
+  -project KobitonSample.xcodeproj \
+  -scheme KobitonSample \
+  -destination 'generic/platform=iOS' \
+  -derivedDataPath build \
+  -allowProvisioningUpdates
+----
+
+// REVIEWER NOTE (KOB-49183): The signed path has not been tested. Only unsigned builds were run. Confirm that a test runner signed with a Development profile that includes the device installs and runs with Never re-sign.
+
+=== Build an unsigned app and test runner
+
 In the project folder, build both targets for iOS devices without code signing:
 
 [source,shell]
@@ -82,12 +107,12 @@ xcodebuild build-for-testing \
   CODE_SIGNING_ALLOWED=NO
 ----
 
-The build creates these files in `build/Build/Products/Debug-iphoneos/`:
+=== Build output
+
+Both builds create these files in `build/Build/Products/Debug-iphoneos/`:
 
 * `KobitonSample.app`: the app under test.
 * `KobitonSampleUITests-Runner.app`: the test runner. The compiled tests are in its `PlugIns/KobitonSampleUITests.xctest` folder.
-
-The app and the test runner are re-signed for the test device when they're installed. To install the app with your own signature instead, see xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_keep_your_own_signing_identity[Keep your own signing identity].
 
 == Package the app and test runner
 
@@ -129,9 +154,20 @@ Upload each `.ipa` file as an app. See xref:apps:upload-an-app/using-the-kobiton
 
 === Set the re-sign mode
 
-Set the re-sign mode of the app and the test runner to *Always re-sign*. See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_set_the_re_sign_mode_for_an_app[Set the re-sign mode for an app].
+Set the same re-sign mode on the app and the test runner:
 
-With *Never re-sign*, the unsigned app and test runner can't be installed.
+[cols="1,2",options="header"]
+|===
+| Build | Re-sign mode
+
+| Signed
+| *Never re-sign* to always install with your signature, or *Auto* to re-sign only when the profile doesn't cover the test device.
+
+| Unsigned
+| *Always re-sign*. With *Never re-sign*, the unsigned app and test runner can't be installed.
+|===
+
+See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_set_the_re_sign_mode_for_an_app[Set the re-sign mode for an app].
 
 == Choose a test framework
 
