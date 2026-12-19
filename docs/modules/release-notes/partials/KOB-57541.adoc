@@ -1,0 +1,7 @@
+// Source: KOB-57541
+=== Scriptless Automation
+
+* Fixed an issue where Scriptless Automation test runs failed on Standalone GPU servers that use NVIDIA Container Toolkit 1.16.2. Text recognition (OCR) now starts on the GPU, and test runs complete. No configuration changes are required.
+
+// REVIEWER NOTE (KOB-57541): The fix ships in an updated text recognition service image that Standalone receives through the release package. Confirm which Standalone release includes it before publishing.
+// REVIEWER NOTE (KOB-57541): The Admin Docs update in KOB-57540 documents a minimum NVIDIA Container Toolkit version and an upgrade procedure as a workaround. With this fix, toolkit 1.16.2 no longer causes the failure. Confirm the Admin Docs guidance matches this entry.
