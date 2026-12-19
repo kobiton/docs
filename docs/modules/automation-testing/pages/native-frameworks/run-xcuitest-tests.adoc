@@ -233,12 +233,14 @@ curl -u <username>:<api-key> https://api.kobiton.com/v2/sessions/<session-id>
 
 == Download the test report
 
-Download the test report ZIP file from the `test_report_url` value:
+Download the test report ZIP file. Replace `<test-report-url>` with the `test_report_url` value:
 
 [source,shell]
 ----
 curl -L -o test-report.zip "<test-report-url>"
 ----
+
+The URL is valid for 12 hours. To get a new URL, send the `GET` request to `/v2/sessions/<session-id>` again.
 
 To download the test report in Kobiton Portal instead, open the session's *Session Overview* page and select *Test Report*.
 
@@ -246,7 +248,7 @@ The test report ZIP file contains:
 
 * `junit-report.xml`: results in JUnit XML format.
 * `report.txt`: a summary with one `PASSED` or `FAILED` line per test, followed by the test's activity log.
-* A `.xcresult` bundle with the full Xcode test results. Only `XCUITEST` sessions include this file.
+* A `.xcresult` bundle with the Xcode test results. This file is included only when the tests run with the `XCUITEST` framework.
 
 == Open the results in Xcode
 
