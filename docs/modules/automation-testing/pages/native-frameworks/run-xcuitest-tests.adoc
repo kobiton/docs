@@ -184,9 +184,11 @@ See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_set_the
 | deviceConnect runs the tests with its built-in XCUITest runner instead of `xcodebuild`. Not supported on simulators or on iOS 17.0 through 17.3.
 |===
 
-Sessions from both frameworks are reported as `XCUITEST`. The examples in this guide use `XCUITEST`. For details on the built-in runner, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
+Sessions from both frameworks are reported as `XCUITEST`. For details on the built-in runner, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
-// REVIEWER NOTE (KOB-49183): XCUITEST passed on a private device. Runs on public devices ended with DC-500 because xcodebuild could not find the device. The sample passed with KOBITON-XCUITEST on public devices, but only XCUITEST produced an .xcresult. Confirm the framework to use in the examples.
+Use `KOBITON-XCUITEST` on public devices. Use `XCUITEST` on private devices, or when you need the `.xcresult` bundle to open the results in Xcode. Sessions that use `KOBITON-XCUITEST` don't include a `.xcresult` bundle.
+
+The examples in this guide run on a private device with `XCUITEST`. To run on a public device, replace `xcuitest` with `kobiton-xcuitest` in the CLI command, or `XCUITEST` with `KOBITON-XCUITEST` in the API v2 request.
 
 == Run the tests
 
@@ -201,14 +203,14 @@ If a test ID doesn't match a test in the test runner, the session still ends as 
 kobiton test run \
   --app kobiton-store:v<app-version-id> \
   --runner kobiton-store:v<runner-version-id> \
-  -d "iPhone 14 Pro" -v "18.5" \
+  -u <udid> \
   -t KobitonSampleUITests/testTapButtonShowsMessage \
   --follow \
   xcuitest
 ----
 
-* Replace `<app-version-id>` and `<runner-version-id>` with the version IDs from the upload.
-* Select the device with `-d <device-name>` or `-u <udid>`. `-d` and `-v` support `*` wildcards.
+* Replace `<app-version-id>` and `<runner-version-id>` with the version IDs from the upload, and `<udid>` with the UDID of the device.
+* To select a device by name instead, use `-d <device-name>`, and optionally `-v <platform-version>`. `-d` and `-v` support `*` wildcards.
 * Repeat `-t` for each test to run, or use `--plan <url>` to run an `.xctestplan` file.
 * `--follow` shows the session status until the session ends, then prints the test results.
 * `-o` sets the session timeout in seconds. The default is `1800`.
@@ -226,9 +228,7 @@ curl -u <username>:<api-key> \
   -H 'Content-Type: application/json' \
   -d '{
     "session_name": "KobitonSample UI tests",
-    "device_name": "iPhone 14 Pro",
-    "platform_version": "18.5",
-    "device_group": "KOBITON",
+    "udid": "<udid>",
     "app": "kobiton-store:v<app-version-id>",
     "test_runner": "kobiton-store:v<runner-version-id>",
     "test_framework": "XCUITEST",
@@ -245,7 +245,7 @@ The response contains the session ID:
 ----
 
 * `app`, `test_runner`, `test_framework`, and either `udid` or `device_name` are required.
-* `device_group` is `KOBITON` for public devices or `ORGANIZATION` for private devices.
+* To select a device by name instead of `udid`, set `device_name`, and optionally `platform_version` and `device_group`. `device_name` and `platform_version` support `*` wildcards. `device_group` is `KOBITON` for public devices or `ORGANIZATION` for private devices.
 * `session_timeout` is in minutes.
 * To run an `.xctestplan` file, set `test_plan` instead of `tests`. If both are set, only the tests in `test_plan` run.
 * If no matching device is available, the request returns HTTP `400` with `No devices available that satisfy your filter criteria`.
