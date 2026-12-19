@@ -2,7 +2,7 @@
 = Run XCUITest tests
 :navtitle: Run XCUITest tests
 
-Run XCUITest UI tests on real iOS devices. Build the app under test and its test runner in Xcode, upload both to the app repository, then start the test session with Kobiton CLI or API v2.
+Run XCUITest UI tests on real iOS devices. Build the app under test and its test runner in Xcode, upload both to the app repository, start the test session with Kobiton CLI or API v2, then open the results in Xcode.
 
 == Requirements
 
@@ -145,7 +145,7 @@ Upload each `.ipa` file as an app. See xref:apps:upload-an-app/using-the-kobiton
 
 Sessions from both frameworks are reported as `XCUITEST`. The examples in this guide use `XCUITEST`. For details on the built-in runner, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
-// REVIEWER NOTE (KOB-49183): No XCUITEST run has passed in testing yet (all ended with DC-500). The sample passed with KOBITON-XCUITEST. Confirm the framework to use in the examples.
+// REVIEWER NOTE (KOB-49183): XCUITEST passed on a private device. Runs on public devices ended with DC-500 because xcodebuild could not find the device. The sample passed with KOBITON-XCUITEST on public devices, but only XCUITEST produced an .xcresult. Confirm the framework to use in the examples.
 
 == Run the tests
 
@@ -231,9 +231,43 @@ curl -u <username>:<api-key> https://api.kobiton.com/v2/sessions/<session-id>
 | `test_report_url` | Download URL for the test report ZIP file.
 |===
 
+== Download the test report
+
+Download the test report ZIP file from the `test_report_url` value:
+
+[source,shell]
+----
+curl -L -o test-report.zip "<test-report-url>"
+----
+
+To download the test report in Kobiton Portal instead, open the session's *Session Overview* page and select *Test Report*.
+
 The test report ZIP file contains:
 
 * `junit-report.xml`: results in JUnit XML format.
 * `report.txt`: a summary with one `PASSED` or `FAILED` line per test, followed by the test's activity log.
+* A `.xcresult` bundle with the full Xcode test results. Only `XCUITEST` sessions include this file.
 
-To download the test report in Kobiton Portal, open the session's *Session Overview* page and select *Test Report*.
+== Open the results in Xcode
+
+. Extract the test report:
++
+[source,shell]
+----
+unzip test-report.zip -d test-report
+----
+
+. Open the `.xcresult` bundle in Xcode:
++
+[source,shell]
+----
+open test-report/*.xcresult
+----
++
+You can also double-click the `.xcresult` bundle in Finder.
+
+Xcode shows the test results, the device and iOS version the tests ran on, and the test log.
+
+image::automation-testing:xcuitest-xcresult-in-xcode.png[width="1000",alt="Test results from an .xcresult bundle in Xcode"]
+
+// REVIEWER NOTE (KOB-49183): The .xcresult was opened in Xcode 27.0 and read with xcresulttool in Xcode 16.2. Confirm whether to state a minimum Xcode version.
