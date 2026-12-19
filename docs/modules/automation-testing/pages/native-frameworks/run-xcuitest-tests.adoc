@@ -186,7 +186,7 @@ See xref:device-lab-management:ios-devices/kobiton-ios-app-signing.adoc#_set_the
 
 Sessions from both frameworks are reported as `XCUITEST`. For details on the built-in runner, see xref:kobiton-cli:cli-commands.adoc#test-run-kobiton-xcuitest[XCUITest on the deviceConnect built-in runner].
 
-Use `KOBITON-XCUITEST` on public devices. Use `XCUITEST` on private devices, or when you need the `.xcresult` bundle to open the results in Xcode. Sessions that use `KOBITON-XCUITEST` don't include a `.xcresult` bundle.
+Use `KOBITON-XCUITEST` on public devices and `XCUITEST` on private devices. Only sessions that use `XCUITEST` include the `.xcresult` bundle that you open in Xcode.
 
 The examples in this guide run on a private device with `XCUITEST`. To run on a public device, replace `xcuitest` with `kobiton-xcuitest` in the CLI command, or `XCUITEST` with `KOBITON-XCUITEST` in the API v2 request.
 
@@ -209,7 +209,7 @@ kobiton test run \
   xcuitest
 ----
 
-* Replace `<app-version-id>` and `<runner-version-id>` with the version IDs from the upload, and `<udid>` with the UDID of the device.
+* Replace `<app-version-id>` and `<runner-version-id>` with the version IDs from the upload, and `<udid>` with the UDID of the device. To list devices and their UDIDs, run `kobiton device list --platform ios`.
 * To select a device by name instead, use `-d <device-name>`, and optionally `-v <platform-version>`. `-d` and `-v` support `*` wildcards.
 * Repeat `-t` for each test to run, or use `--plan <url>` to run an `.xctestplan` file.
 * `--follow` shows the session status until the session ends, then prints the test results.
