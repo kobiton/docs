@@ -1,0 +1,10 @@
+// Source: KOB-57098
+
+=== virtualUSB host machine settings
+
+- Fixed an issue on Standalone deployments where restarting deviceConnect turned virtualUSB back on for a host machine after an Org Admin had turned it off. A host machine now keeps its saved virtualUSB setting when deviceConnect restarts or reconnects.
+- A newly connected host machine still has virtualUSB turned on when the Standalone license includes virtualUSB. If the license is missing, expired, or does not include virtualUSB, no setting is saved for a new host machine, and virtualUSB is turned on once a valid license is in place.
+
+*Upgrade note:* If the Standalone license was missing or had expired before this upgrade, some host machines can stay with virtualUSB turned off. An Org Admin can turn virtualUSB back on for each of those host machines from *Device Management*. For details, see xref:device-lab-management:deviceConnect/enable-virtualusb-for-host-machines.adoc[].
+
+// REVIEWER NOTE (KOB-57098): Jira has no fix version for this ticket. Confirm which Standalone release includes this fix before adding this partial to a release page.
