@@ -1,0 +1,7 @@
+// Source: KOB-57082
+
+== iOS devices in passcode mode become available only after their passcode is set
+
+In organizations that use passcode (PIN) mode, iOS devices become available for sessions only after their passcode is set again when deviceConnect services restart, for example after *Restart services* on the *Device Management* page.
+
+Previously, when the organization did not run clean-up after sessions, a device could show as available for about 40 seconds before its passcode was set. A session started during that time could get the device without a passcode, and the device could enter an error state.
