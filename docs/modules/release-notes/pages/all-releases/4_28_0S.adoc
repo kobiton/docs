@@ -1,14 +1,15 @@
 = Standalone 4.28.0S
 
 // KOB-57432. Sources: the Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13,
-// 2026-11-20, 2026-12-04, and 2026-12-11; KOB-56745 (command ID migration); KOB-56004 (Ubuntu
+// 2026-11-20, 2026-12-04, 2026-12-11, and 2026-12-18; KOB-56745 (command ID migration); KOB-56004 (Ubuntu
 // security updates).
 // Scope: items released after 4.27.2S (2026-10-21; Portal 2610.19, deviceConnect 2610.21,
 // Gigacap 2610.19). Cut off at the component versions provided on 2026-12-18: Portal 2612.18, deviceConnect
 // 2612.18, Gigacap 2612.15, deviceShare 2612.16, Network Payload Capture 2612.17, virtualUSB 2612.17,
-// and Kobiton CLI 2612.13. Items after the 2026-12-11 Cloud release notes come from Gazette PR #1173
-// (draft Cloud release notes 2026-12-18, main section only). Excluded as Cloud only: the Accessibility
-// row in Test Result Analysis (KOB-57096).
+// and Kobiton CLI 2612.13. Items after the 2026-12-11 Cloud release notes come from the Cloud release
+// notes 2026-12-18 (Gazette PR #1173, merged). Excluded as Cloud only: the Accessibility row in Test
+// Result Analysis (KOB-57096). Not included: the January 8, 2027 view tree capture change, which the
+// 2026-12-18 Cloud release notes announce as a Cloud service change.
 //
 // Excluded as already in 4.27.2S: Linux device hosts (KOB-55044), CLI session data capture
 // (KOB-52718), `null` for missing element attributes (KOB-55522), iPad Inspector XML hierarchy
@@ -71,11 +72,27 @@ For setup instructions and supported component versions, see xref:automation-tes
 
 // Source: KOB-55958 (Cloud release notes 2026-11-20).
 
+== Basic Appium 4 support
+
+Standalone deployments support basic Appium 4 sessions alongside basic Appium 2 and basic Appium 3, with no change to the default automation runtime.
+
+Image-based element finding is supported in basic Appium 4 sessions. Flutter and Flutter Integration drivers are not supported in basic Appium 4.
+
+For setup instructions and supported component versions, see xref:automation-testing:basic-appium-server/launch-a-basic-appium-4-session.adoc[Launch a basic Appium 4 session].
+
+// Source: KOB-57066 (Cloud release notes 2026-12-18).
+
 == Device support
 
 === iPhone Duo
 
 Manual sessions support iPhone Duo devices. Users can work with the cover screen and the inner screen, fold or unfold the device, and inspect elements on either screen. *Rotate Screen* is not available on iPhone Duo devices.
+
+iPhone Duo devices are also supported for Appium automation:
+
+* In organizations that use passcode mode, iPhone Duo devices unlock automatically at the start of manual and Appium automation sessions, whether folded or unfolded. See xref:manual-testing:foldable-devices.adoc#_iphone_duo_passcode[iPhone Duo passcode].
+* Element bounds in *Inspector* and the Appium page source match the positions of app elements on screen, whether the device is folded or unfolded.
+* Appium scripts can locate visible elements after folding or unfolding the device without an additional wait or retry.
 
 For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
 
@@ -83,7 +100,7 @@ For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Du
 
 Android 18 Beta 1 devices are supported for manual and automated testing. Passcode management and device cleanup are not supported on Android 18 Beta 1. Espresso tests require Espresso 3.7.0 or later.
 
-// Source: KOB-55812, KOB-57070 (Cloud release notes 2026-11-20, 2026-12-11).
+// Source: KOB-55812, KOB-56834, KOB-56639, KOB-56640, KOB-57070 (Cloud release notes 2026-11-20, 2026-12-11, 2026-12-18).
 
 == Network Payload Capture enhancements
 
@@ -144,8 +161,9 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * On Android and iOS, `waitForIdleTimeout` controls how long taps and swipes wait for the device to become idle when `kobiton:waitForIdle` is `true`. The default timeout is 10 seconds. See xref:automation-testing:capabilities/available-capabilities.adoc#_waitForIdleTimeout[waitForIdleTimeout].
 * On iOS, the `customSnapshotTimeout` and `snapshotMaxDepth` settings are supported. See xref:automation-testing:capabilities/available-capabilities.adoc#_customSnapshotTimeout[`customSnapshotTimeout`] and xref:automation-testing:capabilities/available-capabilities.adoc#_snapshotMaxDepth[`snapshotMaxDepth`].
 * Finding an element by image (`AppiumBy.image()` or the `-image` locator strategy) works in basic Appium sessions.
+* The `setDevicePosture` and `clearDevicePosture` commands fold and unfold Android foldable devices. In mixed sessions, the manual session controls don't reflect posture changes made by the script. See xref:automation-testing:scripting/fold-and-unfold-foldable-devices-in-appium-script.adoc[Fold and unfold foldable devices in an Appium script].
 
-// Source: KOB-55752, KOB-55417, KOB-52723, KOB-56711, KOB-54263 (Cloud release notes 2026-11-20, 2026-12-04, 2026-12-11).
+// Source: KOB-55752, KOB-55417, KOB-52723, KOB-56711, KOB-54263, KOB-56838 (Cloud release notes 2026-11-20, 2026-12-04, 2026-12-11, 2026-12-18).
 
 === Element inspection and web contexts
 
@@ -250,8 +268,11 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 * On iOS 15 and iOS 16, `app run`, `app kill`, and `device ps` keep working during long-running sessions without a device reboot.
 * virtualUSB installers for macOS and Windows add `vusb` to your `PATH`, and Kobiton CLI install scripts add `kobiton` to your `PATH`. See xref:debugging:add-virtualusb-to-your-path.adoc[Run virtualUSB commands from any directory] and xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton CLI].
 * Kobiton CLI and `vusb` show a notice when a newer build is published. Set `KOBITON_UPDATE_CHECK=0` to turn off the check.
+* Kobiton CLI and virtualUSB can use the same saved credentials profile, so credentials don't need to be entered separately for each tool. See xref:kobiton-cli:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile] and xref:debugging:virtualusb-cli-commands.adoc#_login[virtualUSB `login`].
+* Several Kobiton CLI commands can run at the same time in the same Android or iOS device session. Each command receives its own results, even when a previous command was interrupted or timed out.
+* `vusb` can report the connection status of a single device for scripts, with JSON output. See xref:debugging:virtualusb-cli-commands.adoc#_check_one_device_from_a_script[Check one device from a script].
 
-// Source: KOB-55629, KOB-55509, KOB-55541, KOB-55761, KOB-56603, KOB-55532, KOB-56621, KOB-56620 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11).
+// Source: KOB-55629, KOB-55509, KOB-55541, KOB-55761, KOB-56603, KOB-55532, KOB-56621, KOB-56620, KOB-56934, KOB-56458, KOB-56622 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11, 2026-12-18).
 
 == Kobiton MCP server
 
@@ -278,21 +299,23 @@ This capability requires Claude Code v2.1.331 or later.
 
 For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc#create-test-run-over-mcp[`create-test-run` served by the MCP server in Claude Code].
 
+=== Upload apps through the Kobiton MCP server
+
+Claude Code users can upload Android and iOS app builds to the App Repository using the `upload-app` skill, without installing a separate plugin.
+
+For details, see xref:ai:mcp/ai-plugin-mcp-ref.adoc[Kobiton AI plugin and tools reference].
+
 === Simplified Kobiton MCP server installation
 
 Installing the Kobiton MCP server for Claude Code no longer requires additional npm packages, reducing installation dependencies and size.
 
 For installation steps, see xref:ai:mcp/claude-code.adoc[Kobiton for Claude Code].
 
-=== Improved Kobiton CLI and virtualUSB integration
+=== Kobiton CLI and virtualUSB integration
 
-The Kobiton MCP server uses the installed Kobiton CLI and virtualUSB client, eliminating the need for separate installations managed by the MCP server.
+The Kobiton MCP server uses the installed Kobiton CLI and virtualUSB client without requiring specific versions. Each tool provides its own update notices when newer builds are available.
 
 For setup instructions, see xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface] and xref:debugging:set-up-virtualusb.adoc[Set up virtualUSB].
-
-=== Improved Kobiton CLI and virtualUSB compatibility
-
-The Kobiton MCP server works with installed Kobiton CLI and virtualUSB builds without requiring specific versions. The CLI and virtualUSB client provide their own update notices when newer builds are available.
 
 === Improved permission controls in Kobiton for Claude Code
 
@@ -302,8 +325,8 @@ In Claude Code's manual permission mode, Kobiton commands and skills require app
 
 The Kobiton MCP server includes a link to the https://kobiton.com/privacy-policy/[Kobiton privacy policy] and provides installation references for the Kobiton CLI and virtualUSB client.
 
-// Source: Gazette PR #1173 (draft Cloud release notes 2026-12-18): KOB-57085, KOB-57059, KOB-56626,
-// KOB-56743, KOB-57058, KOB-57060, all Released.
+// Source: KOB-54703, KOB-57085, KOB-57499, KOB-57059, KOB-56626, KOB-56743, KOB-57058, KOB-57060
+// (Cloud release notes 2026-12-18).
 
 == Improved real-time updates in Kobiton Portal
 
@@ -313,7 +336,7 @@ Kobiton Portal displays real-time updates after signing in with a username or em
 * The *Devices* page reflects device status changes.
 * Test runs remain accessible while processing, even when real-time updates are unavailable.
 
-// Source: KOB-57382 (Gazette PR #1173)
+// Source: KOB-57382 (Cloud release notes 2026-12-18)
 
 == Improved device availability after sessions end
 
@@ -321,23 +344,41 @@ Devices are released for new sessions when a previous session ends unexpectedly 
 
 Previously, affected devices could appear *Online* in Kobiton Portal but return a "device is currently in use by another user" error when launching a new session.
 
-// Source: KOB-54019 (Gazette PR #1173)
+// Source: KOB-54019 (Cloud release notes 2026-12-18)
 
 == Improved Android app parsing
 
 Android apps with large manifest files are processed without interrupting other app uploads. If an app cannot be parsed, its upload is marked as failed while other uploads continue processing.
 
-// Source: KOB-57380 (Gazette PR #1173)
+// Source: KOB-57380 (Cloud release notes 2026-12-18)
 
-== Improved fold control availability on Android devices
+== Improved fold control availability on foldable devices
 
-The fold control appears in the manual session toolbar when launching a book-style Android foldable device, including devices already running an automation session.
+The fold control appears in the manual session toolbar when launching an iPhone Duo or a book-style Android foldable device, including devices already running an automation session.
 
 Previously, the fold control could be missing for the entire session.
 
 For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device[Fold or unfold device].
 
-// Source: KOB-57218 (Gazette PR #1173)
+// Source: KOB-57218 (Cloud release notes 2026-12-18)
+
+== Sessions start from the home screen or an open app
+
+When an iOS or Android device has no assigned cleanup policy, manual and automation sessions open on the home screen or in the app left open by the previous session on that device.
+
+If *Device Health Screen* is turned on, the session opens on the home screen. If the device can't return to the home screen, the session still starts. On iPads running iPadOS 26 or later, resized app windows are restored to full size when the device returns to the home screen during session startup.
+
+For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_screen_a_session_opens_on[Screen a session opens on].
+
+// Source: KOB-57375 (Cloud release notes 2026-12-18)
+
+== Improved iOS device locking and hardware button controls
+
+On devices running iOS 17 or later, device locking works consistently during Appium automation sessions. The improvement also applies to passcode unlock, `mobile: pressButton` commands, and the *Power* and *Volume* controls in manual sessions.
+
+In iOS manual sessions, each click on *Volume Up* or *Volume Down* registers as a single button press on the device.
+
+// Source: KOB-57510, KOB-57000 (Cloud release notes 2026-12-18)
 
 == Apps and iOS signing
 
@@ -391,5 +432,4 @@ For details, see xref:manual-testing:device-controls.adoc#_fold_or_unfold_device
 * Kobiton MCP server 1.19.0
 
 // Source: component versions provided for KOB-57432 on 2026-12-18 (Portal 2612.180430.0+c6145b6).
-// Kobiton MCP server from Gazette PR #1173 (draft Cloud release notes 2026-12-18). Items held in the
-// Gazette PR's temporary review section (Wait For Deployment on 2026-12-17) are not included.
+// Kobiton MCP server from the Cloud release notes 2026-12-18.
