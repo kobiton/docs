@@ -201,15 +201,6 @@ KOBITON_PORTAL = "<portal-url>"
 
 Replace `<username>` and `<api-key>` with your Kobiton username and API key, and `<portal-url>` with the API URL of the Kobiton Portal, for example `\https://api.kobiton.com`.
 
-// REVIEWER NOTE (KOB-56934): The ticket defines the file format but names `/automate:setup` as the only writer of the file. Confirm whether customers may create or edit this file by hand before publishing the example as an instruction.
-
-[IMPORTANT]
-====
-A credentials file saved by an earlier version of `/automate:setup` stores values without quotes and is not a valid TOML file. The CLI refuses it with a one-line error such as `<path> is not a valid TOML file: see line 2.` Until the plugin saves the file as TOML, set the `KOBITON_USER`, `KOBITON_API_KEY`, and `KOBITON_PORTAL` environment variables to run the CLI by hand. Skills run through the xref:ai:mcp/ai-plugin-mcp-ref.adoc#setup-credentials[Kobiton AI plugin,window=read-later] are not affected.
-====
-
-// REVIEWER NOTE (KOB-56934): The ticket says `/automate:setup` saves the file as TOML "from a later plugin release" but does not name the release. Add the plugin version when it is known.
-
 === Credential order
 
 The CLI uses the first credentials it finds, in this order:
