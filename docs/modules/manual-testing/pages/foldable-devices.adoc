@@ -8,6 +8,7 @@ The fold control is also available for iPhone Duo devices. For iPhone Duo behavi
 == Supported sessions
 
 * Fold and unfold controls are available in manual sessions only.
+* To fold and unfold iPhone Duo and Android foldable devices from a Xium automation script, see xref:automation-testing:scripting/fold-and-unfold-foldable-devices-in-appium-script.adoc[].
 * Session Explorer records fold and unfold steps for manual sessions only. When you convert a session to a test case, fold and unfold steps appear as unsupported steps.
 
 == Fold state between sessions
@@ -65,7 +66,13 @@ When the device is folded while the home screen is displayed, Control Center can
 
 === Inspector
 
-*Inspector* highlights and element taps in apps line up with the screen in use. On the home screen, *Inspector* can highlight some app icons in the wrong position.
+// Source: KOB-56639
+
+In apps, element frames and *Inspector* highlights match the elements on the screen in use, whether the device is folded or unfolded. Element frames are the same in the Appium page source.
+
+On the home screen, some visible app icons have no element frame (`x`, `y`, `width`, and `height` are `0`). *Inspector* can't highlight these icons, and an Appium click on one of these icons doesn't open the app. Which icons are affected changes when the device is folded or unfolded.
+
+// REVIEWER NOTE (KOB-56999): Update the home screen paragraph when KOB-56999 ships.
 
 [#_iphone_duo_passcode]
 === Passcode
@@ -81,8 +88,6 @@ A locked iPhone Duo unlocks with its passcode, without manual entry, in these ca
 * You select *Power* during a manual session.
 
 Selecting *Fold device* or *Unfold device*, or tapping the session stream, while the device is at the lock screen does not unlock it. This matches other iPhone devices with a passcode. To unlock the device, select *Power*.
-
-// REVIEWER NOTE (KOB-55812): QA reported issues still open at release that are moving to a follow-up ticket: Appium can miss a visible element right after a fold or unfold; on a physical iPhone Duo, the app in front can return to the home screen after several fold and unfold changes. Decide whether to list them as limitations here.
 
 == Hosting foldable devices
 
