@@ -1,0 +1,9 @@
+// Source: KOB-57579
+
+== Corrected Java and C# snippets for native frameworks in Automation Settings
+
+In *Automation Settings*, the Java and C# snippets for the UIAutomator/Espresso and XCUITest frameworks no longer begin with the device retention comment and the `kobiton:retainDurationInSeconds` capability line. The Java snippet now starts at `String username` and the C# snippet starts at `var username`.
+
+Previously, these snippets referenced a `capabilities` variable that the snippet never declared, so the copied code did not compile without editing.
+
+Appium snippets are unchanged and continue to include the `kobiton:retainDurationInSeconds` line in all languages.
