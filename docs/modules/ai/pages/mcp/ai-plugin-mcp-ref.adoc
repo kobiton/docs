@@ -404,7 +404,15 @@ All MCP tools and the `run-automation-suite` skill work on every platform your h
 The `run-interactive-session` skill uses the Kobiton CLI installed on your computer, and the `debug-device-over-vusb` skill uses the installed virtualUSB client. The plugin does not download either one. If one is missing, the skill reports it and links to its install page. To install them, see xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface] and xref:debugging:set-up-virtualusb.adoc[Set up virtualUSB].
 ====
 
-// Source: KOB-57085
+=== Skills delivered by the Kobiton MCP server
+
+In Claude Code, the Kobiton MCP server delivers the `upload-app` skill in addition to the copy bundled in the `automate` plugin. Other AI tools use the copy in the plugin.
+
+The `upload-app` skill uploads a local app build (`.apk`, `.aab`, `.ipa`, `.app`, or `.zip`) to the Kobiton app repository and returns its App ID and Version ID.
+
+The MCP server also delivers the skill's reference files. Claude Code opens them when it needs them.
+
+
 [#create-test-run-over-mcp]
 === `create-test-run` served by the MCP server in Claude Code
 
@@ -416,11 +424,6 @@ Other hosts, including Codex CLI, Gemini CLI, Copilot CLI, and Cursor, continue 
 
 When the plugin is also installed, Claude Code lists `create-test-run` twice: once from the plugin and once from the MCP server. Both entries run the same skill.
 
-// REVIEWER NOTE (KOB-57085): Confirm whether the MCP-served skill is available on Cloud with custom domain and Standalone environments, or only on `\https://api.kobiton.com/mcp`. The ticket names only the default Cloud URL.
-
-// Source: KOB-55269. Robot Ranch (Ledger) draft for docs-team review.
-// REVIEWER NOTE: Applies to automate plugin 1.15.0. The page header still states 1.13.0.
-[#filtered-ui-tree]
 === Filtered UI tree in WebDriver skills
 
 The `drive-automation-session` and `run-interactive-session` skills give your AI assistant a filtered view of the screen's UI tree on each step instead of the full page source. This reduces how much of the page source your AI assistant reads on each step.
