@@ -440,6 +440,30 @@ Filtering applies to native Android and iOS screens as well as webviews.
 
 The full page source and the screenshot remain available. Your AI assistant reads them when the filtered view isn't enough to complete a step.
 
+// Source: KOB-55482
+// REVIEWER NOTE (KOB-55482): Applies to automate plugin 1.20.0. The page header still states 1.13.0.
+[#interactive-session-data]
+=== Session data in interactive sessions
+
+The `run-interactive-session` skill creates each Kobiton CLI session with session data capture turned on. After the session ends, review what your AI assistant did on the device in Session Explorer.
+
+The skill captures every data type the CLI supports:
+
+* Screenshots
+* View trees
+* Foreground app changes
+* Video
+* Device logs
+* System metrics
+* User actions
+* Wait-for-idle events
+
+The skill always captures all of these data types. You can't select a subset for a session, and the skill has no setting to turn capture off. Capture adds uploads for the length of each session.
+
+If the session can't start with capture, the skill shows the error from the CLI and doesn't start a session without capture.
+
+For what each data type records and where it appears in Session Explorer, see xref:kobiton-cli:cli-commands.adoc#session-create-capture[Capture session data].
+
 == Commands
 
 [cols="1,3",options="header"]
