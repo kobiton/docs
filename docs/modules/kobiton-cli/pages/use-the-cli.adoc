@@ -128,7 +128,11 @@ If you encounter an error while running the CLI commands, try the following step
 
 // REVIEWER NOTE (KOB-56934): CLI builds that read the saved credentials profile replace this message with a one-line error that names what to set. Confirm the exact message text and update this row.
 |`environment variable not found`
-|Export the environment variables for authentication, or save a credentials profile with `/automate:setup`. See xref:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile].
+|Export the environment variables for authentication, or save a credentials profile. See xref:set-up-cli.adoc#_use_a_saved_credentials_profile[Use a saved credentials profile].
+
+// Source: KOB-56934
+|`<path> is not a valid TOML file: see line <line>.`
+|The credentials file is not in TOML format. If the xref:ai:mcp/ai-plugin-mcp-ref.adoc#setup-credentials[Kobiton AI plugin,window=read-later] saved the file, run `/automate:setup` again to convert it. See xref:set-up-cli.adoc#_credentials_file_format[Credentials file format].
 
 |`The credential you entered was not authorized. Please double-check and try again.`
 |Double-check the Kobiton account's username and API Key.
