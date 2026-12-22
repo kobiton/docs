@@ -1,0 +1,14 @@
+// Source: KOB-57611
+
+== Corrected code snippets in Automation Settings
+
+The code snippets in *Automation Settings* for Android, iOS, and HarmonyOS devices use the correct device tag capabilities and run without syntax errors.
+
+* Device tag lines use the key names that the Kobiton API reads, for every language, framework, and API version.
+* In UIAutomator, XCUITest, and Hypium snippets for API v2, the device tag lines appear as a commented sample. To select a device by tag, uncomment the lines and enter a tag.
+* NodeJS and PHP snippets are indented consistently.
+* Ruby snippets for UIAutomator, XCUITest, and Hypium no longer contain a syntax error when a user team is selected.
+
+Scripts copied before this change are not updated. In a copied UIAutomator, XCUITest, or Hypium script for API v2, device tags take effect only when the keys are `device_tags` and `device_tag_type`.
+
+For details, see xref:automation-testing:capabilities/auto-generate-capabilities.adoc[Auto-generate capabilities].
