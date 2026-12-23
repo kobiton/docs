@@ -50,6 +50,35 @@ When you're finished, select the *Copy to clipboard* icon so you can update your
 
 image:automation-testing:copy-desired-capabilities-closeup.png[width=750, alt="Copy to clipboard icon"]
 
+// Source: KOB-55152
+[#_harmonyos_devices]
+== HarmonyOS devices
+
+For a HarmonyOS device, *Automation Settings* shows only the frameworks and options supported on HarmonyOS.
+
+=== Appium on HarmonyOS
+
+* The UIAutomator and XCUITest frameworks are unavailable.
+* The *Web* app type is not shown. The form opens with *Hybrid/Native from Url* selected.
+* *Orientation* and *Network Capture Profile* are not shown.
+* The generated code sets `kobiton:runtime` to `xium`.
+
+If a previous selection is not available on HarmonyOS, the HarmonyOS default is used instead.
+
+=== Hypium
+
+Select the *Hypium* framework to run a HarmonyOS native test. Hypium is available for HarmonyOS devices only.
+
+. Under *App*, enter the URL of a `.hap` app or upload a `.hap` app.
+. Under *Test Runner*, enter the URL of a `.hap` test runner or upload a `.hap` test runner.
+. Set *Session timeout*.
+. Select the *Copy to clipboard* icon and add the code to your test script.
+
+Apps from *App Repo* cannot be selected for Hypium.
+
+// REVIEWER NOTE (KOB-55152): Confirm the expected value format for `tests` in the Hypium code (test class name, or class and method name) before publishing.
+// REVIEWER NOTE (KOB-55152): Confirm the exact field labels shown in the Hypium form (App, Test Runner, Session timeout) and whether both URL entry and upload are offered for the app.
+
 == Add capabilities
 
 First, open your test suite and locate your config file. The exact name and location may vary, but you'll find it in a similar location:
