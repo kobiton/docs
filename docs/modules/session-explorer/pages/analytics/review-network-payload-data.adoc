@@ -16,20 +16,21 @@ Next, review xref:_review_payload_data[payload data] or xref:_review_response_ti
 [#_review_payload_data]
 == Review payload data
 
-In Session Explorer, select *Device Network Payloads*.
+// Source: KOB-57631
+In Session Explorer, open the *Test Result Analysis* list, then select *Device Network Payloads*.
 
 image:observe-request.png[width=1000,alt="Select Device Network Payloads"]
 
 [NOTE]
-Only xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual] and xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation] sessions that were run with a custom configuration on a xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[NPC-enabled devices] can have network payload data.
+Network payload data is available only for xref:manual-testing:local-devices/capture-network-payload-data.adoc[manual] and xref:automation-testing:local-devices/capture-network-payload-data.adoc[automation] sessions that use a saved profile, *All requests*, or *Custom* on xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[NPC-enabled devices]. *All requests* and *Custom* are available in manual sessions only.
 
 In the session timeline, select a *purple marker* to see the list of payloads sent and received during that time.
 
 image:capture-payload-indicator.png[width=500,alt="Capture payload indicator"]
 
-The package name and size are listed in the *Response* row.
+The content type and size are listed in the *Response* row.
 
-image:see-package-name-size-npc-context.png[width=1000,alt="See the package name and size listed in the Response row"]
+image:see-package-name-size-npc-context.png[width=1000,alt="The Response row with the content type and size"]
 
 To see more details, select the *Request* or *Response* dropdown.
 
@@ -38,7 +39,7 @@ image:expand-dropdown-to-see-details.png[width=1000,alt="Select Request or Respo
 [#_review_response_times]
 == Review response times
 
-In Session Explorer, select *Response Time Analysis*.
+In Session Explorer, open the *Test Result Analysis* list, then select *Response Time Analysis*.
 
 image:select-analyze-response-time-context.png[width=1000,alt="Select Response Time Analysis"]
 

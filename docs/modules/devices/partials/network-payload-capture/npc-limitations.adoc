@@ -18,4 +18,9 @@
 
 * If iOS devices on a Mac mini are supervised by multiple supervision identities (organizations), only the supervision identity imported into the Mac mini host works with NPC.
 
-* *All requests*, wildcard (`*`) filters, and path filters require deviceConnect 2612.11 or later on the host. On earlier versions, sessions that use these options capture no traffic and display no message. The downloaded HAR file contains no captured requests. Filters that list exact domains, such as `kobiton.com`, capture traffic on any host.
+// Source: KOB-57631
+* On deviceConnect 2612.11 or later, network payload capture requires the Network Payload Capture service, installed and running on the Mac mini host or a separate host. Without the service, sessions capture no traffic, including sessions that use exact-domain filters.
+
+* *All requests*, wildcard (`*`) filters, and path filters require deviceConnect 2612.11 or later on the host. On earlier versions, only filters that list exact domains, such as `kobiton.com`, capture traffic. Sessions that use the other options capture no traffic and display no message, and the downloaded HAR file contains no captured requests.
+
+* By default, request and response bodies larger than 1 MB are listed with their size but without their content. A system administrator can change this limit.
