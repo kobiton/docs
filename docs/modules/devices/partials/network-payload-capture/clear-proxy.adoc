@@ -1,11 +1,14 @@
-At the start of a network payload capture (NPC)–enabled session, the system sets a custom HTTP proxy on the device. The proxy is not cleared at session end if:
+// Source: KOB-57631
+At the start of a session with network payload capture (NPC), a custom HTTP proxy is set on the device. On deviceConnect 2612.11 or later, the proxy is cleared when the session ends, even if Cleanup is turned off.
+
+On earlier versions, the proxy is not cleared at session end if:
 
 * The default organization or team Cleanup Policy is _No Cleanup_.
 * Cleanup is turned off on the Mac mini host.
 
 A device with an incorrectly configured NPC proxy or a proxy that is turned off loses internet connectivity. NPC proxy configurations also block updates from Apple and Google servers and prevent provisioning profile verification from Apple servers because of certificate pinning.
 
-Two methods clear custom proxy settings and restore connectivity.
+If a device still uses the proxy after a session ends, use one of the following methods to clear it and restore connectivity.
 
 == Use a Cleanup Policy
 
@@ -14,7 +17,7 @@ Set a custom Cleanup Policy or the Thorough Cleanup Policy as the default for th
 [IMPORTANT]
 The custom proxy is cleared at the end of an NPC-enabled session only. A normal session does not clear the proxy.
 
-If the proxy is not cleared, the Mac mini host has Cleanup turned off. Contact the system administrator to turn Cleanup on.
+If the proxy is not cleared, clear it manually, or contact the system administrator to confirm that Cleanup is turned on for the Mac mini host.
 
 == Clear proxy settings manually
 
