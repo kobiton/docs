@@ -9,7 +9,9 @@
 // and Kobiton CLI 2612.13. Items after the 2026-12-11 Cloud release notes come from the Cloud release
 // notes 2026-12-18 (Gazette PR #1173, merged). Excluded as Cloud only: the Accessibility row in Test
 // Result Analysis (KOB-57096). Not included: the January 8, 2027 view tree capture change, which the
-// 2026-12-18 Cloud release notes announce as a Cloud service change.
+// 2026-12-18 Cloud release notes announce as a Cloud service change. Removed in review (PR #1166):
+// real-time updates in Kobiton Portal (KOB-57382), Android app parsing (KOB-57380), and the Android
+// live view with Lightning mode off (KOB-56015).
 //
 // Excluded as already in 4.27.2S: Linux device hosts (KOB-55044), CLI session data capture
 // (KOB-52718), `null` for missing element attributes (KOB-55522), iPad Inspector XML hierarchy
@@ -22,43 +24,31 @@
 
 _December 18, 2026_
 
-== Larger command IDs
+[NOTE]
+====
+Upgrading to 4.28.0S? Administrators need to allow local network access on each Mac mini host before its devices come online. Rolling back to 4.27.2S also requires a database step first. See <<_upgrade_notes_for_standalone_administrators,Upgrade notes for Standalone administrators>>.
+====
 
-The 4.28.0S upgrade converts the command ID columns in the database from `integer` to `bigint`, so command IDs have room to grow as sessions accumulate.
+== Android 18 Beta 1 support
 
-A rollback with `kobictl install` doesn't convert the columns back. To return to 4.27.2S, convert the columns back to `integer` first, using the procedure in the Kobiton Admin Docs. Skipping this step causes Scriptless Test Runs to fail with `Device retry exceeded` after the rollback, while manual sessions keep working. A server that was already rolled back without this step can be recovered without upgrading again, and the Admin Docs cover that procedure too.
+Android 18 Beta 1 devices are supported for manual and automated testing. Passcode management and device cleanup are not supported on Android 18 Beta 1. Espresso tests require Espresso 3.7.0 or later.
 
-If you need access to the Admin Docs, please contact your Account Manager.
+// Source: KOB-57070 (Cloud release notes 2026-12-11).
 
-// Source: KOB-57527
+== iPhone Duo support
 
-== Allow local network access for deviceConnect
+Manual sessions support iPhone Duo devices. Users can work with the cover screen and the inner screen, fold or unfold the device, and inspect elements on either screen. *Rotate Screen* is not available on iPhone Duo devices.
 
-After the upgrade to 4.28.0S, macOS on each Mac mini host asks whether `dc-services` can find devices on local networks. deviceConnect connects to the Standalone server, and the host's devices come online, only after this access is allowed.
+iPhone Duo devices are also supported for Appium automation:
 
-To allow access, sign in to the Mac mini as the `deviceconnect` user and select *Allow* on the prompt `Allow “dc-services” to find devices on local networks?`. Answer the prompt before you sign out of or restart the Mac mini, because macOS saves an unanswered prompt as *Don't Allow*. If *Don't Allow* is saved, or deviceConnect can't connect after the upgrade, contact Kobiton Support.
+* Element bounds in *Inspector* and the Appium page source match the positions of app elements on screen, whether the device is folded or unfolded.
+* Appium scripts can locate visible elements after folding or unfolding the device without an additional wait or retry.
 
-// Source: KOB-56800
-// The one-time prompt applies to updates to deviceConnect 2611.23 or later from versions earlier than
-// 2611.17. 4.28.0S ships deviceConnect 2612.18, and 4.27.2S shipped 2610.21.
+In organizations that use passcode mode, iPhone Duo devices unlock automatically at the start of manual and Appium automation sessions, whether folded or unfolded. See xref:manual-testing:foldable-devices.adoc#_iphone_duo_passcode[iPhone Duo passcode].
 
-== Apply Ubuntu security updates
+For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
 
-The new `kobictl run os-patch` command applies Ubuntu security updates to the Standalone server. It holds the packages that 4.28.0S depends on at their current versions, and kernel and NVIDIA driver updates are installed only when the command runs with `--reboot`, so the deployment keeps running.
-
-For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
-
-// Source: KOB-56004. Procedure in admin-docs (KOB-57376, kobiton/admin-docs#310); no hyperlink.
-
-== ZooKeeper hardened against transaction-log corruption
-
-Upgrades stop the old ZooKeeper instance before starting the new one, so two instances no longer run over the same data directory and corrupt a transaction log. Existing installations get this change on upgrade. ZooKeeper also has up to 5 minutes to start, so a slow start is no longer restarted before it finishes.
-
-If ZooKeeper fails to start because its newest transaction log is damaged, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server to recover ZooKeeper.
-
-For the complete procedure, refer to the Kobiton Admin Docs. If you need access, please contact your Account Manager.
-
-// Source: KOB-56410
+// Source: KOB-55812, KOB-56834, KOB-56639, KOB-56640 (Cloud release notes 2026-11-20, 2026-12-18).
 
 == Basic Appium 3 and Appium 4 support
 
@@ -70,27 +60,9 @@ Standalone deployments support basic Appium 3 and basic Appium 4 sessions alongs
 
 // Source: KOB-55958, KOB-57066 (Cloud release notes 2026-11-20, 2026-12-18).
 
-== Device support
-
-=== iPhone Duo
-
-Manual sessions support iPhone Duo devices. Users can work with the cover screen and the inner screen, fold or unfold the device, and inspect elements on either screen. *Rotate Screen* is not available on iPhone Duo devices.
-
-iPhone Duo devices are also supported for Appium automation:
-
-* In organizations that use passcode mode, iPhone Duo devices unlock automatically at the start of manual and Appium automation sessions, whether folded or unfolded. See xref:manual-testing:foldable-devices.adoc#_iphone_duo_passcode[iPhone Duo passcode].
-* Element bounds in *Inspector* and the Appium page source match the positions of app elements on screen, whether the device is folded or unfolded.
-* Appium scripts can locate visible elements after folding or unfolding the device without an additional wait or retry.
-
-For details, see xref:manual-testing:foldable-devices.adoc#_iphone_duo[iPhone Duo].
-
-=== Android 18 Beta 1
-
-Android 18 Beta 1 devices are supported for manual and automated testing. Passcode management and device cleanup are not supported on Android 18 Beta 1. Espresso tests require Espresso 3.7.0 or later.
-
-// Source: KOB-55812, KOB-56834, KOB-56639, KOB-56640, KOB-57070 (Cloud release notes 2026-11-20, 2026-12-11, 2026-12-18).
-
 == Network Payload Capture enhancements
+
+Network Payload Capture introduces new capture options, updated profile management, and changes to HAR exports.
 
 === Capture options and profiles
 
@@ -171,14 +143,13 @@ For details and limitations, see xref:automation-testing:scripting/obfuscate-pri
 * Appium automation sessions started with Selenium 3 or Selenium 4 Java clients, including Appium Java client 10, return standard W3C WebDriver errors, such as `NoSuchElementException`.
 * Commands that fail with an invalid argument error return HTTP status `400` instead of `500`.
 * Other automation sessions keep running when one session becomes unresponsive, and requests to the unresponsive session return an error instead of waiting indefinitely.
-* Appium 2 and Appium 3 sessions keep running when an Android Appium session on the same deviceConnect host ends.
-* A device accepts new basic Appium 2 sessions as soon as the previous session ends, even when its cleanup encounters a failed step. Requests for a device in cleanup return an error saying so.
-* Basic Appium 2 sessions start on macOS hosts after a deviceConnect upgrade, without a host restart.
+* Basic Appium session handling is improved: Appium 2 and Appium 3 sessions keep running when another Android Appium session on the same deviceConnect host ends, a device accepts new basic Appium 2 sessions as soon as the previous session ends even when its cleanup fails a step, and basic Appium 2 sessions start on macOS hosts after a deviceConnect upgrade without a host restart. Requests for a device in cleanup return an error saying so.
 * Mixed sessions on Android devices support consecutive Appium 2 scripts without exiting and reopening the session.
 * Session Explorer displays app crash reports and full crash logs from basic Appium sessions on Android devices.
 * On iOS 15 and iOS 16, `mobile: terminateApp` keeps working during long-running sessions without a device reboot.
+* On devices running iOS 17 or later, device locking, passcode unlock, and `mobile: pressButton` commands work consistently in Appium automation sessions.
 
-// Source: KOB-55512, KOB-55539, KOB-56835, KOB-56724, KOB-55811, KOB-56615, KOB-55531, KOB-56634, KOB-55532 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11).
+// Source: KOB-55512, KOB-55539, KOB-56835, KOB-56724, KOB-55811, KOB-56615, KOB-55531, KOB-56634, KOB-55532, KOB-57510 (Cloud release notes 2026-10-23, 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-04, 2026-12-11, 2026-12-18).
 
 == Turbo Test updates
 
@@ -214,12 +185,12 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 
 * *Upload File* and *Install From URL* accept zipped `.app` files on real iOS devices. Apps whose build type doesn't match the device, such as an iOS Simulator build on a real device, are stopped before installation with a clear message. For details, see xref:manual-testing:install-an-app.adoc#_ios_build_types[iOS build types].
 * Installing an iOS app built with an App Store distribution profile shows the error reported by the device instead of an incorrect AD-403 error.
-* The live view keeps up with session actions on Android when Lightning mode is turned off.
 * The *Screen Reader* panel controls work with both the Default and Enhanced TalkBack keymaps on Android devices.
 * Android screenshots wait for the first available display frame after a session starts, the device rotates, or the display refreshes.
 * Lightning mode recordings save reliably during extended operation, and Lightning mode supports Android devices with video encoders that cannot stream at native resolution, such as the Samsung Galaxy Tab A9+.
+* In iOS manual sessions, the *Power* and *Volume* controls work consistently on iOS 17 or later, and each click on *Volume Up* or *Volume Down* registers as a single button press on the device.
 
-// Source: KOB-55544, KOB-55365, KOB-56015, KOB-54746, KOB-55657, KOB-54826, KOB-52316 (Cloud release notes 2026-10-30, 2026-11-06, 2026-11-13).
+// Source: KOB-55544, KOB-55365, KOB-54746, KOB-55657, KOB-54826, KOB-52316, KOB-57510, KOB-57000 (Cloud release notes 2026-10-30, 2026-11-06, 2026-11-13, 2026-12-18).
 
 == Session data and Session Explorer
 
@@ -237,8 +208,8 @@ For details, see xref:test-management:test-cases.adoc[Test Cases].
 === New reports
 
 * *Individual Sessions* lists every session started in a selected date range, one row per session, for organization ADMINs. See xref:reporting:individual-sessions-report.adoc[].
-* *Usage Dashboard* gives organization administrators an overview of session usage, device utilization, and team activity, with date range and team filters and CSV export. The Usage Dashboard replaces the Usage Report.
-* *Mean Time Between Failure (MTBF)* measures how long devices stay online between offline events, summarized by week. It loads for organizations with large device fleets.
+* *Usage Dashboard* gives organization administrators an overview of session usage, device utilization, and team activity, with date range and team filters and CSV export. The Usage Dashboard replaces the Usage Report. See xref:reporting:usage-dashboard.adoc[].
+* *Mean Time Between Failure (MTBF)* measures how long devices stay online between offline events, summarized by week. See xref:reporting:mean-time-between-failure-report.adoc[].
 
 === Report updates
 
@@ -316,16 +287,6 @@ The Kobiton MCP server includes a link to the https://kobiton.com/privacy-policy
 // Source: KOB-54703, KOB-57085, KOB-57499, KOB-57059, KOB-56626, KOB-56743, KOB-57058, KOB-57060
 // (Cloud release notes 2026-12-18).
 
-== Improved real-time updates in Kobiton Portal
-
-Kobiton Portal displays real-time updates after signing in with a username or email address and password, without requiring a page refresh.
-
-* *Session Explorer*, including *AI Progress*, updates when analysis finishes.
-* The *Devices* page reflects device status changes.
-* Test runs remain accessible while processing, even when real-time updates are unavailable.
-
-// Source: KOB-57382 (Cloud release notes 2026-12-18)
-
 == Improved device availability after sessions end
 
 Devices are released for new sessions when a previous session ends unexpectedly or without a clean disconnect.
@@ -333,12 +294,6 @@ Devices are released for new sessions when a previous session ends unexpectedly 
 Previously, affected devices could appear *Online* in Kobiton Portal but return a "device is currently in use by another user" error when launching a new session.
 
 // Source: KOB-54019 (Cloud release notes 2026-12-18)
-
-== Improved Android app parsing
-
-Android apps with large manifest files are processed without interrupting other app uploads. If an app cannot be parsed, its upload is marked as failed while other uploads continue processing.
-
-// Source: KOB-57380 (Cloud release notes 2026-12-18)
 
 == Improved fold control availability on foldable devices
 
@@ -360,14 +315,6 @@ For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overvi
 
 // Source: KOB-57375 (Cloud release notes 2026-12-18)
 
-== Improved iOS device locking and hardware button controls
-
-On devices running iOS 17 or later, device locking works consistently during Appium automation sessions. The improvement also applies to passcode unlock, `mobile: pressButton` commands, and the *Power* and *Volume* controls in manual sessions.
-
-In iOS manual sessions, each click on *Volume Up* or *Volume Down* registers as a single button press on the device.
-
-// Source: KOB-57510, KOB-57000 (Cloud release notes 2026-12-18)
-
 == Apps and iOS signing
 
 * The version details of an iOS app in *Apps* include a *Signing* section with provisioning profile information, including device coverage and expiration. See xref:apps:app-metadata.adoc#_signing[Signing].
@@ -388,9 +335,11 @@ In iOS manual sessions, each click on *Volume Up* or *Volume Down* registers as 
 
 // Source: KOB-55839, KOB-55843, KOB-56746, KOB-55961, KOB-55770, KOB-52861, KOB-56603 (Cloud release notes 2026-11-06, 2026-11-20, 2026-12-04).
 
-== Device management and passcodes
+== Device passcode updates
 
-* Android devices with a passcode display the passcode icon in card and list views. The *Passcode* filter offers *Enabled* and *Not Enabled*. See xref:devices:device-metadata.adoc#_passcode[Passcode].
+These improvements apply to Kobiton-managed passcodes:
+
+* Android devices with a passcode display the passcode icon in card and list views, as iOS devices already do. The *Passcode* filter offers *Enabled* and *Not Enabled*. See xref:devices:device-metadata.adoc#_passcode[Passcode].
 * The *Passcode Feature Enforced* setting no longer turns off intermittently during Android device reconnection.
 * iOS devices with an enforced passcode policy complete automated passcode setup when a *Passcode Requirement* alert appears.
 
@@ -407,6 +356,42 @@ In iOS manual sessions, each click on *Volume Up* or *Volume Down* registers as 
 * The nginx web server bundled with deviceConnect on macOS hosts is updated to version 1.30.7 to address security vulnerabilities.
 
 // Source: KOB-55656, KOB-56018, KOB-55655, KOB-56486, KOB-56006, KOB-56900, KOB-56964, KOB-56666 (Cloud release notes 2026-11-13, 2026-11-20, 2026-12-04, 2026-12-11).
+
+== Upgrade notes for Standalone administrators
+
+Complete procedures are in the Kobiton Admin Docs. If you need access, please contact your Account Manager.
+
+=== Allow local network access for deviceConnect
+
+After the upgrade to 4.28.0S, macOS on each Mac mini host asks whether `dc-services` can find devices on local networks. deviceConnect connects to the Standalone server, and the host's devices come online, only after this access is allowed.
+
+To allow access, sign in to the Mac mini as the `deviceconnect` user and select *Allow* on the prompt `Allow “dc-services” to find devices on local networks?`. Answer the prompt before you sign out of or restart the Mac mini, because macOS saves an unanswered prompt as *Don't Allow*. If *Don't Allow* is saved, or deviceConnect can't connect after the upgrade, contact Kobiton Support.
+
+// Source: KOB-56800
+// The one-time prompt applies to updates to deviceConnect 2611.23 or later from versions earlier than
+// 2611.17. 4.28.0S ships deviceConnect 2612.18, and 4.27.2S shipped 2610.21.
+
+=== Database change affects rollback to 4.27.2S
+
+The 4.28.0S upgrade converts the command ID columns in the database from `integer` to `bigint`, so command IDs have room to grow as sessions accumulate.
+
+A rollback with `kobictl install` doesn't convert the columns back. To return to 4.27.2S, convert the columns back to `integer` first, using the procedure in the Kobiton Admin Docs. Skipping this step causes Scriptless Test Runs to fail with `Device retry exceeded` after the rollback, while manual sessions keep working. A server that was already rolled back without this step can be recovered without upgrading again, and the Admin Docs cover that procedure too.
+
+// Source: KOB-57527
+
+=== ZooKeeper hardened against transaction-log corruption
+
+Upgrades stop the old ZooKeeper instance before starting the new one, so two instances no longer run over the same data directory and corrupt a transaction log. Existing installations get this change on upgrade. ZooKeeper also has up to 5 minutes to start, so a slow start is no longer restarted before it finishes.
+
+If ZooKeeper fails to start because its newest transaction log is damaged, run `sudo kobictl fix zookeeper-txnlog` on the Standalone server to recover ZooKeeper.
+
+// Source: KOB-56410
+
+=== Apply Ubuntu security updates
+
+The new `kobictl run os-patch` command applies Ubuntu security updates to the Standalone server. It holds the packages that 4.28.0S depends on at their current versions, and kernel and NVIDIA driver updates are installed only when the command runs with `--reboot`, so the deployment keeps running.
+
+// Source: KOB-56004. Procedure in admin-docs (KOB-57376, kobiton/admin-docs#310); no hyperlink.
 
 == Component versions
 
