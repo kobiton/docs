@@ -95,3 +95,18 @@ Assign the predefined *Thorough* policy as the organization default. Do not assi
 === Skipping cleanup between sessions
 
 Assign the predefined *No Cleanup* policy as the organization default and to every team that uses the devices. Apps, accounts, and settings remain as the previous session left them.
+
+// Source: KOB-57375
+==== Screen a session opens on
+
+On iOS and Android devices with no cleanup, a new session opens on one of the following screens:
+
+* The app that the previous session left open, if Device Health Screen is turned off.
+* The home screen, if no other app was left open. The session does not open on the deviceControl screen.
+* The home screen, if Device Health Screen is turned on. Between sessions, the device shows its health status, so an app left open by the previous session is no longer on screen.
+
+Moving to the home screen can add a few seconds to session start. If the device cannot move to the home screen, the session still starts.
+
+On iPadOS 26 and later, an app window that was resized is restored to full size when the session moves to the home screen.
+
+Kobiton CLI sessions do not move to the home screen.

@@ -21,6 +21,9 @@ Add the `'kobiton:runtime'` capability to your script’s desired capabilities l
 // Source: KOB-55958
 To run your script on Appium 3 instead, see xref:basic-appium-server/launch-a-basic-appium-3-session.adoc[Launch a basic Appium 3 session].
 
+// Source: KOB-57066
+To run your script on Appium 4 instead, see xref:basic-appium-server/launch-a-basic-appium-4-session.adoc[Launch a basic Appium 4 session].
+
 === Specify _automationName_
 
 The `'appium:automationName'` capability is mandatory in Appium 2. This capability must have either of the below values:
@@ -92,6 +95,9 @@ Once these changes are made, your script is ready to run basic Appium 2 sessions
 
 * Device metrics, Appium inspector data, and network payload capture data is not available for basic Appium 2 sessions.
 
+// Source: KOB-57066
+* On Android devices, `appium:systemPort` is assigned automatically for each basic Appium session. A value set in the script is ignored.
+
 include::automation-testing:partial$mixed-sessions-basic-appium-limitations.adoc[]
 
 * AI features - including Scriptless, generate Appium script, validations, and xref:automation-testing:capabilities/add-flexcorrect.adoc[flexCorrect] - are not supported for basic Appium 2 sessions as they rely heavily on exhaust.
@@ -116,4 +122,12 @@ For Appium 3:
 [source,bash]
 ----
 /usr/local/deviceconnect/appium3/node_modules/appium/index.js --version
+----
+
+// Source: KOB-57066
+For Appium 4:
+
+[source,bash]
+----
+/usr/local/deviceconnect/appium4/node_modules/appium/index.js --version
 ----
