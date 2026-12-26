@@ -66,7 +66,6 @@ Complete the required information as described below:
 |Description|No|150 characters maximum|Description of the webhook|Webhook for offline devices
 |=======================
 
-// REVIEWER NOTE (KOB-56293): Replace the following screenshot. It shows the page without Session Events, Device scope, and Security.
 image:integrations:webhooks-create-new-webhook-context.png[width=750, alt="Page to create new webhook"]
 
 Under *Events*, turn on at least one event:
@@ -74,15 +73,14 @@ Under *Events*, turn on at least one event:
 * *Device Events*: Turn on each device status to report.
 * *Session Events*: Turn on *Capture session events* to report app crashes and slow responses.
 
-// REVIEWER NOTE (KOB-56293): Replace the following screenshot with one that shows Device Events and Session Events.
-image:integrations:webhooks-create-new-webhook-events.png[width=750, alt="Toggle to enable event"]
+image:integrations:webhooks-create-new-webhook-events.png[width=750, alt="Events section with Capture session events turned on"]
 
 Under *Device scope*, choose which devices the webhook reports on. The scope applies to device events and session events.
 
 * *All devices*: Session events from all devices, and device events from Private and Local devices.
 * *Selected teams*: Events from devices assigned to the selected teams. Choose up to 100 teams from *Add teams*. Devices assigned to a selected team later are included automatically.
 
-// REVIEWER NOTE (KOB-56293): Add a screenshot of Device scope with Selected teams chosen.
+image:integrations:webhooks-create-new-webhook-device-scope.png[width=750, alt="Device scope with Selected teams chosen"]
 
 Select *Save*. A signing secret is generated when the webhook is saved. Use it to <<_verify_signature,verify session event requests>>.
 
@@ -301,7 +299,7 @@ Verify the signature to confirm that a session event request was sent by the web
 
 Go to *Webhook Settings*, select a webhook, and choose *Edit*. Under *Security*, select *Copy* next to *Signing secret*.
 
-// REVIEWER NOTE (KOB-56293): Add a screenshot of the Security section with the secret masked.
+image:integrations:webhooks-signing-secret.png[width=750, alt="Security section with the signing secret masked"]
 
 Store the secret in the application that receives the requests. Include the `whsec_` prefix.
 
