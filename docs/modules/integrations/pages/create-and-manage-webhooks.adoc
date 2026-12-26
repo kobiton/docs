@@ -378,7 +378,7 @@ To quickly test a webhook, use an online webhook testing site such as link:https
 |Issue|What to check
 |No session events arrive|Confirm that *Capture session events* is turned on, the device is in the webhook's *Device scope*, and the session has ended.
 |No slow response events arrive|Confirm that network payload capture was turned on and captured traffic during the session, and that at least one command was over its target.
-|Some commands are not checked|Confirm that the script didn't set `kobiton:performanceMs` to `null` before those commands. See xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
+|Some commands are not checked|Confirm that a network response was captured during those commands, and that the script didn't set `kobiton:performanceMs` to `null` before them. See xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
 |The signature doesn't match|Use the raw request body, the `X-Kobiton-Timestamp` value from the same request, and the current signing secret with its `whsec_` prefix.
 |The same event arrives more than once|Return a `2xx` status code within 10 seconds. See <<_retries,Retries and duplicate requests>>.
 |=======================

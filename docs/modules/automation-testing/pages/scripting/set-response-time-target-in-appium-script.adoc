@@ -23,6 +23,8 @@ The setting applies to the commands after it, until the script changes it again.
 
 The response time of a command runs from the end of the previous command to the end of the last network response captured during the command. Time the script spends between commands, such as a fixed wait, is included.
 
+A command has a response time only when a network response is captured during it. Commands without one have no marker in Session Explorer and are not reported as slow.
+
 == Set the target
 
 .Example (Python)
@@ -72,6 +74,8 @@ await driver.updateSettings({'kobiton:performanceMs': null})
 == Complete examples
 
 The following examples open web pages on an Android device with three targets: the 2-second default, 5 seconds, and no check. Replace `<profile-name>` with the name of a xref:devices:local-devices/network-payload-capture/create-a-configuration.adoc[network capture profile] that captures `example.com`. On Kobiton Standalone, also replace `api.kobiton.com` with the API address of your server.
+
+Before running an example, set the `KOBITON_USERNAME`, `KOBITON_API_KEY`, and `KOBITON_DEVICE_UDID` environment variables.
 
 .Example (Python)
 [source,python]
