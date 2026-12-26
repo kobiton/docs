@@ -377,7 +377,7 @@ To quickly test a webhook, use an online webhook testing site such as link:https
 |=======================
 |Issue|What to check
 |No session events arrive|Confirm that *Capture session events* is turned on, the device is in the webhook's *Device scope*, and the session has ended.
-|A crash event doesn't arrive, or lists the wrong command|On iOS devices, confirm that the date and time are correct. Crashes are matched to commands by the time recorded on the device.
+|A crash event doesn't arrive, or lists the wrong command|For iOS devices, confirm that the date and time on the device are correct. Crashes on iOS devices are matched to commands by the device time.
 |No slow response events arrive|Confirm that network payload capture was turned on and captured traffic during the session, and that at least one command was over its target.
 |A slow response event lists only `createSession`|The command that creates the session is checked against the 2-second default. A script can't change the target for it.
 |Some commands are not checked|Confirm that a network response was captured during those commands, and that the script didn't set `kobiton:performanceMs` to `null` before them. See xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
