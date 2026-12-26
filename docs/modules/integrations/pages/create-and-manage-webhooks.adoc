@@ -34,7 +34,7 @@ Session events report problems found in a session. Both events are turned on or 
 [options="header"]
 |=======================
 |Event|Sent when|Sessions
-|`session.crash`|An app crashes during a session. One event is sent for each crash.|All session types
+|`session.crash`|An app crashes during a session. One event is sent for each crash that is matched to a command.|All session types
 |`session.response_time.slow`|At least one command takes longer than its response time target. One event is sent for each session and lists the slow commands.|Sessions with xref:devices:local-devices/network-payload-capture/index.adoc[network payload capture]
 |=======================
 
@@ -189,7 +189,7 @@ The `event`, `eventId`, `detectedAt`, `session`, `device`, and `links` fields ar
 |device.udid|The UDID of the device
 |links.session|The link to the session in Kobiton Portal
 |crash.id|The unique ID of the crash
-|crash.app|The identifier of the app that crashed
+|crash.app|The package name or bundle ID of the app that crashed
 |crash.crashedAt|The date and time of the crash
 |crash.summary|The first lines of the crash log, up to 5 lines or 1,000 characters
 |crash.exception|The exception type and message. Each value is `null` when the first lines of the crash log don't include it.
@@ -390,3 +390,4 @@ To quickly test a webhook, use an online webhook testing site such as link:https
 * Authentication to URLs for webhook callbacks is currently not supported. For session events, <<_verify_signature,verify the signature>> instead.
 * Webhooks can't be limited to specific devices or device bundles.
 * Session events can't be filtered by session type or session tag.
+* A crash is not reported if the session has no command before it or within 3 seconds after it.

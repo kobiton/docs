@@ -30,7 +30,7 @@ Webhooks can report app crashes and slow responses in sessions, in addition to d
 
 Turn on *Capture session events* for a webhook to receive both events after a session ends:
 
-* *App crash* (`session.crash`): Sent for each app crash, with the crash summary and a link to the session. In automation and Scriptless sessions, the alert also includes the command closest to the crash.
+* *App crash* (`session.crash`): Sent for each app crash that is matched to a command, with the crash summary and a link to the session. In automation and Scriptless sessions, the alert also includes the command closest to the crash.
 * *Slow response* (`session.response_time.slow`): Sent once for each session that has commands over their response time target, with a list of the slow commands. Requires Network Payload Capture.
 
 Session event requests are signed, so the receiving application can verify them. Failed deliveries are retried up to 3 times.
