@@ -5,17 +5,16 @@ import org.openqa.selenium.MutableCapabilities;
 
 public class ResponseTimeTarget {
   public static void main(String[] args) throws Exception {
-    String username = System.getenv("KOBITON_USERNAME");
-    String apiKey = System.getenv("KOBITON_API_KEY");
-
     MutableCapabilities capabilities = new MutableCapabilities();
     capabilities.setCapability("platformName", "Android");
     capabilities.setCapability("browserName", "chrome");
+    capabilities.setCapability("appium:username", System.getenv("KOBITON_USERNAME"));
+    capabilities.setCapability("appium:accessKey", System.getenv("KOBITON_API_KEY"));
     capabilities.setCapability("appium:udid", System.getenv("KOBITON_DEVICE_UDID"));
     capabilities.setCapability("kobiton:sessionName", "Response time targets");
     capabilities.setCapability("kobiton:useConfiguration", "<profile-name>");
 
-    URL hub = new URL("https://" + username + ":" + apiKey + "@api.kobiton.com/wd/hub");
+    URL hub = new URL("https://api.kobiton.com/wd/hub");
     AndroidDriver driver = new AndroidDriver(hub, capabilities);
 
     try {
