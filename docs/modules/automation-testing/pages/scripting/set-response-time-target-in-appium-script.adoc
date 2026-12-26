@@ -19,7 +19,7 @@ Turn on xref:automation-testing:local-devices/capture-network-payload-data.adoc[
 |`kobiton:performanceMs`|The response time target in milliseconds. Set a whole number from `1` to `2147483647`, or `null` to turn off the check.|`2000`
 |=======================
 
-The setting applies to the commands after it, until the script changes it again. Commands before the first change use the 2-second default. The command that changes the setting is not checked.
+The setting applies to the commands after it, until the script changes it again. Commands before the first change use the 2-second default, including the command that creates the session. The command that changes the setting is not checked.
 
 The response time of a command runs from the end of the previous command to the end of the last network response captured during the command. Time the script spends between commands, such as a fixed wait, is included.
 
