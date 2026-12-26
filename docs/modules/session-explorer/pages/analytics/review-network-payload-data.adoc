@@ -42,11 +42,26 @@ In Session Explorer, select *Response Time Analysis*.
 
 image:select-analyze-response-time-context.png[width=1000,alt="Select Response Time Analysis"]
 
-In the graph, select a *green* or *red* marker.
+// Source: KOB-56293
+The target line shows the response time target for each command. The target is 2 seconds unless an Appium script changes it with `kobiton:performanceMs`. When the script changes the target, the line moves to the new value at that command. When the script turns off the check, the line is hidden.
+
+Hover over the line to see the target and its source, such as *Target 3s (set in script)*. This label is available only for sessions where the script changes the target.
+
+// REVIEWER NOTE (KOB-56293): Add a screenshot of a target line with more than one target.
+
+Each marker shows the response time of a command:
+
+* *Red*: over the target
+* *Green*: within the target
+* *Gray*: not checked
+
+Select a marker to see its target and actual response time.
 
 image:select-red-dots-context.png[width=1000,alt="Select red or green dots"]
 
 To see that test step in the session timeline, select *Jump to step*.
 
 image:jump-to-step-npc-closeup.png[width=600,alt="Select Jump to step when clicking on a red dot"]
+
+To change the target, see xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
 

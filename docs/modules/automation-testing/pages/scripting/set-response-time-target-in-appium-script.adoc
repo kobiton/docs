@@ -1,0 +1,90 @@
+= Set a response time target in an Appium script
+:navtitle: Set a response time target in Appium script
+
+// Source: KOB-56293
+
+Use the `kobiton:performanceMs` Appium setting to choose how long commands can take before they are reported as slow. Set different targets for different parts of a script, or turn off the check where response time doesn't matter.
+
+Slow commands appear in xref:session-explorer:analytics/review-network-payload-data.adoc#_review_response_times[Session Explorer]. To receive an alert after each session with slow commands, xref:integrations:create-and-manage-webhooks.adoc#_session_events[turn on session events for a webhook].
+
+== Requirements
+
+Turn on xref:automation-testing:local-devices/capture-network-payload-data.adoc[network payload capture] for the automation session. Response times are measured from captured network traffic, so they are not checked without it.
+
+== Response time target setting
+
+[options="header"]
+|=======================
+|Name|Description|Default value
+|`kobiton:performanceMs`|The response time target in milliseconds. Set a whole number from `1` to `2147483647`, or `null` to turn off the check.|`2000`
+|=======================
+
+The setting applies to the commands after it, until the script changes it again. Commands before the first change use the 2-second default. The command that changes the setting is not checked.
+
+The response time of a command runs from the end of the previous command to the end of the last network response captured during the command. Time the script spends between commands, such as a fixed wait, is included.
+
+== Set the target
+
+.Example (Python)
+[source,python]
+----
+driver.update_settings({"kobiton:performanceMs": 3000})
+----
+
+.Example (Java)
+[source,java]
+----
+driver.setSetting("kobiton:performanceMs", 3000);
+----
+
+.Example (JavaScript)
+[source,javascript]
+----
+await driver.updateSettings({'kobiton:performanceMs': 3000})
+----
+
+If the value is not valid, the command fails with an `invalid argument` error and the target doesn't change. Other settings in the same command are not applied.
+
+== Turn off the check
+
+Set `kobiton:performanceMs` to `null`. To turn on the check again, set a number.
+
+.Example (Python)
+[source,python]
+----
+driver.update_settings({"kobiton:performanceMs": None})
+----
+
+.Example (Java)
+[source,java]
+----
+driver.setSettings(Collections.singletonMap("kobiton:performanceMs", null));
+----
+
+In Java, use `setSettings` with `Collections.singletonMap`. `setSetting` and `Map.of` don't accept `null`.
+
+.Example (JavaScript)
+[source,javascript]
+----
+await driver.updateSettings({'kobiton:performanceMs': null})
+----
+
+== Complete examples
+
+The following examples open web pages on an Android device with three targets: the 2-second default, 5 seconds, and no check. Replace `<profile-name>` with the name of a xref:devices:local-devices/network-payload-capture/create-a-configuration.adoc[network capture profile] that captures `example.com`. On Kobiton Standalone, also replace `api.kobiton.com` with the API address of your server.
+
+.Example (Python)
+[source,python]
+----
+include::example$response-time-target.py[]
+----
+
+.Example (Java)
+[source,java]
+----
+include::example$ResponseTimeTarget.java[]
+----
+
+== Limitations
+
+Only Appium scripts can change the target. Manual and Scriptless sessions always use the 2-second default.
