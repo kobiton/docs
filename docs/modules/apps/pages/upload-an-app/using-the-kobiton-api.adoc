@@ -180,7 +180,7 @@ The response has 2 parameters:
 * `state`: indicates the parsing status of the app.
 ** `OK`: The uploaded application is processed by the server and is ready to use.
 ** `PARSING`: The server is still processing the uploaded application.
-** `FAILURE_PARSING`: The server could not process the uploaded application, typically due to an invalid file type.
+** `FAILURE_PARSING`: The server could not process the uploaded application, typically due to an invalid file type. This state is also returned when parsing does not finish within 10 minutes. In that case, upload the app again.
 
 * `app_id`: the ID of the app to use in other endpoints such as installing the app on a device or get information about a specific app.
 

@@ -7,6 +7,9 @@ Basic Appium 3 runs alongside basic Appium 2. Appium 3 is opt-in: a session uses
 
 Appium 3 and its drivers include changes from Appium 2 that can affect existing scripts. Test your scripts on Appium 3 before switching production test runs.
 
+// Source: KOB-57066
+To run your script on Appium 4 instead, see xref:basic-appium-server/launch-a-basic-appium-4-session.adoc[Launch a basic Appium 4 session].
+
 == Requirements
 
 * Kobiton username. Find this in your Kobiton profile.
@@ -72,5 +75,8 @@ Basic Appium 2 and basic Appium 3 use the following Appium and driver versions:
 * Session artifacts, including video, device log, and commands, are available as they are for basic Appium 2 sessions.
 
 == Notes and limitations
+
+// Source: KOB-57066
+* On Android devices, `appium:systemPort` is assigned automatically for each basic Appium session. A value set in the script is ignored.
 
 * On a blank page in Safari, `getPageSource` returns an empty HTML document on Appium 3. On Appium 2, the same request returns `unknown error`. Results match after the page loads.

@@ -1,36 +1,30 @@
-== Select an option to set up iOS devices for NPC
+== Choose an option to set up iOS devices for NPC
 
-Network payload traffic from iOS devices is captured by a proxy server. For secure (SSL) traffic, the proxy server’s certificate must be trusted by the devices. On iOS devices, you can establish trust using one of the following options:
+Network payload traffic from iOS devices is captured by a proxy server. iOS devices must trust the proxy server's certificate to capture secure (SSL) traffic. Two options establish this trust.
 
 === Option 1 (default): Supervise devices to install the certificate automatically
 
-This option is recommended for organizations that want an automated solution to import and trust the proxy server certificate. To use this option, the following requirements must be met:
+Recommended for organizations that use an automated solution to import and trust the proxy server certificate.
 
-* A single supervision identity exported into two files: `organization.crt` and `organization.der`. Copy both files to the Mac mini host at `/usr/local/deviceconnect`.
+Requirements:
 
-* Supervise iOS devices either:
-
-** Automatically through Automated Device Enrollment (requires Apple School Manager or Apple Business Manager).
-
-** Manually using Apple Configurator.
-
-* Ensure all devices connected to one Mac mini host are supervised by the same supervision identity. If devices are supervised with an identity that doesn’t match the `organization.crt` and `organization.der` files on the Mac mini host, NPC can’t be enabled on those devices.
-
-* If you supervise devices using Apple Configurator, you must use a Mac that isn’t running Kobiton software (including deviceConnect or deviceShare).
+* A single supervision identity exists, exported as `organization.crt` and `organization.der`. Both files are placed at `/usr/local/deviceconnect` on the Mac mini host.
+* iOS devices are supervised through Automated Device Enrollment (requires Apple School Manager or Apple Business Manager) or through Apple Configurator.
+* All iOS devices connected to the same Mac mini host are supervised by the same supervision identity. NPC cannot be enabled on devices supervised with an identity that does not match the `organization.crt` and `organization.der` files on the Mac mini host.
+* When Apple Configurator supervises devices, Apple Configurator runs on a Mac that does not run Kobiton software (including deviceConnect or deviceShare).
 
 === Option 2: Manually import and trust the certificate
 
-* This option is recommended for organizations that don’t want to supervise devices or that already supervise devices using multiple supervision identities. To use this option, the following requirements must be met:
+// Source: KOB-27486
 
-* Manually import the proxy server’s SSL certificate to the device and trust it.
+Recommended for organizations that do not supervise devices, or that supervise devices using multiple supervision identities.
 
-* Install and configure additional software on the Mac mini host:
+Requirements:
 
-** Apple Configurator and its Automation Tools.
+* The proxy server's SSL certificate is imported to each device and trusted.
+* The Mac mini host is configured to use Option 2.
 
-** A trusted SSH connection to `localhost`.
-
-** Update the `dc.ini` file to use option 2.
+No additional software is required on the Mac mini host.
 
 === Comparison: Option 1 vs. Option 2
 
@@ -45,8 +39,8 @@ This option is recommended for organizations that want an automated solution to 
 | Manual, device by device
 
 | Recommended for
-| Organizations wanting automation
-| Organizations with multiple supervision identities or that don’t want supervision
+| Organizations that automate certificate deployment
+| Organizations with multiple supervision identities or that do not supervise devices
 
 | Setup complexity
 | Higher (requires supervision setup)
@@ -54,17 +48,13 @@ This option is recommended for organizations that want an automated solution to 
 
 | Mac mini requirements
 | `organization.crt` and `organization.der` in `/usr/local/deviceconnect`
-| Apple Configurator, Automation Tools, SSH to localhost, `dc.ini` update
+| Host configuration update
 
 | Device enrollment
-| Supervision required via either Automated Device Enrollment (automated) or Apple Configurator (manual)
+| Automated Device Enrollment or Apple Configurator
 | No supervision required
 
-| NPC compatibility
-| Works only if all devices share the same supervision identity
-| Works even with multiple supervision identities
+| Supervision identity support
+| Single identity only
+| Multiple identities
 |===
-
-
-
-

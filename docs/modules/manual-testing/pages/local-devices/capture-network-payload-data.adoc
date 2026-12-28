@@ -1,23 +1,34 @@
 = Capture network payload data during a manual session
 :navtitle: Capture network payload data
 
-Learn how to capture network payload data during a manual session so you can xref:session-explorer:analytics/review-network-payload-data.adoc[review network payload data] in Session Explorer.
+Capture network payload data during a manual session to xref:session-explorer:analytics/review-network-payload-data.adoc[review it later] in Session Explorer.
 
-== Before you start
+== Requirements
 
-You'll need to xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[set up network payload capture].
+Complete xref:devices:local-devices/network-payload-capture/index.adoc#_set_up[network payload capture setup] before starting a session.
 
 == Enable network payload capture
 
-In *Devices*, xref:devices:search-for-a-device.adoc[search for a device], then select the *vertical ellipses* next to a device.
+Start a manual session with network capture from the *Devices* page using either method:
 
-image:select-vertical-ellipses-closeup.png[width=1000,alt="Select the vertical ellipse next to a device"]
+* Open the device's options menu and enable *Capture Network Traffic*.
++
+image:devices:npc-capture-network-traffic-closeup.png[width=500,alt="The Capture Network Traffic toggle turned on in the device window"]
 
-Select *Network Payload Capture* and choose a configuration from the dropdown.
+* Open the dropdown next to *Launch* and select *Launch with network capture*.
++
+image:manual-testing:launch-with-network-capture-closeup.png[width=750,alt="The Launch dropdown open with the Launch with network capture option"]
 
-image:enable-npc-closeup.png[width=1000,alt="Enable Network Payload Capture from the device overview"]
+Select a saved profile, *All requests*, or *Custom* to specify the traffic to capture, then launch the session.
 
-When you're ready, select *Launch Device* to start your manual session.
+image:manual-testing:network-capture-dialog-closeup.png[width=600,alt="The Network Capture dialog listing All requests, a saved profile, and Custom"]
+
+[NOTE]
+When *Custom* is selected with no domains entered, *Launch Device* remains unavailable until at least one entry is added.
+
+== Network payload capture setup errors
+
+include::devices:partial$network-payload-capture/setup-failure.adoc[]
 
 == Launch Session Explorer
 
@@ -30,5 +41,3 @@ include::devices:partial$network-payload-capture/clear-proxy.adoc[]
 == Limitations
 
 include::devices:partial$network-payload-capture/npc-limitations.adoc[]
-
-

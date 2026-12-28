@@ -162,9 +162,9 @@ Without that file, these skills are unavailable:
 The MCP tools, the `run-automation-suite` skill, and the `create-test-run` skill do not read that file and work normally under API key authentication.
 ====
 
-=== Set up credentials and CLI wrapper
+=== Set up credentials
 
-After installation and OAuth sign-in, run setup once to fetch your credentials and install the CLI wrapper used by the `run-interactive-session` skill. This step requires OAuth and does not work with API key authentication.
+After installation and OAuth sign-in, run setup once to fetch your credentials. This step requires OAuth and does not work with API key authentication.
 
 [source,bash]
 ----
@@ -173,7 +173,8 @@ After installation and OAuth sign-in, run setup once to fetch your credentials a
 
 Cursor registers plugin commands without a namespace prefix, so the plugin setup and diagnostic commands appear as `/setup` and `/doctor`. Select the entry with the Kobiton description to tell them apart from Cursor's built-in commands of the same name.
 
-Cursor CLI does not reinstall the wrapper automatically. Re-run `/setup` if `~/.kobiton/bin/kobiton` ever goes missing.
+// Source: KOB-56626
+The `run-interactive-session` skill uses the Kobiton CLI installed on your computer. See xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface].
 
 To verify the configuration:
 
@@ -319,9 +320,10 @@ Confirm you are signed in. Run `/mcp list`, select *Kobiton*, and select *Login*
 
 If the server is connected and tool calls still fail, update Cursor CLI with `agent update`, then relaunch `agent`. Some CLI builds list MCP tools without executing the calls.
 
-=== CLI wrapper missing
+// Source: KOB-56626
+=== Kobiton CLI missing
 
-Interactive testing fails when `~/.kobiton/bin/kobiton` is missing. Cursor CLI does not create the wrapper automatically, so run `/setup` once after install. Re-run it if the symlink goes missing.
+Interactive testing stops when the Kobiton CLI is not installed, and the skill links to the install page. Install the CLI, then run `/doctor` to confirm it is found. See xref:kobiton-cli:set-up-cli.adoc[Set up Kobiton Command Line Interface].
 
 === Update the plugin
 
