@@ -7,6 +7,8 @@ Use webhooks to send an HTTP request to another application when a device change
 
 Webhooks can be set up by org admins or any role with the *org_setting.modify* permission enabled.
 
+The webhook URL must accept JSON `POST` requests. HTTPS is recommended.
+
 == Supported webhook events
 
 A webhook can send device events, session events, or both.
@@ -38,7 +40,7 @@ Session events report problems found in a session. Both events are turned on or 
 |`session.response_time.slow`|At least one command takes longer than its response time target. One event is sent for each session and lists the slow commands.|Sessions with xref:devices:local-devices/network-payload-capture/index.adoc[network payload capture]
 |=======================
 
-Session events are sent after the session ends and its data is processed. Delivery time is not guaranteed.
+Session events are sent after the session ends and its data is processed, usually within a few minutes. Delivery time is not guaranteed.
 
 The response time target is 2 seconds by default. Appium scripts can change it or turn off the check. See xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
 
@@ -380,7 +382,7 @@ To quickly test a webhook, use an online webhook testing site such as link:https
 |A crash event doesn't arrive, or lists the wrong command|For iOS devices, confirm that the date and time on the device are correct. Crashes on iOS devices are matched to commands by the device time.
 |No slow response events arrive|Confirm that network payload capture was turned on and captured traffic during the session, and that at least one command was over its target.
 |A slow response event lists only `createSession`|The command that creates the session is checked against the 2-second default. A script can't change the target for it.
-|Some commands are not checked|Confirm that a network response was captured during those commands, and that the script didn't set `kobiton:performanceMs` to `null` before them. See xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
+|Some commands are not checked|Confirm that a network request started and finished during those commands, and that the script didn't set `kobiton:performanceMs` to `null` before them. See xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
 |The signature doesn't match|Use the raw request body, the `X-Kobiton-Timestamp` value from the same request, and the current signing secret with its `whsec_` prefix.
 |The same event arrives more than once|Return a `2xx` status code within 10 seconds. See <<_retries,Retries and duplicate requests>>.
 |=======================
@@ -389,5 +391,6 @@ To quickly test a webhook, use an online webhook testing site such as link:https
 
 * Authentication to URLs for webhook callbacks is currently not supported. For session events, <<_verify_signature,verify the signature>> instead.
 * Webhooks can't be limited to specific devices or device bundles.
+* Session events cover test sessions only. Crashes and slow responses for end users of a released app are not reported.
 * Session events can't be filtered by session type or session tag.
 * A crash is not reported if the session has no command before it or within 3 seconds after it.

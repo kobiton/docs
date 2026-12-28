@@ -21,9 +21,9 @@ Turn on xref:automation-testing:local-devices/capture-network-payload-data.adoc[
 
 The setting applies to the commands after it, until the script changes it again. Commands before the first change use the 2-second default, including the command that creates the session. The command that changes the setting is not checked.
 
-The response time of a command runs from the end of the previous command to the end of the last network response captured during the command. Time the script spends between commands, such as a fixed wait, is included.
+The response time of a command runs from the end of the previous command to the end of the last network response captured during the command. Time the script spends between commands, such as a fixed wait, is included. The value checked against the target is *Actual Response Time* in Session Explorer.
 
-A command has a response time only when a network response is captured during it. Commands without one have no marker in Session Explorer and are not reported as slow.
+A command has a response time only when a network request starts and finishes during it. A request that is still running when the command ends, or that gets no response, is not counted. Commands without a response time have no marker in Session Explorer and are not reported as slow.
 
 == Set the target
 
