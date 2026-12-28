@@ -1,0 +1,40 @@
+// Source: KOB-55343
+
+== Test on iOS simulators
+
+Run manual and Appium sessions on iOS simulators hosted on your own Mac. Simulators add device models and iOS versions to your test coverage without additional physical devices.
+
+Simulators appear in the *Virtual Devices* tab of the device list.
+
+* *Manual sessions:* Launch a session, install an app, and interact with the simulator in Kobiton Portal.
+* *Appium sessions:* Use XCUITest capabilities, with the simulator UDID in `appium:udid` and a simulator build in `appium:app`.
+* *Simulator builds:* Upload a zipped `.app` simulator build to the app repository. *Install Apps* lists only the builds that match the device: simulator builds on simulators, and device builds on physical iOS devices.
+* *File commands:* Use `kobiton file list`, `kobiton file push`, and `kobiton file pull` in Kobiton CLI with apps installed on a simulator.
+
+=== Requirements
+
+iOS simulators are available for Cloud and Hybrid deployments. Each host requires:
+
+* A Mac with an Apple M-series chip
+* deviceConnect 2612.18 or later
+* Xcode 26 or later
+* An iOS simulator runtime of version 15.0 or later
+
+To turn on iOS simulators for your organization, contact Kobiton support.
+
+=== Features not supported on simulators
+
+Simulators require a simulator build of your app. An `.ipa` file does not install on a simulator.
+
+Unsupported features include:
+
+* Web and webview testing
+* Native XCUITest runs
+* Test runs
+* Network payload capture
+* Audio injection and image injection
+* Biometric authentication
+* VoiceOver
+* virtualUSB
+
+For details, see xref:manual-testing:start-a-virtual-session.adoc[Start a virtual session] and xref:manual-testing:install-an-app.adoc[Install an app].
