@@ -1,0 +1,4 @@
+// Source: KOB-57197
+* On public devices, `adb shell` commands that use `testharness`, such as `cmd testharness enable`, are now rejected. Turning on Android Test Harness Mode resets the device, so the restricted shell now blocks it. A rejected command returns the standard restricted-shell message, and other `adb shell` commands work as before.
+
+// REVIEWER NOTE (KOB-57197): The ticket's Impact Analysis says the rule applies to Android adb shell and does not name a device type. Limiting it to public devices (restricted shell) comes from the QA review comment on the ticket. Confirm the scope before publishing.
