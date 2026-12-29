@@ -1,0 +1,11 @@
+// Source: KOB-55775
+
+== HarmonyOS devices
+
+* HarmonyOS devices now stay awake during a session. The screen no longer times out or locks when the device is left idle.
+* Sessions on HarmonyOS devices now start on an unlocked screen instead of a black screen or the lock screen. The session opens on the home screen, or on the app that was open if the device was locked with *Power* before the previous session ended.
+* This applies to HarmonyOS devices without a passcode.
+
+// REVIEWER NOTE (KOB-55775): A ticket comment questioned keeping HarmonyOS screens on and proposed closing the ticket as won't fix. The ticket later passed testing and reached Wait For Deployment. Confirm that the stay-awake behavior ships as described before publishing.
+// REVIEWER NOTE (KOB-55775): The ticket's impact analysis states that automation sessions on an unlocked HarmonyOS device now start on the home screen instead of the app the last user left open. Confirm whether this needs a separate statement for automation users.
+// REVIEWER NOTE (KOB-55775): The ticket has no fix version. Confirm the target release and whether this entry also belongs in Standalone release notes.
