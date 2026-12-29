@@ -1,0 +1,4 @@
+// Source: KOB-56749
+=== deviceConnect
+
+* Fixed an issue where, with simulator cleanup turned off, only the first Appium session after an iOS Simulator booted started. Each later Appium session on the same iOS Simulator failed at session start with the error `Unable to start WebDriverAgent session`. Back-to-back Appium sessions on the same iOS Simulator now start without rebooting the simulator.
