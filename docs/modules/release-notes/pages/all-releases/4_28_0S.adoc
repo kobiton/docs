@@ -93,6 +93,35 @@ For device setup, see xref:devices:local-devices/network-payload-capture/index.a
 // The Hybrid-only paragraph (older deviceConnect hosts, deviceConnect 2612.11 minimum) is dropped:
 // 4.28.0S ships deviceConnect 2612.18.
 
+== Session event webhooks and response time targets
+
+Webhooks can report app crashes and slow responses in sessions, in addition to device status changes. Each alert links to the session in Kobiton Portal, so teams can go straight to the crash or slow command.
+
+=== Crash and slow response alerts
+
+Turn on *Capture session events* for a webhook to receive both events after a session ends:
+
+* *App crash* (`session.crash`): Sent for each app crash that is matched to a command, with the crash summary and a link to the session. In automation and Scriptless sessions, the alert also includes the command closest to the crash.
+* *Slow response* (`session.response_time.slow`): Sent once for each session that has commands over their response time target, with a list of the slow commands. Requires Network Payload Capture.
+
+Session event requests are signed, so the receiving application can verify them. Failed deliveries are retried up to 3 times.
+
+For details, see xref:integrations:create-and-manage-webhooks.adoc#_session_events[Session events].
+
+=== Device scope for webhooks
+
+Webhooks can report on all devices or only on devices assigned to selected teams. The scope applies to device events and session events.
+
+Existing webhooks continue to report on all devices, with session events turned off.
+
+=== Response time targets in Appium scripts
+
+Appium scripts can change the 2-second response time target, or turn off the check for part of a script, with the `kobiton:performanceMs` setting. The target line in *Response Time Analysis* follows the targets set in the script.
+
+For details, see xref:automation-testing:scripting/set-response-time-target-in-appium-script.adoc[Set a response time target in an Appium script].
+
+// Source: KOB-56286, KOB-56287, KOB-56288, KOB-56289, KOB-56290, KOB-56291, KOB-56716 (Cloud release notes 2026-12-18).
+
 == Appium automation updates
 
 === Device selection
