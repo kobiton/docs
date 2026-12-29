@@ -1,0 +1,10 @@
+// Source: KOB-57199
+== Cleanup skipped for devices that are briefly offline
+
+A device that goes offline and reconnects within 10 minutes is no longer cleaned when it reconnects. Cleanup still runs if the device was offline for longer, or if it was in use, waiting for cleanup, or being cleaned when it went offline.
+
+The 10-minute period is the default and can be changed by deviceConnect administrators.
+
+For details, see xref:devices:local-devices/cleanup-policy/cleanup-policy-overview.adoc#_devices_that_reconnect_after_a_short_time_offline[Cleanup policy overview].
+
+// REVIEWER NOTE (KOB-57199): Confirm availability by deployment type. The change applies to every deviceConnect host once it runs the release that includes it, so confirm when Standalone and hybrid deviceConnect hosts receive it.
