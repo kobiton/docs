@@ -243,8 +243,6 @@ com.example.kobitonsample.MainActivityTest#tapButtonShowsMessage [3.378] PASSED
 Use the test results, not the session state, to check whether the tests passed. A session with test errors, or with no matching tests, still ends as `COMPLETE`, and Kobiton CLI exits with `0`. If no tests match, the results show `Tests: 0`.
 ====
 
-If a test fails with `NoSuchMethodException: android.hardware.input.InputManager.getInstance`, the Espresso version is too old for the device's Android version. Update Espresso to 3.7.0 or later, then build and upload the test runner again.
-
 With API v2, send a `GET` request to `/v2/sessions/<session-id>`:
 
 [source,shell]
@@ -260,6 +258,8 @@ curl -u <username>:<api-key> https://api.kobiton.com/v2/sessions/<session-id>
 | `end_message` | The reason a session ended early.
 | `test_report_url` | Download URL for the test report ZIP file.
 |===
+
+If a test fails with `NoSuchMethodException: android.hardware.input.InputManager.getInstance`, the Espresso version is too old for the device's Android version. Update Espresso to 3.7.0 or later, then build and upload the test runner again, and use its new version ID.
 
 == Download the test report
 
