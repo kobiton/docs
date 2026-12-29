@@ -13,8 +13,22 @@ Every organization has a default cleanup policy. If no default is assigned, the 
 The organization default runs:
 
 * At the end of sessions that have no assigned team, or whose team has no assigned policy.
-* After a device restarts or reconnects to Kobiton Portal.
+* After a device restarts or reconnects to Kobiton Portal, except as described in <<_devices_that_reconnect_after_a_short_time_offline>>.
 * After a device is released from retain or virtualUSB.
+
+// Source: KOB-57199
+=== Devices that reconnect after a short time offline
+
+A device that goes offline and reconnects within 10 minutes is not cleaned when it reconnects. The device keeps the state it had before it went offline.
+
+Cleanup still runs when the device reconnects in either of these cases:
+
+* The device was offline for more than 10 minutes.
+* The device was in use, waiting for cleanup, or being cleaned when it went offline.
+
+The 10-minute period is the default. deviceConnect administrators can change it.
+
+// REVIEWER NOTE (KOB-57199): Confirm whether a device restart counts as going offline for this rule, so that a device that restarts and reconnects within 10 minutes also skips cleanup.
 
 == Team policies
 
