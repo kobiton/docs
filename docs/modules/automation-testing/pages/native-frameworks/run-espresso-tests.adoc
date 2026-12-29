@@ -8,7 +8,7 @@ Run Espresso UI tests on physical Android devices. Build the app under test and 
 
 * Android Studio.
 * JDK 17 or later, to build the app from the command line.
-* For devices on Android 18 Beta 1: Espresso 3.7.0 or later in your project.
+* For devices on Android 16 or later: Espresso 3.7.0 or later in your project.
 * For the CLI steps: Kobiton CLI, set up and signed in. See xref:kobiton-cli:set-up-cli.adoc[].
 * For the API v2 steps: your username and API key. See xref:profile:manage-your-api-credentials.adoc[].
 
@@ -21,6 +21,7 @@ To test your own app, skip this section and use your app's instrumented tests.
 . Select *Phone and Tablet*, select *Empty Views Activity*, then select *Next*.
 . Enter `KobitonSample` for *Name* and `com.example.kobitonsample` for *Package name*, and select *Kotlin* for *Language*.
 . Select *Finish*.
+. In `gradle/libs.versions.toml`, set `espressoCore` to `"3.7.0"` or later, then select *Sync Now*.
 
 Replace the contents of `app/src/main/res/layout/activity_main.xml` with a label and a button:
 
@@ -241,6 +242,8 @@ com.example.kobitonsample.MainActivityTest#tapButtonShowsMessage [3.378] PASSED
 ====
 Use the test results, not the session state, to check whether the tests passed. A session with test errors, or with no matching tests, still ends as `COMPLETE`, and Kobiton CLI exits with `0`. If no tests match, the results show `Tests: 0`.
 ====
+
+If a test fails with `NoSuchMethodException: android.hardware.input.InputManager.getInstance`, the Espresso version is too old for the device's Android version. Update Espresso to 3.7.0 or later, then build and upload the test runner again.
 
 With API v2, send a `GET` request to `/v2/sessions/<session-id>`:
 
