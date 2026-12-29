@@ -1,0 +1,17 @@
+// Source: KOB-57071
+
+== Datamation 24 USB hub support in deviceConnect
+
+deviceConnect recognizes the Datamation 24 USB hub and shows it as one hub named *Datamation 24* with ports 1 to 24 on *System* > *Device Gateways*. Previously, the hub was shown as a 16-port hub, and devices on ports 17 to 24 could not be charged or power-cycled from deviceConnect.
+
+* Port modes (*Off*, *Charge*, and *Data*) can be set for all 24 ports.
+* *Reboot* restarts the whole hub, and the hub returns with its model, ports, and devices.
+* A standalone Datamation 8 hub is no longer identified as a PowerPad15S.
+
+*Availability:* The Datamation 24 must be connected directly to the deviceConnect host.
+
+// REVIEWER NOTE (KOB-57071): The Datamation 24 is not listed in Hardware requirements for deviceConnect, which also states that a Mac mini host supports up to 15 devices. Confirm whether the Datamation 24 is a supported hub model for customer labs, the supported host types (Mac mini, Linux), and the device limit per host before updating that page.
+
+=== Bug fixes and improvements
+
+* Fixed an issue where the deviceConnect Console login page replaced a username typed before the page finished loading, which caused a correct sign-in to be refused.
