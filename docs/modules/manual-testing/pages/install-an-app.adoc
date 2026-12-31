@@ -25,6 +25,43 @@ On physical iOS devices, *Upload File* and *Install From URL* in *Install Apps* 
 
 Compress a `.app` bundle to a `.zip` archive before uploading. If the selected `.app` is not a `.zip` archive, a message asks you to compress it and the file is not uploaded.
 
+[#_apps_listed_on_ios]
+== Apps listed on iOS
+
+On iOS, *Install Apps* lists only the app builds that can install on the current device:
+
+* On an iOS simulator, only simulator builds (`.app`) are listed.
+* On a physical iOS device, simulator builds are hidden.
+
+The filter applies to the app list, search results, and version lists. If an app has both simulator and device builds, only the versions that match the device are listed, and the version count includes only those versions.
+
+Android sessions list apps without this filter.
+
+[#_install_a_simulator_build]
+== Install a simulator build on an iOS simulator
+
+An iOS simulator requires a simulator build of your app (`.app`). An `.ipa`, or a `.app` built for physical iOS devices, does not install on a simulator.
+
+. In the folder that contains your Xcode project, build the app for the simulator. Replace `<name>` with your project name and `<scheme>` with your scheme name:
++
+[source,shell]
+----
+xcodebuild -project <name>.xcodeproj -scheme <scheme> -sdk iphonesimulator -configuration Debug -derivedDataPath build ARCHS=arm64
+----
++
+If your app uses a workspace, replace `-project <name>.xcodeproj` with `-workspace <name>.xcworkspace`.
+. Compress the `.app` bundle to a `.zip` file. Replace `<app-name>` with the name of the `.app` bundle in the folder:
++
+[source,shell]
+----
+cd build/Build/Products/Debug-iphonesimulator
+ditto -c -k --norsrc --noextattr --noqtn --keepParent <app-name>.app <app-name>.zip
+----
+. In a manual session on the simulator, select *Install Apps*.
+. Select *Upload File*, then choose the `.zip` file. The app opens after it installs.
+
+To install from a link instead, use *Install From URL* with a link to the `.zip` file.
+
 // Source: KOB-55844
 [#_ios_signing_status]
 == iOS signing status

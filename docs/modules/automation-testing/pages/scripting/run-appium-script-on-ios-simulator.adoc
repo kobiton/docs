@@ -1,0 +1,39 @@
+= Run an Appium script on an iOS simulator
+:navtitle: Run a script on an iOS simulator
+
+Run an Appium script on an iOS simulator with the same XCUITest capabilities that you use for a physical iOS device. The app must be a simulator build.
+
+// Source: KOB-55343
+
+== Before you begin
+
+* Confirm that the simulator is *Online* in the *Virtual Devices* tab. See xref:manual-testing:start-a-virtual-session.adoc[].
+* Upload a simulator build of your app to the app repository. To create one, see xref:manual-testing:install-an-app.adoc#_install_a_simulator_build[Install a simulator build on an iOS simulator].
+
+== Set the capabilities
+
+Set `appium:udid` to the UDID of the simulator and `appium:app` to the app ID from the app repository:
+
+[source,json]
+----
+{
+  "platformName": "iOS",
+  "appium:automationName": "XCUITest",
+  "appium:udid": "<simulator-udid>",
+  "appium:app": "kobiton-store:<app-id>",
+  "kobiton:deviceGroup": "ORGANIZATION",
+  "kobiton:runtime": "xium"
+}
+----
+
+To open an app that is already on the simulator, replace `appium:app` with `appium:bundleId`. For example, use `com.apple.Preferences` to open *Settings*.
+
+If the app has both simulator and physical-device builds, the simulator gets the newest simulator build. See xref:automation-testing:capabilities/available-capabilities.adoc#_app_ios_build_types[iOS build types].
+
+== Web testing
+
+Web testing is not supported on iOS simulators. A session with `browserName` set to `Safari` does not start and returns this message:
+
+`Web testing is not supported on iOS simulators. Please use a real iOS device.`
+
+For other unsupported features, see xref:manual-testing:start-a-virtual-session.adoc#_ios_simulator_unsupported_features[Features not supported on iOS simulators].

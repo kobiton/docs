@@ -52,6 +52,12 @@ The path form you can use depends on how the app was signed:
 | Must be set to `true`. The `./` form is not available.
 |===
 
+== iOS simulators
+
+The `kobiton file list`, `kobiton file push`, and `kobiton file pull` commands also work on iOS simulators. Use the same `@<bundle>:<container>/<path>` path syntax as on a physical iOS device.
+
+The app must be installed on the simulator. The app does not need `UIFileSharingEnabled`, and both the `Documents/<path>` and `./Documents/<path>` forms are available.
+
 == Examples by app
 
 The following apps are commonly used to verify file sharing. The `--udid` and session-context arguments are omitted for brevity.

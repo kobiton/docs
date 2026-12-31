@@ -229,3 +229,18 @@ be disabled.
 |
 
 |===
+
+[#_ios_simulators]
+== iOS simulators
+
+On an iOS simulator, cleanup resets the simulator instead of running the iOS/iPadOS configurations. The reset returns the simulator to its default state and removes:
+
+* Apps installed during the session and their data
+* Safari history and tabs
+* Settings changes made during the session, including time zone and locale
+
+The reset runs every time cleanup runs on a simulator, on any iOS version. The individual configurations selected in a cleanup policy don't apply to simulators. To skip cleanup on simulators, assign the _No Cleanup_ policy.
+
+The simulator is not available for sessions during the reset. After the reset, it becomes available again automatically, usually within two minutes. If it stays offline, contact Kobiton support.
+
+Physical iOS devices connected to the same host keep the cleanup configured in their policy.

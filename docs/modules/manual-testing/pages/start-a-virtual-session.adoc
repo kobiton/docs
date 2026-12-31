@@ -1,19 +1,28 @@
 = Start a virtual session
 :navtitle: Start a virtual session
 
-Start a manual test session on a virtual device in Kobiton Portal. The session behaves the same as a session on a real device, including the xref:manual-testing:device-controls.adoc[device controls].
+Start a manual test session on a virtual device in Kobiton Portal. During the session, use the xref:manual-testing:device-controls.adoc[device controls] to interact with the device. Some device controls and other features are not supported on iOS simulators. For the list, see <<_ios_simulator_unsupported_features>>.
 
 == Prerequisites
 
 Virtual devices must be enabled by your organization's admin before you can start a session. If the *virtual devices* tab does not appear in the device list, contact your admin.
 
-To enable virtual devices, your admin sets up the following:
+NOTE: Virtual devices are available for Cloud and Hybrid deployments only. They are not yet supported on Standalone (On-Prem) deployments. Contact Kobiton support for the full setup instructions.
+
+=== Android emulators
+
+To enable Android emulators, your admin sets up the following:
 
 * *A dedicated server for virtual devices* — a separate Linux server with at least 32 GB of RAM, in addition to your existing device host. One server supports up to three virtual devices; each additional device needs about 9 GB more RAM.
 * *Up-to-date host software* — the device host running a supported version of deviceConnect, plus the Kobiton Executor software and Android system image, which your admin obtains from Kobiton support.
 * *Network access between the servers* — the device host and the virtual-device server must be able to reach each other, and, for Cloud and Hybrid deployments, reach Kobiton's cloud services.
 
-NOTE: Virtual devices are available for Cloud and Hybrid deployments only. They are not yet supported on Standalone (On-Prem) deployments. Contact Kobiton support for the full setup instructions.
+=== iOS simulators
+
+iOS simulators run on a private Mac host, which requires a Kobiton Enterprise subscription. To enable iOS simulators, your admin sets up the following:
+
+* *A Mac host*: a Mac with an Apple M-series chip that runs deviceConnect. Simulators run on this Mac and do not need a separate server.
+* *Up-to-date host software*: deviceConnect 2612.18 or later, Xcode 26 or later, and an iOS simulator runtime of version 15.0 or later.
 
 == Start the session
 
@@ -29,6 +38,28 @@ Sessions on iOS simulators and Android emulators display a *Virtual Device* badg
 
 * *Manual sessions:* The badge appears after the OS version, before *More info*.
 * *Session Explorer:* The badge appears after the OS version on the *Explorer* and *Overview* tabs.
+
+[#_ios_simulator_unsupported_features]
+== Features not supported on iOS simulators
+
+The following features are not supported on iOS simulators:
+
+* Web and webview testing
+* xref:automation-testing:native-frameworks/run-xcuitest-tests.adoc[Native XCUITest runs] (`xcuitest` and `kobiton-xcuitest`)
+* Network payload capture
+* Audio injection and image injection
+* Biometric authentication
+* VoiceOver
+* virtualUSB
+* Configuration profile installation
+* Device hardware information
+* *Apps* tab in the device details
+* Test runs
+* Device name changes, tags, and favorites
+
+To install an app, use a simulator build (`.app`). An `.ipa` does not install on a simulator. See xref:manual-testing:install-an-app.adoc#_install_a_simulator_build[Install a simulator build on an iOS simulator].
+
+To run an Appium script on a simulator, see xref:automation-testing:scripting/run-appium-script-on-ios-simulator.adoc[].
 
 == Find a virtual session in the session list
 
