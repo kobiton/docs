@@ -1,0 +1,280 @@
+// Source: KOB-49185
+= Run Espresso tests
+:navtitle: Run Espresso tests
+
+Run Espresso UI tests on physical Android devices. Build the app you want to test and its test runner, upload both to the app repository, start the test session with Kobiton CLI or API v2, then view the test report.
+
+== Requirements
+
+* Android Studio.
+* JDK 17 or later, to build the app from the command line.
+* For devices on Android 16 or later: Espresso 3.7.0 or later in your project.
+* For the CLI steps: Kobiton CLI, set up and signed in. See xref:kobiton-cli:set-up-cli.adoc[].
+* For the API v2 steps: your username and API key. See xref:profile:manage-your-api-credentials.adoc[].
+
+[#create-a-sample-project]
+== Create a sample project
+
+To test your own app, skip this section and use your app's instrumented tests.
+
+. In Android Studio, select *File > New > New Project*.
+. Select *Phone and Tablet*, select *Empty Views Activity*, then select *Next*.
+. Enter `KobitonSample` for *Name* and `com.example.kobitonsample` for *Package name*, and select *Kotlin* for *Language*.
+. Select *Finish*.
+. In `gradle/libs.versions.toml`, set `espressoCore` to `"3.7.0"` or later, then select *Sync Now*.
+
+Replace the contents of `app/src/main/res/layout/activity_main.xml` with a label and a button:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/messageLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Not tapped" />
+
+    <Button
+        android:id="@+id/tapButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Tap me" />
+</LinearLayout>
+----
+
+Replace the contents of `MainActivity.kt` in `app/src/main/java/com/example/kobitonsample/` with code that changes the label when the button is tapped:
+
+[source,kotlin]
+----
+package com.example.kobitonsample
+
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+
+class MainActivity : AppCompatActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        findViewById<Button>(R.id.tapButton).setOnClickListener {
+            findViewById<TextView>(R.id.messageLabel).text = "Hello, Kobiton!"
+        }
+    }
+}
+----
+
+In `app/src/androidTest/java/com/example/kobitonsample/`, create `MainActivityTest.kt` with a test that taps the button and checks the label:
+
+[source,kotlin]
+----
+package com.example.kobitonsample
+
+import androidx.test.espresso.Espresso.onView
+import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.assertion.ViewAssertions.matches
+import androidx.test.espresso.matcher.ViewMatchers.withId
+import androidx.test.espresso.matcher.ViewMatchers.withText
+import androidx.test.ext.junit.rules.ActivityScenarioRule
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+
+@RunWith(AndroidJUnit4::class)
+class MainActivityTest {
+
+    @get:Rule
+    val activityRule = ActivityScenarioRule(MainActivity::class.java)
+
+    @Test
+    fun tapButtonShowsMessage() {
+        onView(withId(R.id.tapButton)).perform(click())
+        onView(withId(R.id.messageLabel)).check(matches(withText("Hello, Kobiton!")))
+    }
+}
+----
+
+== Build the app and test runner
+
+In the project folder, build both APK files:
+
+[source,shell]
+----
+./gradlew assembleDebug assembleDebugAndroidTest
+----
+
+The build creates these files in `app/build/outputs/apk/`:
+
+* `debug/app-debug.apk`: the app to test.
+* `androidTest/debug/app-debug-androidTest.apk`: the test runner, which contains the compiled tests.
+
+Both files are signed with the same debug key and can be installed without more signing steps. If you sign the app with your own key, sign the test runner with the same key.
+
+== Upload the app and test runner
+
+Upload both `.apk` files to the app repository. A test session refers to each upload by its version ID, in the format `kobiton-store:v<version-id>`.
+
+=== Upload with Kobiton CLI
+
+[source,shell]
+----
+kobiton app upload app/build/outputs/apk/debug/app-debug.apk
+kobiton app upload app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+----
+
+Each command prints the App ID and Version ID of the upload:
+
+----
+Application uploaded.  Parsing status OK.
+App ID: <app-id>
+Version ID: <version-id>
+----
+
+=== Upload with API v2
+
+Upload each `.apk` file as an app. See xref:apps:upload-an-app/using-the-kobiton-api.adoc[]. Use the version ID that the request returns.
+
+== Choose the tests to run
+
+By default, a session runs every test in the test runner. To run specific tests, identify them in one of these formats:
+
+[cols="1,2,3",options="header"]
+|===
+| Tests to run | Format | Example
+
+| All tests in a class
+| `+<package>.<class>+`
+| `+com.example.kobitonsample.MainActivityTest+`
+
+| One test
+| `+<package>.<class>#<method>+`
+| `+com.example.kobitonsample.MainActivityTest#tapButtonShowsMessage+`
+|===
+
+Always include the package name. Without it, the test report shows a `ClassNotFoundException` error.
+
+== Run the tests
+
+Espresso tests use the UIAutomator framework value: `uiautomator` in Kobiton CLI, or `UIAUTOMATOR` in API v2. To run UIAutomator tests, use the same commands with a UIAutomator test runner.
+
+=== Run with Kobiton CLI
+
+[source,shell]
+----
+kobiton test run \
+  --app kobiton-store:v<app-version-id> \
+  --runner kobiton-store:v<runner-version-id> \
+  -u <udid> \
+  -t "com.example.kobitonsample.MainActivityTest#tapButtonShowsMessage" \
+  --follow \
+  uiautomator
+----
+
+* Replace `<app-version-id>` and `<runner-version-id>` with the version IDs from the upload, and `<udid>` with the UDID of the device. To list devices and their UDIDs, run `kobiton device list --platform android`.
+* To select a device by name instead, use `-d <device-name>`, and optionally `-v <platform-version>`. `-d` and `-v` support `*` wildcards.
+* Repeat `-t` for each class or test to run. To run every test, omit `-t`.
+* `--follow` shows the session status until the session ends, then prints the test results.
+* `-o` sets the session timeout in seconds. The default is `1800`.
+
+For all options, see xref:kobiton-cli:cli-commands.adoc#test-run[`test run`].
+
+=== Run with API v2
+
+Send a `POST` request to `/v2/sessions/native`:
+
+[source,shell]
+----
+curl -u <username>:<api-key> \
+  -X POST https://api.kobiton.com/v2/sessions/native \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "session_name": "KobitonSample Espresso tests",
+    "udid": "<udid>",
+    "app": "kobiton-store:v<app-version-id>",
+    "test_runner": "kobiton-store:v<runner-version-id>",
+    "test_framework": "UIAUTOMATOR",
+    "session_timeout": 15,
+    "tests": ["com.example.kobitonsample.MainActivityTest#tapButtonShowsMessage"]
+  }'
+----
+
+The response contains the session ID:
+
+[source,json]
+----
+{"id": <session-id>}
+----
+
+* `app`, `test_runner`, `test_framework`, and either `udid` or `device_name` are required.
+* To select a device by name instead of `udid`, set `device_name`, and optionally `platform_version` and `device_group`. `device_name` and `platform_version` support `*` wildcards. `device_group` is `KOBITON` for public devices or `ORGANIZATION` for private devices.
+* `session_timeout` is in minutes.
+* To run every test, omit `tests`.
+* If no matching device is available, the request returns HTTP `400` with `No devices available that satisfy your filter criteria`.
+
+For all parameters, see the link:https://api.kobiton.com/v2/docs/#tag/NativeFrameworkAPI/operation/NativeFrameworkAPI_InitiateNativeSession[API v2 reference].
+
+== View the results
+
+With `--follow`, Kobiton CLI prints the result of each test when the session ends:
+
+----
+Test Suite:
+Tests: 1
+Failures: 0
+Errors: 0
+Skipped: 0
+Duration: 3.400
+Start Time: 2026-12-29T08:53:25
+End Time: 2026-12-29T08:53:33
+
+com.example.kobitonsample.MainActivityTest#tapButtonShowsMessage [3.378] PASSED
+----
+
+[IMPORTANT]
+====
+Use the test results, not the session state, to check whether the tests passed. A session with test errors, or with no matching tests, still ends as `COMPLETE`, and Kobiton CLI exits with `0`. If no tests match, the results show `Tests: 0`.
+====
+
+With API v2, send a `GET` request to `/v2/sessions/<session-id>`:
+
+[source,shell]
+----
+curl -u <username>:<api-key> https://api.kobiton.com/v2/sessions/<session-id>
+----
+
+[cols="1,3",options="header"]
+|===
+| Field | Description
+
+| `state` | `COMPLETE` when the session finishes, or `TERMINATED` when it ends early.
+| `end_message` | The reason a session ended early.
+| `test_report_url` | Download URL for the test report ZIP file.
+|===
+
+If a test fails with `NoSuchMethodException: android.hardware.input.InputManager.getInstance`, the Espresso version is too old for the device's Android version. Update Espresso to 3.7.0 or later, then build and upload the test runner again, and use its new version ID.
+
+== Download the test report
+
+Download the test report ZIP file. Replace `<test-report-url>` with the `test_report_url` value:
+
+[source,shell]
+----
+curl -L -o test-report.zip "<test-report-url>"
+----
+
+The URL is valid for 12 hours. To get a new URL, send the `GET` request to `/v2/sessions/<session-id>` again.
+
+To download the test report in Kobiton Portal instead, open the session's *Session Overview* page. Under *Test Report*, select *Download*.
+
+The test report ZIP file contains:
+
+* `junit-report.xml`: results in JUnit XML format, for CI tools and other tools that read JUnit reports.
+* `report.txt`: a summary with one line per test, and the stack trace of each error.
