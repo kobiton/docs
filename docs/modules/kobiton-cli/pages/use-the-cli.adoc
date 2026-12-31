@@ -78,12 +78,13 @@ The *session ID* identifies the session record. The *session token* authorizes a
 
 Many commands that operate on an active CLI session require session context. Provide session context using one of the following methods:
 
+* Pass the session ID: `--session-id <SESSION_ID>` (or `-s <SESSION_ID>`). The CLI uses the session token that `kobiton session create` saved for that session.
 * Pass the session token explicitly: `--session-token <SESSION_TOKEN>` (or `-a <SESSION_TOKEN>`)
 * Set the `KOBITON_SESSION_TOKEN` environment variable
 
 The session token ensures each command is applied to the intended active session.
 
-If you are running multiple sessions concurrently, always provide the session context explicitly. Each open session needs its own session token. Pass it with `-a`, or set it in `KOBITON_SESSION_TOKEN`. If you provide neither, the CLI uses the token saved in `~/.kobiton/.session`, which belongs only to the most recently created session.
+If you are running multiple sessions concurrently, always provide the session context explicitly. Each open session needs its own session token. Pass the session ID with `-s`, or pass the token with `-a` or `KOBITON_SESSION_TOKEN`. If you provide none of them, the CLI uses the token of the most recently created session.
 
 If `-s` names a different session from the one the session token belongs to, most commands stop with an error that identifies the token to pass. For exceptions, see xref:cli-commands.adoc#global-options[Global options]. To resolve the error, pass the token returned by `kobiton session create` for the session named with `-s`.
 
@@ -150,8 +151,8 @@ If you encounter an error while running the CLI commands, try the following step
 |`This command requires a session ID (-s).`
 |Create a CLI session to get a `<SESSION_ID>`, then add `-s <SESSION_ID>` to the command.
 
-|`This command requires a --session-token or KOBITON_SESSION_TOKEN env.  See session create.`
-|Create a CLI session to get a `<SESSION_TOKEN>`, then add `-a <SESSION_TOKEN>` to the command or export the `KOBITON_SESSION_TOKEN` environment variable.
+|`This command requires a session.  Pass -s, --session-token or KOBITON_SESSION_TOKEN env.  See session create.`
+|Create a CLI session, then add `-s <SESSION_ID>` to the command. To pass the session token instead, add `-a <SESSION_TOKEN>` or export the `KOBITON_SESSION_TOKEN` environment variable.
 
 |`Session not found or already ended`
 |The CLI session is not found or already completed. Create a new CLI session before running the command.
