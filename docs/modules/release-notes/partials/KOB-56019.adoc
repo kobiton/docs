@@ -1,0 +1,10 @@
+// Source: KOB-56019
+
+== Cambrionix hubs in deviceConnect
+
+- Fixed an issue where Cambrionix hubs connected to a Graphic Extension Manager (GEM) could appear in deviceConnect with no ports after deviceConnect started. The affected hubs listed no ports or devices, so port mode changes, hub reboots, and device-to-port mapping did not work for them until deviceConnect was restarted again.
+- When a Cambrionix hub stops responding, deviceConnect now waits 30 seconds before reconnecting to it. If the hub stays unresponsive, the wait doubles after each attempt, up to 5 minutes. During the wait, the hub stays in an error state even if it has already recovered.
+
+// REVIEWER NOTE (KOB-56019): QA could not reproduce the original issue, which was seen only on
+// daisy-chained ThunderSync3-16 hubs behind a GEM. The fix was verified through regression testing
+// and unit tests. Confirm that the "Fixed" wording is acceptable.
